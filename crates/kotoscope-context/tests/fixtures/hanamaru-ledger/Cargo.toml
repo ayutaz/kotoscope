@@ -1,0 +1,10 @@
+[package]
+name = "hanamaru-ledger"
+version = "0.3.0"
+edition = "2021"
+description = "受注管理と与信判定のための台帳サービス"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.7", features = ["postgres"] }
+serde = "1"

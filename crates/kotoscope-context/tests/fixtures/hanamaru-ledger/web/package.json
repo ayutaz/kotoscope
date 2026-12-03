@@ -1,0 +1,7 @@
+{
+  "name": "@hanamaru/ledger-web",
+  "author": "Hanako Sato <hanako@example.com>",
+  "scripts": { "build": "vite build", "test": "vitest" },
+  "dependencies": { "react": "^18.2.0", "@tanstack/react-query": "^5.0.0" },
+  "devDependencies": { "vite": "^5.0.0", "vitest": "^1.0.0", "@types/react": "^18" }
+}

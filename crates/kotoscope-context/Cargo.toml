@@ -10,7 +10,18 @@ authors.workspace = true
 
 [dependencies]
 kotoscope-core.workspace = true
+kotoscope-security.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+csv.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
 tempfile.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "extract"
+harness = false
