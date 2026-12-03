@@ -20,7 +20,18 @@ pub(crate) struct Signals<'a> {
     pub n_docs: u32,
     /// The term contains ASCII letters and was seen inside a Japanese sentence.
     pub typed_in_japanese: bool,
+    /// Number of documents where a person wrote the term (prose, headings, inline code,
+    /// documented commands, commits).
+    pub human_doc_frequency: u32,
 }
+
+const W_PRIOR: f32 = 0.25;
+const W_EVIDENCE: f32 = 0.30;
+const W_SPREAD: f32 = 0.15;
+const W_FREQ: f32 = 0.05;
+const W_HUMAN: f32 = 0.25;
+/// Value of the human-written signal for a term written about in a single document.
+const HUMAN_BASE: f32 = 0.3;
 
 /// Prior usefulness of a term kind in `[0, 1]`.
 pub(crate) fn kind_prior(kind: TermKind) -> f32 {
@@ -89,12 +100,17 @@ pub(crate) fn score(s: &Signals, role: Option<Role>) -> f32 {
     // Spread saturates at ~10% of the corpus (between 5 and 100 documents).
     let spread = ln_ratio(s.doc_frequency, (s.n_docs / 10).clamp(5, 100));
     let freq = ln_ratio(s.frequency, 500);
+    // Written by people at all, and in how many documents (saturates at 10).
     let human = if s.evidence.iter().any(|e| e.is_human_written()) {
-        1.0
+        HUMAN_BASE + (1.0 - HUMAN_BASE) * ln_ratio(s.human_doc_frequency, 10)
     } else {
         0.0
     };
-    let mut v = 0.30 * prior + 0.30 * evidence + 0.20 * spread + 0.10 * freq + 0.10 * human;
+    let mut v = W_PRIOR * prior
+        + W_EVIDENCE * evidence
+        + W_SPREAD * spread
+        + W_FREQ * freq
+        + W_HUMAN * human;
 
     // Penalties.
     // Sub-commands ("test" in `cargo test`) are general words by nature.
@@ -161,7 +177,28 @@ mod tests {
             doc_frequency: 2,
             n_docs: 20,
             typed_in_japanese: false,
+            human_doc_frequency: u32::from(evidence.iter().any(|x| x.is_human_written())),
         }
+    }
+
+    #[test]
+    fn terms_written_about_in_many_documents_rank_higher() {
+        let e = ev(&[Evidence::Definition, Evidence::InlineCode]);
+        let base = Signals {
+            frequency: 40,
+            doc_frequency: 20,
+            n_docs: 400,
+            ..sig("useMemo", TermKind::Function, &e)
+        };
+        let once = Signals {
+            human_doc_frequency: 1,
+            ..base.clone()
+        };
+        let many = Signals {
+            human_doc_frequency: 15,
+            ..base.clone()
+        };
+        assert!(score(&many, None) > score(&once, None) + 0.03);
     }
 
     #[test]
@@ -391,6 +428,7 @@ mod tests {
                 doc_frequency: df,
                 n_docs: df + extra,
                 typed_in_japanese: ja,
+                human_doc_frequency: df.min(extra),
             };
             let v = score(&s, roles[role]);
             prop_assert!((0.0..=1.0).contains(&v), "{v}");

@@ -22,7 +22,9 @@ use kotoscope_core::{Document, Role, Term};
 /// Options of [`extract_terms`].
 #[derive(Debug, Clone, PartialEq)]
 pub struct ExtractOptions {
-    /// Maximum number of terms returned (best first). Default: 3000.
+    /// Maximum number of distinct terms returned (best first). Default: 3000.
+    /// A frequent second spelling of a returned term (`svelte` next to `Svelte`) is
+    /// returned as well and does not count against this limit.
     pub max_terms: usize,
     /// Terms scoring below this are dropped. Default: 0.2.
     pub min_score: f32,
@@ -47,8 +49,8 @@ pub struct ExtractionStats {
     pub documents: usize,
     /// Number of raw candidate observations produced by the extractors.
     pub raw_candidates: usize,
-    /// Number of distinct terms left after noise filtering and variant merging
-    /// (before `min_score` / `max_terms`).
+    /// Number of terms (including second spellings) left after noise filtering and variant
+    /// merging (before `min_score` / `max_terms`).
     pub after_filter: usize,
     /// Wall-clock time of the run in milliseconds.
     pub duration_ms: u64,
@@ -180,10 +182,23 @@ pub(crate) fn extract_with_threads(
     }
     warnings.sort();
     stats.warnings = warnings.into_iter().map(|(_, m)| m).collect();
-    let mut terms = agg.finish(n_docs, opts.role);
-    stats.after_filter = terms.len();
-    terms.retain(|t| t.score >= opts.min_score);
-    terms.truncate(opts.max_terms);
+    let scored = agg.finish(n_docs, opts.role);
+    stats.after_filter = scored.len();
+    // A second spelling always ranks below its main spelling, so a term is kept together
+    // with its second spelling, and only main spellings count against `max_terms`.
+    let mut kept_groups = std::collections::HashSet::new();
+    let mut terms = Vec::new();
+    for (term, group) in scored {
+        if term.score < opts.min_score {
+            continue;
+        }
+        if kept_groups.contains(&group) {
+            terms.push(term);
+        } else if kept_groups.len() < opts.max_terms {
+            kept_groups.insert(group);
+            terms.push(term);
+        }
+    }
     stats.duration_ms = started.elapsed().as_millis() as u64;
     Extraction { terms, stats }
 }

@@ -18,7 +18,7 @@ for term in &result.terms {
 | 名前 | 説明 |
 |---|---|
 | `extract_terms(&[Document], &ExtractOptions) -> Extraction` | 用語抽出の本体 |
-| `ExtractOptions { max_terms, min_score, role }` | 既定値は 3000 件、0.2、role なし |
+| `ExtractOptions { max_terms, min_score, role }` | 既定値は 3000 件、0.2、role なし。`max_terms` は異なり語の数で、用語の第2表記（後述）は数えない |
 | `Extraction { terms, stats }` | `terms` はスコアの降順。同点なら surface の昇順（決定的） |
 | `ExtractionStats { documents, raw_candidates, after_filter, duration_ms, warnings }` | `warnings` には解析できなかった文書を1件1行で入れる |
 | `split_identifier(&str) -> Vec<String>` | camelCase / PascalCase / snake_case / kebab-case / 数字境界 / 頭字語（`HTTPServer` → `HTTP`, `Server`）/ 英字と日本語の境界で分割 |
@@ -43,9 +43,9 @@ Document ─▶ 抽出器（DocKind ごと） ─▶ Candidate（surface, kind, 
 
 | DocKind | 抽出するもの |
 |---|---|
-| Manifest | npm（name→Project、dependencies/devDependencies→Library、scripts→`npm run x` とツール名→Command、author→Person）、cargo（package.name、依存。path 依存は Module）、pyproject（project.name、PEP 508 の依存名、authors[].name、scripts、poetry）、go.mod（module パスの末尾、require。`/v2` や `.v3` は除く）、Unity の manifest.json（`com.unity.xxx`→`xxx`、組み込みの `com.unity.modules.*` は除く）、unity-settings（productName→Product、companyName→Organization） |
+| Manifest | npm（name→Project、dependencies/devDependencies→Library、scripts→`npm run x`、ツール名、ツール名＋サブコマンド（`"dev": "astro dev"` → `astro dev`）→Command、author→Person）、cargo（package.name、依存。path 依存は Module）、pyproject（project.name、PEP 508 の依存名、authors[].name、scripts、poetry）、go.mod（module パスの末尾、require。`/v2` や `.v3` は除く）、Unity の manifest.json（`com.unity.xxx`→`xxx`、組み込みの `com.unity.modules.*` は除く）、unity-settings（productName→Product、companyName→Organization） |
 | Code | 言語ごとの定義サイト（Rust: struct/enum/trait/type/fn/mod/impl/macro_rules、Python: class/def、TS/JS: class/function/interface/type/enum/namespace/アロー関数の const、Go: package/type/func、C#/Java/Kotlin/Swift/C/C++/PHP: class/struct/interface/protocol/enum/record/object、fun/func/function、修飾子付きのメソッド、namespace/package、Ruby、shell）→ Type / Function / Module。コメント（`//`、`/* */`、`#`、docstring）と文字列リテラル（日本語を含むもの、または3語以上のもの）はプロース抽出にかける。PascalCase の型参照は弱い証拠として数える |
-| Markdown | 見出し、`**強調**`、インラインコード、コードブロック（shell 系はコマンド、言語指定ありは Code 抽出）、本文。HTML コメントとリンク参照定義は読まない |
+| Markdown | 見出し、`**強調**`、インラインコード、コードブロック（shell 系はコマンド、言語指定ありは Code 抽出）、本文。HTML コメントとリンク参照定義は読まない。既知でないツールのコマンド（`astro dev`）は、`bash` や `sh` などと明示されたブロックからだけ拾う |
 | GitCommit | 本文をプロース抽出する。`Co-authored-by:` などのトレーラー（人名が入る）は読まず、`feat(x):` の接頭辞は外す |
 | GitDiff | 追加行だけを、`+++ b/<path>` から決めた言語で Code 抽出する |
 | PathList | ディレクトリ名とファイル名（拡張子を除く）→ FilePath。分割した語 → Identifier。隠しパスは除く |
@@ -84,10 +84,22 @@ Document ─▶ 抽出器（DocKind ごと） ─▶ Candidate（surface, kind, 
 
 規則的な複数形（readings、categories）も一般語として扱います。
 
+一般語の判定には、次の例外があります。
+
+- すべて大文字の短い語（2〜5文字）は頭字語として扱う。
+  - 数字を含むもの（E2E、S3、I18N）は、数字で分割せず1語として扱う。
+  - `programming_words.txt` の「generic programming nouns」の節にあり、一般英単語のリストにない語を大文字で書いたもの（JSON、YAML、TOML、URI、POST、UI）は、形式名やプロトコル名なので一般語にしない。スコアでは一般語として減点する。
+  - キーワード・仮の名前（NULL、TRUE、TODO）と、一般英単語を大文字で書いたもの（NOT、NOTE）は一般語のまま。
+- 小文字の語＋数字（base64、utf16）は、全体で判定する。一般語に2桁以上の数字が付いたものは形式名とみなし、1桁のもの（test1）は一般語とする。
+- 一般語だけでできた識別子（`useState`、`getStaticPaths`、`client:load`、`import.meta.env`、`node_modules`）は、いったん保留する。人が書いた文書（本文・見出し・インラインコード・コミットなど）の **2文書以上** に出た場合だけ、API 名として残す。定義があるだけの `getValue` は残さない。
+
 ### 3. 表記ゆれの統合と kind の決定（`src/aggregate.rs`）
 
 - `kotoscope_core::kana::variant_key`（NFKC、小文字化、空白・`-`・`_`・`.`・`・` の除去）が同じ語を、1つの用語にまとめます。
-- **surface**：最も多く出た表記を使います。人が書いた文章（README、ドキュメント、コミットメッセージ）と manifest での出現は2倍に数えます。同数なら、大小文字が混在した表記、すべて大文字の表記、小文字の表記の順に優先し、それでも同じなら辞書順です。残りの表記は `variants` に入れます。
+- **surface**：文の中（本文・見出し・強調・コミット・コードのコメント）で最も多く書かれた表記を使います。人は名前を文章で書くとおりに打つからです（package 名の `svelte` より、文中の `Svelte`）。文の中の出現が同数なら、重み付きの出現回数（人が書いた文章と manifest での出現は2倍）、大小文字が混在した表記・すべて大文字の表記・小文字の表記の順、辞書順で決めます。残りの表記は `variants` に入れます。
+- **第2表記**：2番目の表記が3回以上出ていて、重み付きの回数が最多の表記の20%以上なら、その表記も別の用語として返します（`Svelte` と `svelte`、`React DOM` と `react-dom`）。スコアは主表記の0.9倍なので、候補では主表記が先に出ます。`max_terms` の数には入りません。
+- **関数呼び出しの表記**：インラインコードで `getCollection('blog')` のように呼び出しの形で書かれた名前は、`getCollection()` という表記として同じ用語に数えます。条件を満たせば第2表記になります。
+- **CLI のサブコマンド**：インラインコードや shell ブロックの `astro add react` のように、既知のコマンド名でないツールのコマンドは `astro add` として拾い、ツール名（`astro`）がコーパスの package 名・library 依存・scripts のツールとして出てくる場合だけ残します（Cargo の path 依存のような内部モジュールは数えない）。`npx @biomejs/biome check`・`npm run tauri dev` のようにパッケージランナー経由のものは、中のツール（`biome check`、`tauri dev`）も拾います。
 - **kind**：
   1. manifest・author・CSV の名前列のように、種類を明示している証拠を最優先する。
   2. 次に、選ばれた表記で観測された kind のうち、最も具体的なものを使う。そのため `fn mozc` があっても、文章中の「Mozc」は TechTerm になる。
@@ -100,7 +112,7 @@ Document ─▶ 抽出器（DocKind ごと） ─▶ Candidate（surface, kind, 
 ### 4. スコア（`src/score.rs`、0〜1）
 
 ```
-v = 0.30·prior(kind)·role + 0.30·evidence + 0.20·spread + 0.10·freq + 0.10·human
+v = 0.25·prior(kind)·role + 0.30·evidence + 0.15·spread + 0.05·freq + 0.25·human
 v ×= 減点（一般語の比率、長さ、ほぼ全ファイルに出る、一度だけの言及、短い一般的な日本語、弱い証拠だけ）
 v += (1 − v)·0.35   … 英字の語が日本語の文の中に出た場合
 ```
@@ -126,7 +138,7 @@ v += (1 − v)·0.35   … 英字の語が日本語の文の中に出た場合
   - 型参照 0.15
 - **spread**：文書頻度です。コーパスの約10%（5〜100文書）に出ると満点になります。
 - **freq**：出現頻度です。対数で、500回で満点になります。
-- **human**：人が文章で書いた証拠（本文・見出し・強調・インラインコード・ドキュメント中のコマンド・コミット）があれば 1 です。
+- **human**：人が文章で書いた証拠（本文・見出し・強調・インラインコード・ドキュメント中のコマンド・コミット）がなければ 0。あれば 0.3 に、そうした文書の数に応じた値（対数で、10文書で満点）を足して最大 1 にします。コードの中にしか出ない内部の型名より、文書で説明されている名前を上に置くためです。
 - **減点**：
   - 一般語の比率 r に応じて ×(1 − 0.35·r)。Command は対象外
   - 24文字超は ×0.8、32文字超は ×0.65

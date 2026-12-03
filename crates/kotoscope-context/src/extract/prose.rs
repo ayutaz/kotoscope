@@ -13,7 +13,7 @@
 //! person names are not extracted from free text.
 
 use crate::candidate::{Candidate, Evidence};
-use crate::filter::{is_generic, noise_reason};
+use crate::filter::{is_generic, noise_reason, Noise};
 use crate::lexicon::{is_command_head, is_ja_stopword, CODE_EXT, DATA_EXT};
 use kotoscope_core::kana::{is_hiragana, is_kanji, is_katakana};
 use kotoscope_core::TermKind;
@@ -50,6 +50,9 @@ static ENV_ASSIGN: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"^[A-Za-z_][A-Za-z0-9_]*=").expect("valid regex"));
 static SUBCOMMAND: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"^[a-z][a-z0-9:_-]*$").expect("valid regex"));
+/// A tool or sub-command word (`astro`, `add`, `create-tauri-app`).
+pub(crate) static TOOL_WORD: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"^[a-z][a-z0-9-]*$").expect("valid regex"));
 
 /// Japanese honorifics: the preceding word is a person name.
 const HONORIFICS: &[&str] = &[
@@ -108,8 +111,28 @@ pub(crate) fn extract_line(
 
     // Inline code spans first (their content is not prose).
     for cap in INLINE_CODE.captures_iter(line) {
-        if let Some((surface, kind, ev)) = cap.get(1).and_then(|m| inline_code(m.as_str())) {
-            emit(out, &surface, kind, ev, ja_line);
+        let Some(m) = cap.get(1) else { continue };
+        let commands = shell_commands(m.as_str());
+        if !commands.is_empty() {
+            for (cmd, unknown_tool) in commands {
+                out.push(
+                    Candidate::new(
+                        cmd,
+                        TermKind::Command,
+                        Evidence::ShellCommand,
+                        line_no,
+                        extractor,
+                    )
+                    .in_japanese(ja_line)
+                    .with_unknown_tool(unknown_tool),
+                );
+            }
+        } else if let Some((surface, kind, call)) = inline_code(m.as_str()) {
+            out.push(
+                Candidate::new(surface, kind, Evidence::InlineCode, line_no, extractor)
+                    .in_japanese(ja_line)
+                    .written_as_call(call),
+            );
         }
     }
     let text = INLINE_CODE.replace_all(line, " ");
@@ -135,22 +158,25 @@ pub(crate) fn extract_line(
     });
 }
 
-/// Classify the content of an inline code span.
-fn inline_code(content: &str) -> Option<(String, TermKind, Evidence)> {
+/// Classify the content of an inline code span: the name, its kind, and whether it was
+/// written as a call (`getCollection('blog')`).
+fn inline_code(content: &str) -> Option<(String, TermKind, bool)> {
     let c = content.trim();
-    if let Some(cmd) = command_from(c) {
-        return Some((cmd, TermKind::Command, Evidence::ShellCommand));
-    }
     if c.contains(char::is_whitespace) || has_japanese(c) {
         return None;
     }
+    let call = c.contains('(') && c.trim_end_matches([';', ',']).ends_with(')');
     let c = c.split('(').next().unwrap_or(c);
     let c = c
         .rsplit("::")
         .next()
         .unwrap_or(c)
         .trim_end_matches(['!', ';', ',']);
-    if c.is_empty() || !c.starts_with(|ch: char| ch.is_ascii_alphabetic()) {
+    // An attribute or an expression (`aria-label={x}`, `a=b`) is not a name.
+    if c.is_empty()
+        || !c.starts_with(|ch: char| ch.is_ascii_alphabetic())
+        || c.contains(['=', '{', '}', '[', ']', '<', '>'])
+    {
         return None;
     }
     // A CamelCase span may be a type or a product name; code definitions decide later.
@@ -162,7 +188,7 @@ fn inline_code(content: &str) -> Option<(String, TermKind, Evidence)> {
     } else {
         TermKind::TechTerm
     };
-    Some((c.to_string(), kind, Evidence::InlineCode))
+    Some((c.to_string(), kind, call))
 }
 
 /// Kind of an emphasized span, or `None` when it is a sentence rather than a term.
@@ -190,9 +216,9 @@ fn emphasis_kind(content: &str) -> Option<TermKind> {
     })
 }
 
-/// If `s` is a shell command line starting with a known tool (`cargo test -p x`),
-/// returns its normalized head (`cargo test`): the tool plus up to two sub-command words.
-pub(crate) fn command_from(s: &str) -> Option<String> {
+/// Words of the first command of a shell line, without the prompt, environment
+/// assignments and `sudo`.
+fn command_words(s: &str) -> impl Iterator<Item = &str> {
     let mut t = s.trim();
     for prompt in ["$ ", "% ", "> ", "PS> ", "❯ "] {
         if let Some(rest) = t.strip_prefix(prompt) {
@@ -200,9 +226,66 @@ pub(crate) fn command_from(s: &str) -> Option<String> {
         }
     }
     let first_segment = t.split(['&', '|', ';']).next().unwrap_or("");
-    let mut words = first_segment
+    first_segment
         .split_whitespace()
-        .skip_while(|w| ENV_ASSIGN.is_match(w) || *w == "sudo");
+        .skip_while(|w| ENV_ASSIGN.is_match(w) || *w == "sudo")
+}
+
+/// Commands of one shell line, with `true` when the tool is not a known command head
+/// (to be confirmed by the corpus): `cargo test`, the tool run by a package runner
+/// (`npx astro add react` → `npx astro add` and `astro add`), or an unknown
+/// `tool sub-command` (`astro add react` → `astro add`).
+pub(crate) fn shell_commands(s: &str) -> Vec<(String, bool)> {
+    let mut out = Vec::new();
+    if let Some(cmd) = command_from(s) {
+        out.push((cmd, false));
+        if let Some(inner) = runner_command(s) {
+            out.push((inner, false));
+        }
+    } else if let Some(cmd) = tool_subcommand(s) {
+        out.push((cmd, true));
+    }
+    out
+}
+
+/// `tool sub-command [args]` with lowercase words and no code punctuation → `tool sub`.
+fn tool_subcommand(s: &str) -> Option<String> {
+    if s.contains(['=', '(', ')', '{', '}', ';', '<', '>', '"', '\'', '$', ',']) || has_japanese(s)
+    {
+        return None;
+    }
+    let words: Vec<&str> = s.split_whitespace().collect();
+    if !(2..=6).contains(&words.len()) {
+        return None;
+    }
+    let (tool, sub) = (words[0], words[1]);
+    (TOOL_WORD.is_match(tool) && TOOL_WORD.is_match(sub)).then(|| format!("{tool} {sub}"))
+}
+
+/// The tool run by a package runner (`npx`, `pnpm dlx`, `npm run`...) with its first
+/// sub-command: `npx @biomejs/biome check --write` → `biome check`.
+pub(crate) fn runner_command(s: &str) -> Option<String> {
+    let words: Vec<&str> = command_words(s).collect();
+    let rest = match words.as_slice() {
+        ["npx" | "bunx" | "pnpx", rest @ ..] => rest,
+        ["npm" | "pnpm" | "yarn" | "bun", "run" | "exec" | "dlx" | "x", rest @ ..] => rest,
+        _ => return None,
+    };
+    let mut args = rest.iter().skip_while(|w| w.starts_with('-'));
+    let package = args.next()?;
+    // `@scope/name@version` → `name`
+    let name = package.strip_prefix('@').map_or(*package, |scoped| {
+        scoped.split_once('/').map_or(scoped, |(_, n)| n)
+    });
+    let tool = name.split('@').next().unwrap_or(name);
+    let sub = args.next()?;
+    (TOOL_WORD.is_match(tool) && TOOL_WORD.is_match(sub)).then(|| format!("{tool} {sub}"))
+}
+
+/// If `s` is a shell command line starting with a known tool (`cargo test -p x`),
+/// returns its normalized head (`cargo test`): the tool plus up to two sub-command words.
+pub(crate) fn command_from(s: &str) -> Option<String> {
+    let mut words = command_words(s);
     let head = words.next()?;
     if !is_command_head(head) {
         return None;
@@ -289,7 +372,9 @@ fn english_tokens(text: &str, ja: bool, mut emit: impl FnMut(&str, TermKind)) {
 
 /// Decide whether a single English token is a term candidate, and of which kind.
 fn classify_token(tok: &str, at_sentence_start: bool, ja: bool) -> Option<TermKind> {
-    if tok.contains(['\'', '’']) || noise_reason(tok).is_some() {
+    // Identifiers made of general words (`useState`) are decided later, from the corpus.
+    let noise = noise_reason(tok).filter(|n| *n != Noise::GenericIdentifier);
+    if tok.contains(['\'', '’']) || noise.is_some() {
         return None;
     }
     let has_lower = tok.chars().any(|c| c.is_ascii_lowercase());
@@ -592,6 +677,20 @@ mod tests {
         assert!(has_surface(&c, "extract_terms"));
         let x = find(&c, "OrderLedger").expect("inline code");
         assert_eq!(x.evidence, Evidence::InlineCode);
+        assert!(!x.written_as_call);
+    }
+
+    #[test]
+    fn inline_code_calls_are_marked() {
+        let c =
+            run("`getCollection('blog')` と `prefetch()` と `Foo::bar()` と `getEntry` を使う。");
+        for name in ["getCollection", "prefetch", "bar"] {
+            assert!(find(&c, name).expect(name).written_as_call, "{name}");
+        }
+        assert!(!find(&c, "getEntry").expect("getEntry").written_as_call);
+        // JSX attributes and expressions are not names.
+        let c = run("`aria-label={label()}` と `onClick={() => go()}` を書く。");
+        assert!(!c.iter().any(|x| x.surface.contains('=')), "{c:?}");
     }
 
     #[test]
@@ -631,6 +730,34 @@ mod tests {
         );
         assert_eq!(command_from("let x = 1;"), None);
         assert_eq!(command_from("echo hi"), None);
+    }
+
+    #[test]
+    fn runner_commands_name_the_inner_tool() {
+        let r = |s: &str| runner_command(s);
+        assert_eq!(
+            r("npx @biomejs/biome check --write ./src").as_deref(),
+            Some("biome check")
+        );
+        assert_eq!(r("npx astro add react").as_deref(), Some("astro add"));
+        assert_eq!(r("$ npm run tauri dev").as_deref(), Some("tauri dev"));
+        assert_eq!(r("npx -y astro@latest dev").as_deref(), Some("astro dev"));
+        assert_eq!(r("pnpm dlx create-tauri-app"), None, "no sub-command");
+        assert_eq!(r("npm run build"), None, "a script, not a tool");
+        assert_eq!(r("cargo test"), None, "not a runner");
+    }
+
+    #[test]
+    fn inline_code_tool_and_subcommand() {
+        let c = run("`astro add react` でインテグレーションを追加する。");
+        let cmd = find(&c, "astro add").expect("astro add");
+        assert_eq!(cmd.kind, TermKind::Command);
+        assert!(cmd.unknown_tool, "astro is not a built-in command head");
+        let c = run("Run `npx astro add react` first.");
+        let inner = find(&c, "astro add").expect("inner command of npx");
+        assert!(!inner.unknown_tool, "run through npx, so it is a tool");
+        let c = run("Set `let x = 1` and `foo(bar baz)`.");
+        assert!(!c.iter().any(|x| x.kind == TermKind::Command));
     }
 
     #[test]

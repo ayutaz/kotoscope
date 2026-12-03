@@ -16,8 +16,42 @@ static PROG: Lazy<HashSet<&'static str>> =
     Lazy::new(|| parse_list(include_str!("../data/programming_words.txt")));
 static JA: Lazy<HashSet<&'static str>> =
     Lazy::new(|| parse_list(include_str!("../data/stopwords_ja.txt")));
+/// The "generic programming nouns / verbs" section of `programming_words.txt` (not the
+/// keywords or placeholder names).
+static PROG_NOUNS: Lazy<HashSet<&'static str>> = Lazy::new(|| {
+    section(
+        include_str!("../data/programming_words.txt"),
+        "generic programming nouns",
+    )
+});
 static COMMANDS: Lazy<HashSet<&'static str>> =
     Lazy::new(|| parse_list(include_str!("../data/command_heads.txt")));
+
+/// Words of the section of `text` whose `# --- <title>` header starts with `title`.
+fn section(text: &'static str, title: &str) -> HashSet<&'static str> {
+    let mut inside = false;
+    let mut out = HashSet::new();
+    for line in text.lines() {
+        if let Some(header) = line.trim().strip_prefix("# ---") {
+            inside = header.trim().starts_with(title);
+            continue;
+        }
+        if inside {
+            let w = line.split('#').next().unwrap_or("").trim();
+            if !w.is_empty() {
+                out.insert(w);
+            }
+        }
+    }
+    out
+}
+
+/// `true` if the lowercase word is programming vocabulary (`json`, `url`, `post`) but not a
+/// general English word, a language keyword or a placeholder name. Written in capitals,
+/// such a word is an acronym or a format name (`JSON`, `URL`, `POST`).
+pub(crate) fn is_programming_noun_only(lower: &str) -> bool {
+    PROG_NOUNS.contains(lower) && !EN.contains(lower)
+}
 
 /// File extensions of data / config files: `Cargo.toml` is a file, not a product.
 pub(crate) const DATA_EXT: &[&str] = &[
@@ -132,6 +166,16 @@ mod tests {
         assert!(!is_ja_stopword("受注管理"));
         assert!(is_command_head("cargo"));
         assert!(!is_command_head("serde"));
+    }
+
+    #[test]
+    fn programming_noun_section() {
+        assert!(is_programming_noun_only("json"));
+        assert!(is_programming_noun_only("yaml"));
+        assert!(!is_programming_noun_only("null"), "keyword");
+        assert!(!is_programming_noun_only("todo"), "placeholder");
+        assert!(!is_programming_noun_only("get"), "also general English");
+        assert!(!is_programming_noun_only("kubernetes"));
     }
 
     #[test]

@@ -6,7 +6,7 @@
 
 use crate::candidate::{Candidate, Evidence};
 use crate::extract::code;
-use crate::extract::prose::{command_from, extract_line};
+use crate::extract::prose::{extract_line, shell_commands};
 use kotoscope_core::TermKind;
 
 const SHELL_LANGS: &[&str] = &[
@@ -35,20 +35,29 @@ struct Fence {
     body: String,
 }
 
-fn emit_commands(line: &str, line_no: u32, out: &mut Vec<Candidate>) {
+/// Commands of one line of a shell code block. Commands of tools that are not known
+/// command heads (`astro dev`) are only taken from blocks tagged as shell, since an
+/// untagged or `text` block may hold any text.
+fn emit_commands(line: &str, line_no: u32, tagged_shell: bool, out: &mut Vec<Candidate>) {
     for segment in line
         .split("&&")
         .flat_map(|s| s.split("||"))
         .flat_map(|s| s.split(';'))
     {
-        if let Some(cmd) = command_from(segment) {
-            out.push(Candidate::new(
-                cmd,
-                TermKind::Command,
-                Evidence::ShellCommand,
-                Some(line_no),
-                "markdown_command",
-            ));
+        for (cmd, unknown_tool) in shell_commands(segment) {
+            if unknown_tool && !tagged_shell {
+                continue;
+            }
+            out.push(
+                Candidate::new(
+                    cmd,
+                    TermKind::Command,
+                    Evidence::ShellCommand,
+                    Some(line_no),
+                    "markdown_command",
+                )
+                .with_unknown_tool(unknown_tool),
+            );
         }
     }
 }
@@ -103,7 +112,8 @@ pub(crate) fn extract(text: &str, out: &mut Vec<Candidate>) {
             }
             let lang = f.lang.as_str();
             if SHELL_LANGS.contains(&lang) || code::canonical_language(lang) == Some("shell") {
-                emit_commands(raw, line_no, out);
+                let tagged_shell = !matches!(lang, "" | "text" | "txt");
+                emit_commands(raw, line_no, tagged_shell, out);
             } else {
                 f.body.push_str(raw);
             }

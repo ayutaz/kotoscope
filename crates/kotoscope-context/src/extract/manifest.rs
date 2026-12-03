@@ -5,7 +5,7 @@
 //! explicit author fields (`package.json` `author`, `pyproject.toml` `authors[].name`).
 
 use crate::candidate::{Candidate, Evidence};
-use crate::extract::prose::extract_line;
+use crate::extract::prose::{extract_line, TOOL_WORD};
 use crate::filter::is_generic;
 use kotoscope_core::{Document, TermKind};
 use once_cell::sync::Lazy;
@@ -202,9 +202,19 @@ fn npm(text: &str, out: &mut Vec<Candidate>) -> Result<(), String> {
                 Evidence::ManifestScript,
                 &needle,
             );
-            let tool = cmd.as_str().and_then(|c| c.split_whitespace().next());
+            let mut words = cmd.as_str().unwrap_or("").split_whitespace();
+            let tool = words.next();
             if let Some(tool) = tool.filter(|t| PLAIN_COMMAND.is_match(t) && !is_generic(t)) {
                 sink.push(tool, TermKind::Command, Evidence::ManifestScript, &needle);
+                // `"dev": "astro dev --port 3000"` → `astro dev`
+                if let Some(sub) = words.next().filter(|w| TOOL_WORD.is_match(w)) {
+                    sink.push(
+                        &format!("{tool} {sub}"),
+                        TermKind::Command,
+                        Evidence::ManifestScript,
+                        &needle,
+                    );
+                }
             }
         }
     }
@@ -479,7 +489,7 @@ mod tests {
             r#"{
               "name": "@acme/tsubame-web",
               "author": "Hanako Sato <hanako@example.com> (https://example.com)",
-              "scripts": { "build": "vite build", "lint": "eslint ." },
+              "scripts": { "build": "vite build", "lint": "eslint .", "dev": "astro dev --port 3000" },
               "dependencies": { "react": "^18", "@tanstack/react-query": "^5", "@types/node": "*" },
               "devDependencies": { "vitest": "^1" }
             }"#,
@@ -491,6 +501,12 @@ mod tests {
         assert!(!any_contains(&c, "types"));
         assert!(has(&c, "npm run build", TermKind::Command));
         assert!(has(&c, "vite", TermKind::Command));
+        assert!(
+            has(&c, "vite build", TermKind::Command),
+            "tool and sub-command"
+        );
+        assert!(has(&c, "astro dev", TermKind::Command));
+        assert!(!any_contains(&c, "eslint ."));
         assert!(has(&c, "Hanako Sato", TermKind::Person));
         assert!(!any_contains(&c, "@"));
         let p = find(&c, "tsubame-web").expect("project");

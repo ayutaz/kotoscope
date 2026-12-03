@@ -70,6 +70,188 @@ fn tie_prefers_the_more_formal_casing() {
     assert_eq!(t.variants, vec!["hanamipay".to_string()]);
 }
 
+fn manifest(path: &str, deps: &[&str]) -> Document {
+    let deps: Vec<String> = deps
+        .iter()
+        .map(|d| format!("\"{d}\": \"^1.0.0\""))
+        .collect();
+    doc(
+        DocKind::Manifest,
+        path,
+        &format!(
+            "{{\"name\": \"{}\", \"dependencies\": {{{}}}}}",
+            path.replace(['/', '.'], "-"),
+            deps.join(", ")
+        ),
+    )
+}
+
+#[test]
+fn prose_spelling_is_preferred_over_package_spelling() {
+    // The package name `svelte` is declared more often than "Svelte" is written in prose,
+    // but people type the name the way they write it in sentences.
+    let mut docs: Vec<Document> = (0..4)
+        .map(|i| manifest(&format!("pkg{i}/package.json"), &["svelte"]))
+        .collect();
+    docs.push(md("a.md", "Svelte でコンポーネントを書く。\n"));
+    docs.push(md("b.md", "Svelte の設定。\n"));
+    let terms = run(&docs);
+    let t = term(&terms, "Svelte").expect("Svelte is the main spelling");
+    assert_eq!(
+        t.kind,
+        TermKind::Library,
+        "kind still comes from the manifest"
+    );
+}
+
+#[test]
+fn frequent_second_spelling_becomes_its_own_term() {
+    let mut docs: Vec<Document> = (0..4)
+        .map(|i| manifest(&format!("pkg{i}/package.json"), &["svelte"]))
+        .collect();
+    for i in 0..3 {
+        docs.push(md(
+            &format!("doc{i}.md"),
+            "Svelte でコンポーネントを書く。\n",
+        ));
+    }
+    let terms = run(&docs);
+    let main = term(&terms, "Svelte").expect("Svelte");
+    let second = term(&terms, "svelte").expect("svelte is kept as a second spelling");
+    assert!(main.score > second.score, "the main spelling ranks first");
+    assert!(!main.variants.contains(&"svelte".to_string()));
+    assert_eq!(second.kind, TermKind::Library);
+    // Both spellings stay one term for counting purposes.
+    assert_eq!(second.frequency, main.frequency);
+}
+
+#[test]
+fn package_name_spelling_is_kept_even_when_rare() {
+    // "React" is written in prose far more often than the package name `react` is declared,
+    // but `react` is typed as is (imports, `npm install react`).
+    let mut docs: Vec<Document> = (0..20)
+        .map(|i| {
+            md(
+                &format!("doc{i}.md"),
+                "React でコンポーネントを書く。React を使う。\n",
+            )
+        })
+        .collect();
+    docs.push(manifest("a/package.json", &["react"]));
+    docs.push(manifest("b/package.json", &["react"]));
+    let terms = run(&docs);
+    assert!(term(&terms, "React").is_some());
+    assert!(term(&terms, "react").is_some(), "package name spelling");
+}
+
+#[test]
+fn max_terms_counts_a_term_once_with_its_second_spelling() {
+    let mut docs: Vec<Document> = (0..4)
+        .map(|i| manifest(&format!("pkg{i}/package.json"), &["svelte"]))
+        .collect();
+    for i in 0..3 {
+        docs.push(md(
+            &format!("doc{i}.md"),
+            "Svelte で書く。Hanami を使う。\n",
+        ));
+    }
+    let r = extract_terms(
+        &docs,
+        &ExtractOptions {
+            max_terms: 1,
+            min_score: 0.0,
+            role: None,
+        },
+    );
+    let surfaces: Vec<&str> = r.terms.iter().map(|t| t.surface.as_str()).collect();
+    assert_eq!(surfaces, vec!["Svelte", "svelte"]);
+}
+
+#[test]
+fn separator_variants_can_be_second_spellings() {
+    let mut docs: Vec<Document> = (0..3)
+        .map(|i| manifest(&format!("pkg{i}/package.json"), &["react-dom"]))
+        .collect();
+    for i in 0..3 {
+        docs.push(md(&format!("doc{i}.md"), "React DOM で描画する。\n"));
+    }
+    let terms = run(&docs);
+    assert!(term(&terms, "React DOM").is_some());
+    assert!(term(&terms, "react-dom").is_some());
+}
+
+#[test]
+fn documented_api_names_made_of_general_words_are_kept() {
+    let terms = run(&[
+        md("a.md", "`useState` で状態を持つ。\n"),
+        md("b.md", "Call `useState()` at the top level.\n"),
+        md("c.md", "`client:load` を付ける。\n"),
+        md("d.md", "Use the `client:load` directive.\n"),
+        md("e.md", "Read `import.meta.env` here.\n"),
+        md("f.md", "`import.meta.env` で読む。\n"),
+        doc(
+            DocKind::Code,
+            "src/a.ts",
+            "export function getValue() {}\nexport function useState() {}\n",
+        ),
+        md("g.md", "`getValue` を呼ぶ。\n"),
+    ]);
+    for name in ["useState", "client:load", "import.meta.env"] {
+        assert!(term(&terms, name).is_some(), "{name}");
+    }
+    // Defined, but written about in one document only: still a general identifier.
+    assert!(term(&terms, "getValue").is_none());
+}
+
+#[test]
+fn inline_commands_need_a_known_tool() {
+    let terms = run(&[
+        doc(DocKind::Manifest, "package.json", "{\"name\": \"astro\"}"),
+        md("a.md", "`astro add react` で追加する。\n"),
+        md("b.md", "`chmod plus` と `hello world` を書く。\n"),
+        // An internal module is not a command-line tool.
+        doc(
+            DocKind::Manifest,
+            "Cargo.toml",
+            "[package]\nname = \"x-app\"\n[dependencies]\ninline = { path = \"../inline\" }\n",
+        ),
+        md("c.md", "`inline code` を書く。\n"),
+    ]);
+    let t = term(&terms, "astro add").expect("astro is a known tool of the corpus");
+    assert_eq!(t.kind, TermKind::Command);
+    assert!(term(&terms, "chmod plus").is_none());
+    assert!(term(&terms, "hello world").is_none());
+    assert!(term(&terms, "inline code").is_none());
+}
+
+#[test]
+fn call_notation_is_a_spelling_of_the_function_name() {
+    let mut docs: Vec<Document> = (0..3)
+        .map(|i| {
+            md(
+                &format!("call{i}.md"),
+                "`getCollection('blog')` で取得する。\n",
+            )
+        })
+        .collect();
+    for i in 0..2 {
+        docs.push(md(
+            &format!("prose{i}.md"),
+            "You can use getCollection to query.\n",
+        ));
+    }
+    docs.push(doc(
+        DocKind::Code,
+        "src/a.ts",
+        "export function getCollection() {}\n",
+    ));
+    let terms = run(&docs);
+    let name = term(&terms, "getCollection").expect("getCollection");
+    let call = term(&terms, "getCollection()").expect("the call notation is kept");
+    assert_eq!(name.frequency, call.frequency, "one term, two spellings");
+    assert!(name.score > call.score);
+}
+
 #[test]
 fn abbreviation_kind_requires_an_all_caps_surface() {
     let terms = run(&[

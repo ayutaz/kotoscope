@@ -1,7 +1,7 @@
 //! Noise filtering: rejects tokens that must never become IME terms
 //! (generic words, numbers, hashes, UUIDs, URLs, e-mail addresses, paths, secrets...).
 
-use crate::lexicon::{is_file_extension, is_ja_stopword, is_stopword};
+use crate::lexicon::{is_file_extension, is_ja_stopword, is_programming_noun_only, is_stopword};
 use crate::split::split_identifier;
 use once_cell::sync::Lazy;
 use regex::Regex;
@@ -26,6 +26,9 @@ pub(crate) enum Noise {
     Path,
     Secret,
     Generic,
+    /// An identifier made of general words (`useState`, `client:load`, `import.meta.env`):
+    /// noise unless the corpus documents it as a name (see `aggregate`).
+    GenericIdentifier,
 }
 
 static NUMERIC: Lazy<Regex> = Lazy::new(|| {
@@ -102,9 +105,40 @@ pub(crate) fn noise_reason(surface: &str) -> Option<Noise> {
         return Some(Noise::TooLong);
     }
     if is_generic(s) && !is_capitalized_compound(s) {
-        return Some(Noise::Generic);
+        return Some(if is_identifier_compound(s) {
+            Noise::GenericIdentifier
+        } else {
+            Noise::Generic
+        });
     }
     None
+}
+
+/// A code identifier of two or more words starting in lowercase: `camelCase`,
+/// `snake_case`, a `namespace:directive`, or a dotted chain of three or more parts
+/// (`import.meta.env`).
+pub(crate) fn is_identifier_compound(s: &str) -> bool {
+    let ident_part = |p: &str| {
+        p.starts_with(|c: char| c.is_ascii_alphabetic())
+            && p.chars().all(|c| c.is_ascii_alphanumeric())
+    };
+    if !s.starts_with(|c: char| c.is_ascii_lowercase()) || alpha_words(s).len() < 2 {
+        return false;
+    }
+    let camel =
+        s.chars().all(|c| c.is_ascii_alphanumeric()) && s.chars().any(|c| c.is_ascii_uppercase());
+    let snake = s.contains('_')
+        && s.chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+    let directive = !s.contains("::")
+        && s.split(':').count() == 2
+        && s.split(':').all(|p| {
+            p.starts_with(|c: char| c.is_ascii_lowercase())
+                && p.chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+        });
+    let dotted = s.split('.').count() >= 3 && s.split('.').all(ident_part);
+    camel || snake || directive || dotted
 }
 
 /// Words of `s` that contain at least one letter (pure digit parts are ignored).
@@ -144,6 +178,12 @@ fn is_capitalized_compound(s: &str) -> bool {
 /// ```
 pub fn is_generic(surface: &str) -> bool {
     let s = surface.trim();
+    if let Some(generic) = acronym_is_generic(s) {
+        return generic;
+    }
+    if let Some(generic) = numbered_word_is_generic(s) {
+        return generic;
+    }
     if word_is_generic(s) {
         return true;
     }
@@ -161,6 +201,43 @@ pub fn is_generic(surface: &str) -> bool {
     }
     let words = alpha_words(s);
     !words.is_empty() && words.iter().all(|w| word_is_generic(w))
+}
+
+/// For a short all-capitals token (`YAML`, `E2E`, `TODO`), whether it is a general word;
+/// `None` for any other token.
+///
+/// - With a digit (`E2E`, `S3`) it is one acronym, not letters around a number.
+/// - A programming noun written in capitals (`JSON`, `URI`, `POST`) names a format or a
+///   protocol. Keywords and placeholders (`NULL`, `TODO`) and ordinary English words
+///   (`NOT`, `NOTE`) written in capitals stay general.
+fn acronym_is_generic(s: &str) -> Option<bool> {
+    let n = s.chars().count();
+    let acronym = (2..=5).contains(&n)
+        && s.chars()
+            .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit())
+        && s.starts_with(|c: char| c.is_ascii_uppercase());
+    if !acronym {
+        return None;
+    }
+    if s.chars().any(|c| c.is_ascii_digit()) {
+        return Some(false);
+    }
+    let lower = s.to_ascii_lowercase();
+    Some(is_stopword(&lower) && !is_programming_noun_only(&lower))
+}
+
+/// For a lowercase word followed by a number (`base64`, `utf16`, `test1`), whether it is a
+/// general word; `None` for any other token. The whole word decides (`utf8` is listed),
+/// and a general word with a number of two or more digits is a format or standard name
+/// (`base64`), while one with a single digit is a throwaway name (`test1`).
+fn numbered_word_is_generic(s: &str) -> Option<bool> {
+    let letters = s.trim_end_matches(|c: char| c.is_ascii_digit());
+    let digits = s.len() - letters.len();
+    let shape = digits > 0 && letters.len() >= 2 && letters.chars().all(|c| c.is_ascii_lowercase());
+    if !shape {
+        return None;
+    }
+    Some(is_stopword(s) || (digits < 2 && is_stopword(letters)))
 }
 
 /// Fraction of the words of `surface` that are general words, in `[0, 1]`.
@@ -278,6 +355,64 @@ mod tests {
             "socket.io",
         ] {
             assert_eq!(noise_reason(w), None, "{w} should be accepted");
+        }
+    }
+
+    #[test]
+    fn words_with_a_number_are_one_word() {
+        // `base64`, `utf16`: a format name, not the general word `base` and a number.
+        for w in ["base64", "utf16", "sha256"] {
+            assert_eq!(noise_reason(w), None, "{w} should be accepted");
+        }
+        // A general word with a single digit is a throwaway name.
+        for w in ["test1", "item2", "utf8"] {
+            assert!(noise_reason(w).is_some(), "{w} should be rejected");
+        }
+    }
+
+    #[test]
+    fn identifiers_of_general_words_are_marked_separately() {
+        for w in [
+            "useState",
+            "getValue",
+            "client:load",
+            "import.meta.env",
+            "user_id",
+        ] {
+            assert_eq!(noise_reason(w), Some(Noise::GenericIdentifier), "{w}");
+        }
+        for w in ["value", "real-time", "error-message", "index.ts", "e.g"] {
+            assert_eq!(noise_reason(w), Some(Noise::Generic), "{w}");
+        }
+    }
+
+    #[test]
+    fn capitalized_programming_nouns_are_acronyms() {
+        // Written in capitals, a programming noun names a format or protocol.
+        for w in ["YAML", "TOML", "JSON", "URI", "POST", "UI", "SQL"] {
+            assert_eq!(noise_reason(w), None, "{w} should be accepted");
+        }
+        // Acronyms with digits are one word, not letters around a number.
+        for w in ["E2E", "S3", "I18N"] {
+            assert_eq!(noise_reason(w), None, "{w} should be accepted");
+        }
+        // Keywords, placeholders, comment markers and English words shouted in capitals.
+        for w in [
+            "TODO", "FIXME", "XXX", "NULL", "TRUE", "NOT", "MUST", "NOTE", "README",
+        ] {
+            assert_eq!(
+                noise_reason(w),
+                Some(Noise::Generic),
+                "{w} should be rejected"
+            );
+        }
+        // Lowercase forms are still general words.
+        for w in ["yaml", "json", "post"] {
+            assert_eq!(
+                noise_reason(w),
+                Some(Noise::Generic),
+                "{w} should be rejected"
+            );
         }
     }
 

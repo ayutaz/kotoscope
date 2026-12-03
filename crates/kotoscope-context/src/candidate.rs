@@ -107,6 +107,11 @@ pub(crate) struct Candidate {
     pub line: Option<u32>,
     /// Name of the extractor, recorded in `Provenance::extractor`.
     pub extractor: &'static str,
+    /// A command (`astro add`) whose tool is not a known command head: it is a term only
+    /// if the corpus knows the tool (as a package, dependency or script tool).
+    pub unknown_tool: bool,
+    /// Written as a call in inline code (`getCollection()`); the surface is the bare name.
+    pub written_as_call: bool,
 }
 
 impl Candidate {
@@ -124,11 +129,23 @@ impl Candidate {
             ja_context: false,
             line,
             extractor,
+            unknown_tool: false,
+            written_as_call: false,
         }
     }
 
     pub(crate) fn in_japanese(mut self, ja: bool) -> Self {
         self.ja_context = ja;
+        self
+    }
+
+    pub(crate) fn written_as_call(mut self, call: bool) -> Self {
+        self.written_as_call = call;
+        self
+    }
+
+    pub(crate) fn with_unknown_tool(mut self, unknown: bool) -> Self {
+        self.unknown_tool = unknown;
         self
     }
 }
