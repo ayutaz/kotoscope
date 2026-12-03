@@ -47,8 +47,9 @@ where
 /// It performs no conversion at all: every key is answered with `consumed: false` and
 /// `InputMode::Direct`, so the text service passes keys to the application unchanged. It holds no
 /// dictionary, so `Status` reports no project, no layers and zero entries. Requests it cannot
-/// serve (`Lookup`, `Commit`, `Reload`) are answered with `ErrorCode::Unsupported` rather than
-/// with fabricated empty results.
+/// serve (`Lookup`, `Commit`, `Reload`, `SetMode`, `SelectCandidate`, `SetConfig`,
+/// `CommitComposition`) are answered with `ErrorCode::Unsupported` rather than with fabricated
+/// results.
 #[derive(Debug, Default)]
 pub struct PassthroughHandler {
     sensitivity: InputSensitivity,
@@ -291,6 +292,28 @@ mod tests {
             surface: "仮名".into(),
         }));
         assert_unsupported(h.handle(Request::Reload));
+        // Engine-side composition requests: no composer, so nothing to switch, select or commit.
+        for mode in [InputMode::Hiragana, InputMode::Katakana, InputMode::Direct] {
+            assert_unsupported(h.handle(Request::SetMode { mode }));
+        }
+        assert_unsupported(h.handle(Request::SelectCandidate { index: 0 }));
+        assert_unsupported(h.handle(Request::SetConfig {
+            live_conversion: Some(true),
+        }));
+        assert_unsupported(h.handle(Request::SetConfig {
+            live_conversion: None,
+        }));
+        assert_unsupported(h.handle(Request::CommitComposition));
+        // None of them disturbs the passthrough: keys are still not consumed.
+        assert!(matches!(
+            h.handle(Request::Key {
+                event: KeyEvent {
+                    key: Key::Char('a'),
+                    modifiers: Modifiers::default(),
+                },
+            }),
+            Response::Composition { ref state } if !state.consumed && state.mode == InputMode::Direct
+        ));
     }
 
     #[test]
