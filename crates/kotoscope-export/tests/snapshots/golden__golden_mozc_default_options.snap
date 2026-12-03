@@ -1,0 +1,27 @@
+---
+source: crates/kotoscope-export/tests/golden.rs
+expression: "golden(ExportFormat::Mozc, &ExportOptions::default())"
+---
+format: mozc
+encoding: UTF-8 without BOM
+--- file (␍ = CR) ---
+# KotoScope export (Mozc)
+# 列: 読み, 単語, 品詞, コメント（タブ区切り、UTF-8）
+えーてぃーあんどてぃー	AT&T	固有名詞
+くおーてっど	"quoted"	名詞
+ことすこーぷ	KotoScope	固有名詞
+ことすこーぷくらうど	KotoScope Cloud	固有名詞
+ことすこーぷしゃ	コトスコープ社	組織
+こーどれびゅー	Code Review, v2	名詞
+しーぷらすぷらす	C++	名詞
+ていしんらいご	低信頼語	名詞
+のーどじぇいえす	Node.js	固有名詞
+ぽすとぐれすきゅーえる	PostgreSQL	固有名詞
+やまだたろう	山田太郎	人名
+ようけんていぎ	要件定義	名詞
+--- report ---
+written: 12
+disabled: 1
+skipped: "tab\tword" "たぶ": 表記に制御文字（タブ・改行など）を含む
+skipped: "漢字読み" "漢字": 読みにこの形式で使えない文字 '漢' を含む
+skipped: "PostgreSQL" "ぽすとぐれすきゅーえる": 同じ行がすでにある

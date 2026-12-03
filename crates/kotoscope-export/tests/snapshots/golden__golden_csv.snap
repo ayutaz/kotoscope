@@ -1,0 +1,26 @@
+---
+source: crates/kotoscope-export/tests/golden.rs
+expression: "golden(ExportFormat::Csv, &fixture_options())"
+---
+format: csv
+encoding: UTF-8 without BOM
+--- file (␍ = CR) ---
+surface,reading,readings,kind,layer,weight,provenance,comment␍
+AT&T,えーてぃーあんどてぃー,"[{""kana"":""えーてぃーあんどてぃー"",""source"":""lexicon"",""confidence"":0.9}]",brand,project:demo,0.5,[],␍
+"""quoted""",くおーてっど,"[{""kana"":""くおーてっど"",""source"":""lexicon"",""confidence"":0.9}]",other,project:demo,0.5,[],␍
+KotoScope,ことすこーぷ,"[{""kana"":""ことすこーぷ"",""source"":""lexicon"",""confidence"":0.9}]",project,project:demo,0.5,[],␍
+KotoScope Cloud,ことすこーぷくらうど,"[{""kana"":""ことすこーぷくらうど"",""source"":""lexicon"",""confidence"":0.9}]",product,project:demo,0.5,[],␍
+コトスコープ社,ことすこーぷしゃ,"[{""kana"":""ことすこーぷしゃ"",""source"":""lexicon"",""confidence"":0.9}]",organization,project:demo,0.5,[],␍
+"Code Review, v2",こーどれびゅー,"[{""kana"":""こーどれびゅー"",""source"":""lexicon"",""confidence"":0.9}]",tech_term,project:demo,0.5,[],␍
+C++,しーぷらすぷらす,"[{""kana"":""しーぷらすぷらす"",""source"":""lexicon"",""confidence"":0.9}]",tech_term,project:demo,0.5,[],␍
+Node.js,のーどじぇいえす,"[{""kana"":""のーどじぇいえす"",""source"":""lexicon"",""confidence"":0.9}]",library,project:demo,0.5,[],␍
+PostgreSQL,ぽすとぐれすきゅーえる,"[{""kana"":""ぽすとぐれすきゅーえる"",""source"":""lexicon"",""confidence"":0.95},{""kana"":""ぽすぐれ"",""source"":""lexicon"",""confidence"":0.6}]",library,project:demo,0.8,"[{""source_id"":""demo"",""path"":""Cargo.toml"",""line"":3,""extractor"":""cargo_toml""}]",DB製品名␍
+PostgreSQL,ぽすとぐれすきゅーえる,"[{""kana"":""ぽすとぐれすきゅーえる"",""source"":""lexicon"",""confidence"":0.9}]",library,user,0.5,[],␍
+山田太郎,やまだたろう,"[{""kana"":""やまだたろう"",""source"":""lexicon"",""confidence"":1.0}]",person,project:demo,0.5,[],␍
+要件定義,ようけんていぎ,"[{""kana"":""ようけんていぎ"",""source"":""lexicon"",""confidence"":0.9}]",business_term,project:demo,0.5,[],業務	用語␍
+--- report ---
+written: 12
+disabled: 1
+skipped: "tab\tword" "たぶ": 表記に制御文字（タブ・改行など）を含む
+skipped: "低信頼語" "ていしんらいご": 読みの確信度 0.1 が下限 0.3 未満
+skipped: "漢字読み" "漢字": 読みにこの形式で使えない文字 '漢' を含む

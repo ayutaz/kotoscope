@@ -1,0 +1,25 @@
+---
+source: crates/kotoscope-export/tests/golden.rs
+expression: "golden(ExportFormat::Jsonl, &fixture_options())"
+---
+format: jsonl
+encoding: UTF-8 without BOM
+--- file (␍ = CR) ---
+{"surface":"AT&T","reading":"えーてぃーあんどてぃー","readings":[{"kana":"えーてぃーあんどてぃー","source":"lexicon","confidence":0.9}],"kind":"brand","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"\"quoted\"","reading":"くおーてっど","readings":[{"kana":"くおーてっど","source":"lexicon","confidence":0.9}],"kind":"other","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"KotoScope","reading":"ことすこーぷ","readings":[{"kana":"ことすこーぷ","source":"lexicon","confidence":0.9}],"kind":"project","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"KotoScope Cloud","reading":"ことすこーぷくらうど","readings":[{"kana":"ことすこーぷくらうど","source":"lexicon","confidence":0.9}],"kind":"product","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"コトスコープ社","reading":"ことすこーぷしゃ","readings":[{"kana":"ことすこーぷしゃ","source":"lexicon","confidence":0.9}],"kind":"organization","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"Code Review, v2","reading":"こーどれびゅー","readings":[{"kana":"こーどれびゅー","source":"lexicon","confidence":0.9}],"kind":"tech_term","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"C++","reading":"しーぷらすぷらす","readings":[{"kana":"しーぷらすぷらす","source":"lexicon","confidence":0.9}],"kind":"tech_term","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"Node.js","reading":"のーどじぇいえす","readings":[{"kana":"のーどじぇいえす","source":"lexicon","confidence":0.9}],"kind":"library","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"PostgreSQL","reading":"ぽすとぐれすきゅーえる","readings":[{"kana":"ぽすとぐれすきゅーえる","source":"lexicon","confidence":0.95},{"kana":"ぽすぐれ","source":"lexicon","confidence":0.6}],"kind":"library","layer":"project:demo","weight":0.8,"provenance":[{"source_id":"demo","path":"Cargo.toml","line":3,"extractor":"cargo_toml"}],"comment":"DB製品名"}
+{"surface":"PostgreSQL","reading":"ぽすとぐれすきゅーえる","readings":[{"kana":"ぽすとぐれすきゅーえる","source":"lexicon","confidence":0.9}],"kind":"library","layer":"user","weight":0.5,"provenance":[]}
+{"surface":"山田太郎","reading":"やまだたろう","readings":[{"kana":"やまだたろう","source":"lexicon","confidence":1.0}],"kind":"person","layer":"project:demo","weight":0.5,"provenance":[]}
+{"surface":"要件定義","reading":"ようけんていぎ","readings":[{"kana":"ようけんていぎ","source":"lexicon","confidence":0.9}],"kind":"business_term","layer":"project:demo","weight":0.5,"provenance":[],"comment":"業務\t用語"}
+--- report ---
+written: 12
+disabled: 1
+skipped: "tab\tword" "たぶ": 表記に制御文字（タブ・改行など）を含む
+skipped: "低信頼語" "ていしんらいご": 読みの確信度 0.1 が下限 0.3 未満
+skipped: "漢字読み" "漢字": 読みにこの形式で使えない文字 '漢' を含む

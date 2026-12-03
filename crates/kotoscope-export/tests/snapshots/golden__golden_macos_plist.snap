@@ -1,0 +1,92 @@
+---
+source: crates/kotoscope-export/tests/golden.rs
+expression: "golden(ExportFormat::MacosUserDictionaryPlist, &fixture_options())"
+---
+format: macos
+encoding: UTF-8 without BOM
+--- file (␍ = CR) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>phrase</key>
+		<string>AT&amp;T</string>
+		<key>shortcut</key>
+		<string>えーてぃーあんどてぃー</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>"quoted"</string>
+		<key>shortcut</key>
+		<string>くおーてっど</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>KotoScope</string>
+		<key>shortcut</key>
+		<string>ことすこーぷ</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>KotoScope Cloud</string>
+		<key>shortcut</key>
+		<string>ことすこーぷくらうど</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>コトスコープ社</string>
+		<key>shortcut</key>
+		<string>ことすこーぷしゃ</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>Code Review, v2</string>
+		<key>shortcut</key>
+		<string>こーどれびゅー</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>C++</string>
+		<key>shortcut</key>
+		<string>しーぷらすぷらす</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>Node.js</string>
+		<key>shortcut</key>
+		<string>のーどじぇいえす</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>PostgreSQL</string>
+		<key>shortcut</key>
+		<string>ぽすぐれ</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>PostgreSQL</string>
+		<key>shortcut</key>
+		<string>ぽすとぐれすきゅーえる</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>山田太郎</string>
+		<key>shortcut</key>
+		<string>やまだたろう</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
+		<string>要件定義</string>
+		<key>shortcut</key>
+		<string>ようけんていぎ</string>
+	</dict>
+</array>
+</plist>
+--- report ---
+written: 12
+disabled: 1
+skipped: "tab\tword" "たぶ": 表記に制御文字（タブ・改行など）を含む
+skipped: "低信頼語" "ていしんらいご": 読みの確信度 0.1 が下限 0.3 未満
+skipped: "漢字読み" "漢字": 読みにこの形式で使えない文字 '漢' を含む
+skipped: "PostgreSQL" "ぽすとぐれすきゅーえる": 同じ行がすでにある

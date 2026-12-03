@@ -876,7 +876,17 @@ dependencies = [
  "assert_cmd",
  "clap",
  "directories",
+ "kotoscope-bench",
+ "kotoscope-context",
  "kotoscope-core",
+ "kotoscope-dictionary",
+ "kotoscope-export",
+ "kotoscope-indexer",
+ "kotoscope-pipeline",
+ "kotoscope-profiles",
+ "kotoscope-ranking",
+ "kotoscope-reading",
+ "kotoscope-security",
  "predicates",
  "serde",
  "serde_json",
@@ -943,6 +953,7 @@ dependencies = [
 name = "kotoscope-ime"
 version = "0.1.0"
 dependencies = [
+ "criterion",
  "kotoscope-core",
  "kotoscope-protocol",
  "proptest",
@@ -964,6 +975,20 @@ dependencies = [
  "sha2",
  "tempfile",
  "zip",
+]
+
+[[package]]
+name = "kotoscope-pipeline"
+version = "0.1.0"
+dependencies = [
+ "kotoscope-context",
+ "kotoscope-core",
+ "kotoscope-dictionary",
+ "kotoscope-indexer",
+ "kotoscope-reading",
+ "kotoscope-security",
+ "serde",
+ "tempfile",
 ]
 
 [[package]]

@@ -10,7 +10,13 @@ authors.workspace = true
 
 [dependencies]
 kotoscope-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+csv.workspace = true
+quick-xml.workspace = true
+unicode-normalization.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
 tempfile.workspace = true
+insta.workspace = true

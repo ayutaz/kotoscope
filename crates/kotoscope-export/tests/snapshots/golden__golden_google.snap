@@ -1,0 +1,28 @@
+---
+source: crates/kotoscope-export/tests/golden.rs
+expression: "golden(ExportFormat::GoogleJapaneseInput, &fixture_options())"
+---
+format: google
+encoding: UTF-8 without BOM
+--- file (␍ = CR) ---
+# KotoScope export (Google日本語入力)
+# 列: 読み, 単語, 品詞, コメント（タブ区切り、UTF-8）
+えーてぃーあんどてぃー	AT&T	固有名詞	KotoScope project:demo brand
+くおーてっど	"quoted"	名詞	KotoScope project:demo other
+ことすこーぷ	KotoScope	固有名詞	KotoScope project:demo project
+ことすこーぷくらうど	KotoScope Cloud	固有名詞	KotoScope project:demo product
+ことすこーぷしゃ	コトスコープ社	組織	KotoScope project:demo organization
+こーどれびゅー	Code Review, v2	名詞	KotoScope project:demo tech_term
+しーぷらすぷらす	C++	名詞	KotoScope project:demo tech_term
+のーどじぇいえす	Node.js	固有名詞	KotoScope project:demo library
+ぽすぐれ	PostgreSQL	固有名詞	DB製品名 / KotoScope project:demo library
+ぽすとぐれすきゅーえる	PostgreSQL	固有名詞	DB製品名 / KotoScope project:demo library
+やまだたろう	山田太郎	人名	KotoScope project:demo person
+ようけんていぎ	要件定義	名詞	業務 用語 / KotoScope project:demo business_term
+--- report ---
+written: 12
+disabled: 1
+skipped: "tab\tword" "たぶ": 表記に制御文字（タブ・改行など）を含む
+skipped: "低信頼語" "ていしんらいご": 読みの確信度 0.1 が下限 0.3 未満
+skipped: "漢字読み" "漢字": 読みにこの形式で使えない文字 '漢' を含む
+skipped: "PostgreSQL" "ぽすとぐれすきゅーえる": 同じ行がすでにある
