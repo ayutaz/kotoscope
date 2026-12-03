@@ -1,0 +1,333 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUST_BACKTRACE: "1"
+
+jobs:
+  detect:
+    name: Detect components
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      fuzz: ${{ steps.detect.outputs.fuzz }}
+      macos: ${{ steps.detect.outputs.macos }}
+      macos_installer: ${{ steps.detect.outputs.macos_installer }}
+      windows: ${{ steps.detect.outputs.windows }}
+      windows_installer: ${{ steps.detect.outputs.windows_installer }}
+      vscode: ${{ steps.detect.outputs.vscode }}
+      shell: ${{ steps.detect.outputs.shell }}
+      desktop: ${{ steps.detect.outputs.desktop }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: detect
+        run: scripts/ci-detect.sh
+
+  rust-lint:
+    name: Rust lint (fmt, clippy, doc)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: cargo doc
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --all-features --locked
+
+  rust:
+    name: Rust (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    # windows-11-arm is the newest image; keep it informative until it proves stable.
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        experimental: [false]
+        include:
+          - os: windows-11-arm
+            experimental: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: cargo test (all targets)
+        run: cargo test --workspace --all-targets --all-features --locked
+      - name: cargo test (doc tests)
+        run: cargo test --workspace --doc --all-features --locked
+      - name: Build CLI (release)
+        run: cargo build --release --locked -p kotoscope-cli
+      - name: CLI smoke test
+        run: |
+          bin=target/release/kotoscope
+          if [ -f "$bin.exe" ]; then bin="$bin.exe"; fi
+          "$bin" --version | tee version.txt
+          grep -Eq '^kotoscope [0-9]+\.[0-9]+\.[0-9]+' version.txt
+          "$bin" --help
+
+  python:
+    name: Python tooling
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+      - run: uv sync --locked
+      - name: ruff check
+        run: uv run --locked ruff check --output-format=github .
+      - name: ruff format --check
+        run: uv run --locked ruff format --check .
+      - name: mypy
+        run: uv run --locked mypy
+      - name: pytest
+        run: uv run --locked pytest
+
+  data-and-docs:
+    name: Dictionaries, docs, scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+      - name: Validate dictionary TSV files
+        run: scripts/validate-dictionaries.sh
+      - name: Check Markdown links (offline)
+        run: scripts/check-links.sh
+      - name: shellcheck scripts/
+        run: shellcheck scripts/*.sh
+
+  macos-ime:
+    name: macOS IME (Swift)
+    needs: detect
+    if: needs.detect.outputs.macos == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: platforms/macos
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift --version
+      - run: swift build
+      - run: swift test
+
+  windows-ime:
+    name: Windows IME (TSF DLL)
+    needs: detect
+    if: needs.detect.outputs.windows == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: platforms/windows
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: cargo clippy
+        run: cargo clippy --manifest-path platforms/windows/Cargo.toml --workspace --all-targets --locked -- -D warnings
+      - name: cargo test
+        run: cargo test --manifest-path platforms/windows/Cargo.toml --workspace --all-targets --locked
+      - name: cargo build --release
+        run: cargo build --manifest-path platforms/windows/Cargo.toml --workspace --release --locked
+
+  vscode:
+    name: VS Code extension
+    needs: detect
+    if: needs.detect.outputs.vscode == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: integrations/vscode
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: integrations/vscode/package-lock.json
+      - run: npm ci
+      - run: npm run compile
+      # VS Code extension tests need a display on Linux.
+      - run: xvfb-run -a npm test
+
+  shell-integration:
+    name: Shell integration
+    needs: detect
+    if: needs.detect.outputs.shell == 'true'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: shellcheck
+        if: runner.os == 'Linux'
+        run: find integrations/shell -type f -name '*.sh' -print0 | xargs -0 shellcheck
+      - name: Run tests
+        if: hashFiles('integrations/shell/tests/run.sh') != ''
+        run: bash integrations/shell/tests/run.sh
+
+  desktop:
+    name: Desktop settings app
+    needs: detect
+    if: needs.detect.outputs.desktop == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      # The desktop app's technology is not decided yet. Replace this job with
+      # real build/test steps when apps/desktop lands.
+      - run: echo "::warning::apps/desktop exists but has no CI job yet. Add build/test steps to ci.yml."
+
+  installers:
+    name: Installer build (${{ matrix.platform }})
+    needs: detect
+    if: needs.detect.outputs.macos_installer == 'true' || needs.detect.outputs.windows_installer == 'true'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos
+            runner: macos-latest
+          - platform: windows
+            runner: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        shell: bash
+        run: scripts/ci-install-rust.sh
+      # Unsigned development builds only. Signing/notarization happens in release.yml.
+      - name: Build macOS installer (unsigned)
+        if: matrix.platform == 'macos' && hashFiles('platforms/macos/scripts/package.sh') != ''
+        run: platforms/macos/scripts/package.sh --unsigned --output dist
+      - name: Build Windows installer (unsigned)
+        if: matrix.platform == 'windows' && hashFiles('platforms/windows/scripts/package.ps1') != ''
+        shell: pwsh
+        run: ./platforms/windows/scripts/package.ps1 -Unsigned -Output dist
+      - name: Upload installer
+        if: hashFiles('dist/**') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-${{ matrix.platform }}-unsigned
+          path: dist/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  ci-ok:
+    name: CI OK
+    # Single required status check for branch protection.
+    needs:
+      - rust-lint
+      - rust
+      - python
+      - data-and-docs
+      - macos-ime
+      - windows-ime
+      - vscode
+      - shell-integration
+      - desktop
+      - installers
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if echo "$RESULTS" | grep -Eq '"(failure|cancelled)"'; then
+            echo "::error::one or more required jobs failed"
+            exit 1
+          fi

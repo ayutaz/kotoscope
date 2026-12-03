@@ -1,0 +1,177 @@
+name: Nightly
+
+on:
+  schedule:
+    # Daily 18:41 UTC (03:41 JST)
+    - cron: "41 18 * * *"
+  workflow_dispatch:
+    inputs:
+      fuzz_seconds:
+        description: Seconds to fuzz each target
+        type: number
+        default: 900
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUST_BACKTRACE: "1"
+
+jobs:
+  detect:
+    name: Detect components
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      fuzz: ${{ steps.detect.outputs.fuzz }}
+      oss_eval: ${{ steps.detect.outputs.oss_eval }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: detect
+        run: scripts/ci-detect.sh
+
+  fuzz:
+    name: Fuzz (long)
+    needs: detect
+    if: needs.detect.outputs.fuzz == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read
+    env:
+      FUZZ_SECONDS: ${{ inputs.fuzz_seconds || 900 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install nightly toolchain + cargo-fuzz
+        run: |
+          rustup toolchain install nightly --profile minimal
+          cargo +nightly install cargo-fuzz --version 0.13.2 --locked
+      - name: Fuzz every target
+        run: |
+          status=0
+          for target in $(cargo +nightly fuzz list); do
+            echo "::group::fuzz $target (${FUZZ_SECONDS}s)"
+            if ! cargo +nightly fuzz run "$target" -- -max_total_time="$FUZZ_SECONDS"; then
+              echo "::error::fuzz target $target found a failure"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$status"
+      - name: Upload crashes and corpus
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-nightly-${{ github.run_id }}
+          path: |
+            fuzz/artifacts/
+            fuzz/corpus/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  large-tests:
+    name: Large tests (KOTOSCOPE_LARGE_TESTS=1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      KOTOSCOPE_LARGE_TESTS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: large-tests
+      - name: cargo test (release, large tests enabled)
+        run: cargo test --workspace --all-features --release --locked
+
+  oss-eval:
+    name: OSS repository scan evaluation
+    needs: detect
+    if: needs.detect.outputs.oss_eval == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --release --locked -p kotoscope-cli
+      - name: Scan public OSS repositories
+        run: scripts/nightly-oss-eval.sh target/release/kotoscope "$RUNNER_TEMP/oss" oss-eval
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: oss-eval-${{ github.run_id }}
+          path: oss-eval/
+          retention-days: 30
+          if-no-files-found: ignore
+
+  latest-deps:
+    name: Latest compatible dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      # No rust-cache: the dependency set differs from Cargo.lock on purpose.
+      - name: cargo update + test
+        run: |
+          cargo update --verbose 2>&1 | tee cargo-update.log
+          cargo test --workspace --all-targets --all-features
+      - name: uv lock --upgrade + pytest
+        working-directory: python
+        run: |
+          uv lock --upgrade
+          uv sync
+          uv run pytest
+          uv run mypy
+      - name: Show updated lockfiles
+        if: always()
+        run: git diff --stat -- Cargo.lock python/uv.lock
+
+  sanitizers:
+    name: AddressSanitizer / LeakSanitizer (nightly)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      RUSTFLAGS: -Zsanitizer=address
+      RUSTDOCFLAGS: -Zsanitizer=address
+      ASAN_OPTIONS: detect_leaks=1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install nightly toolchain
+        run: rustup toolchain install nightly --profile minimal --component rust-src
+      - name: cargo test with ASan
+        run: |
+          cargo +nightly test -Zbuild-std --target x86_64-unknown-linux-gnu \
+            --workspace --lib --tests --bins --all-features

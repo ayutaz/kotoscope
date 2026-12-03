@@ -1,0 +1,112 @@
+name: Coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # warn: report targets that are not met but do not fail (initial setting).
+  # fail: fail the job when a crate is below its target.
+  # Switch without editing this file via the repository variable KOTOSCOPE_COVERAGE_MODE.
+  KOTOSCOPE_COVERAGE_MODE: ${{ vars.KOTOSCOPE_COVERAGE_MODE || 'warn' }}
+
+jobs:
+  coverage:
+    name: Rust + Python coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-llvm-cov@0.9.2
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+
+      - name: Rust coverage (cargo llvm-cov)
+        run: |
+          mkdir -p coverage
+          cargo llvm-cov --workspace --all-features --locked --lcov --output-path coverage/lcov.info
+          cargo llvm-cov report --summary-only | tee coverage/rust-summary.txt
+      - name: Python coverage (pytest-cov)
+        working-directory: python
+        run: |
+          uv sync --locked
+          uv run --locked pytest --cov=kotoscope_tools \
+            --cov-report=term \
+            --cov-report=json:../coverage/python.json \
+            --cov-report=xml:../coverage/python.xml
+
+      - name: Restore base-branch coverage
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: coverage-baseline
+          key: coverage-baseline-${{ github.event.pull_request.base.sha }}
+          # Falls back to the most recent coverage saved from main.
+          restore-keys: coverage-baseline-
+
+      - name: Coverage gate
+        run: |
+          args=(--root "$GITHUB_WORKSPACE" --lcov coverage/lcov.info
+                --python-json coverage/python.json
+                --summary "$GITHUB_STEP_SUMMARY")
+          if [ -f coverage-baseline/lcov.info ]; then
+            args+=(--baseline-lcov coverage-baseline/lcov.info)
+          fi
+          if [ -f coverage-baseline/python.json ]; then
+            args+=(--baseline-python-json coverage-baseline/python.json)
+          fi
+          uv run --locked --project python python -m kotoscope_tools.coverage_gate "${args[@]}" \
+            | tee coverage/gate-report.md
+          {
+            echo
+            echo '<details><summary>cargo llvm-cov summary</summary>'
+            echo
+            echo '```'
+            cat coverage/rust-summary.txt
+            echo '```'
+            echo '</details>'
+          } >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Prepare baseline for future PRs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p coverage-baseline
+          cp coverage/lcov.info coverage/python.json coverage-baseline/
+      - name: Save baseline
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: coverage-baseline
+          key: coverage-baseline-${{ github.sha }}

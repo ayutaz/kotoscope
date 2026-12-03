@@ -1,0 +1,62 @@
+# cargo-deny configuration (https://embarkstudios.github.io/cargo-deny/).
+# Run locally: cargo deny check
+# CI: .github/workflows/security.yml (EmbarkStudios/cargo-deny-action)
+
+[graph]
+all-features = true
+
+[output]
+feature-depth = 1
+
+[advisories]
+version = 2
+# Yanked crates must be replaced.
+yanked = "deny"
+# Add RUSTSEC ids here only with a reason and a follow-up issue, e.g.
+# { id = "RUSTSEC-0000-0000", reason = "not reachable: ... (see #123)" },
+ignore = []
+
+[licenses]
+version = 2
+# Anything not listed here is rejected. GPL/LGPL/AGPL and other copyleft
+# licenses are therefore denied implicitly (KotoScope is MIT OR Apache-2.0 and
+# the IME binaries are distributed).
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+  # MPL-2.0 (file-level copyleft) needs review before use. It is allowed here so
+  # the check does not fail, and security.yml emits a warning for every crate
+  # that uses it. Record the review result in docs/research/license-analysis.md.
+  "MPL-2.0",
+]
+confidence-threshold = 0.93
+# Per-crate exceptions for licenses outside the allow list, after review:
+# exceptions = [{ allow = ["CDLA-Permissive-2.0"], crate = "webpki-roots" }]
+exceptions = []
+
+[licenses.private]
+# Workspace crates are not published yet; still check their declared license.
+ignore = false
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Path dependencies inside the workspace are not wildcards.
+allow-wildcard-paths = true
+highlight = "all"
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+# Only crates.io. Git dependencies and other registries are rejected.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

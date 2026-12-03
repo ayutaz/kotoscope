@@ -1,0 +1,104 @@
+name: Benchmark
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays 03:17 UTC
+    - cron: "17 3 * * 1"
+  pull_request:
+    types: [labeled, opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # GitHub-hosted runners are noisy: only flag large regressions.
+  REGRESSION_THRESHOLD_PCT: "30"
+
+jobs:
+  bench:
+    name: cargo bench + CLI benchmark
+    # On pull requests, run only when the `benchmark` label is present.
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'benchmark')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust toolchain
+        run: scripts/ci-install-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+
+      - name: Restore previous results (main)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: bench-baseline
+          key: bench-baseline-${{ github.sha }}
+          restore-keys: bench-baseline-
+
+      - name: cargo bench
+        run: |
+          rm -rf target/criterion
+          mkdir -p bench-results
+          cargo bench --workspace --locked 2>&1 | tee bench-results/cargo-bench.log
+          if [ -d target/criterion ]; then cp -R target/criterion bench-results/criterion; fi
+
+      - name: CLI benchmark (kotoscope benchmark run --json)
+        run: |
+          cargo build --release --locked -p kotoscope-cli
+          if target/release/kotoscope benchmark run --help >/dev/null 2>&1; then
+            target/release/kotoscope benchmark run --json > bench-results/cli-benchmark.json
+          else
+            echo "::notice::'kotoscope benchmark run' is not available yet; skipping"
+          fi
+
+      - name: Compare with previous results (regressions > threshold only)
+        run: |
+          {
+            echo "## Benchmark"
+            echo
+            echo "Runner: \`$RUNNER_OS/$RUNNER_ARCH\` (GitHub-hosted, noisy; threshold +${REGRESSION_THRESHOLD_PCT}%)"
+          } >>"$GITHUB_STEP_SUMMARY"
+          if [ -d bench-baseline/criterion ] && [ -d bench-results/criterion ]; then
+            uv run --locked --project python python -m kotoscope_tools.bench_compare \
+              --baseline bench-baseline/criterion --current bench-results/criterion \
+              --threshold-pct "$REGRESSION_THRESHOLD_PCT" --summary "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No previous criterion results; nothing to compare." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: benchmark-${{ github.run_id }}
+          path: bench-results/
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Prepare baseline
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          rm -rf bench-baseline
+          mkdir -p bench-baseline
+          if [ -d bench-results/criterion ]; then cp -R bench-results/criterion bench-baseline/criterion; fi
+      - name: Save baseline
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: bench-baseline
+          key: bench-baseline-${{ github.sha }}-${{ github.run_id }}

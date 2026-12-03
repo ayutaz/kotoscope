@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private report)
+    url: https://github.com/kotoscope/kotoscope/security/advisories/new
+    about: Do not open a public issue for vulnerabilities or leaked secrets. Use a private advisory instead.
+  - name: Questions and ideas (Discussions)
+    url: https://github.com/kotoscope/kotoscope/discussions
+    about: Usage questions and open-ended ideas.

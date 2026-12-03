@@ -1,0 +1,37 @@
+name: Feature request / 機能要望
+description: Suggest an improvement. / 改善の提案。
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 困っていること
+      description: What are you trying to do, and what gets in the way? / 何をしようとして、何が妨げになっているか。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / 提案
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / 検討した代替案
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Who benefits? / 主な利用者
+      multiple: true
+      options:
+        - Engineers / エンジニア
+        - Marketers / マーケター
+        - Business professionals / ビジネス職
+        - Other / その他
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / プライバシー
+      options:
+        - label: This proposal keeps processing local (no data leaves the machine by default). / 既定ではデータを外部に送らない提案である。

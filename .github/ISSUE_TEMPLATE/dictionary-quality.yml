@@ -1,0 +1,53 @@
+name: Dictionary quality / 辞書品質（誤った読み・誤抽出）
+description: Report a wrong reading, a wrongly extracted term, or a missing term. / 誤った読み・誤抽出・抽出漏れの報告。
+labels: [dictionary-quality, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only report terms you are allowed to share publicly. Do not paste internal project names or secrets.
+        公開してよい語だけを報告してください。社内のプロジェクト名や秘密情報は貼らないでください。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind / 種類
+      options:
+        - Wrong reading / 誤った読み
+        - Wrongly extracted term (not a term) / 誤抽出（語ではない）
+        - Missing term / 抽出漏れ
+        - Wrong ranking or candidate order / 候補順位の問題
+        - Wrong export format / 出力形式の問題
+    validations:
+      required: true
+  - type: input
+    id: surface
+    attributes:
+      label: Surface form / 表記
+      placeholder: "kubectl"
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: Generated reading / 生成された読み
+      placeholder: "くべくとる"
+  - type: input
+    id: expected
+    attributes:
+      label: Expected reading(s) / 期待する読み（複数可、ひらがな）
+      placeholder: "きゅーぶこんとろーる, きゅーぶしーてぃーえる"
+  - type: textarea
+    id: context
+    attributes:
+      label: Where did it come from? / 出現元
+      description: File type, framework, or a short public snippet. / ファイルの種類、フレームワーク、公開可能な短い抜粋。
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence for the reading / 読みの根拠
+      description: Official docs, talks, or common usage (URL). / 公式ドキュメント・講演・一般的な用例（URL）。
+  - type: input
+    id: version
+    attributes:
+      label: KotoScope version / バージョン
+      placeholder: output of `kotoscope --version`

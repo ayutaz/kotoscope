@@ -1,0 +1,66 @@
+name: Bug report / 不具合報告
+description: Something does not work as expected. / 期待どおりに動かない。
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste secrets, private source code or personal data. KotoScope indexes local files;
+        redact paths and terms that you cannot share.
+        秘密情報・非公開コード・個人情報は貼らないでください。共有できないパスや語は伏せてください。
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened? / 何が起きたか
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / 期待した動作
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 再現手順
+      placeholder: |
+        1. kotoscope ...
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / 対象
+      options:
+        - CLI
+        - macOS IME
+        - Windows IME
+        - VS Code extension
+        - Shell integration
+        - Dictionary export
+        - Settings app
+        - Other / その他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: KotoScope version / バージョン
+      placeholder: output of `kotoscope --version`
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version / OS とバージョン
+      placeholder: macOS 26.1 (Apple Silicon), Windows 11 24H2 (x64), Ubuntu 24.04 ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / ログ
+      description: Redact secrets and private terms. / 秘密情報は伏せてください。
+      render: text
