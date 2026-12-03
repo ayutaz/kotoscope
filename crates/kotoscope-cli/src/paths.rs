@@ -15,15 +15,22 @@ pub struct DataPaths {
 impl DataPaths {
     pub fn resolve(flag: Option<&Path>) -> Result<Self> {
         if let Some(p) = flag {
-            return Ok(Self { root: p.to_path_buf() });
+            return Ok(Self {
+                root: p.to_path_buf(),
+            });
         }
         if let Some(env) = std::env::var_os("KOTOSCOPE_HOME").filter(|v| !v.is_empty()) {
-            return Ok(Self { root: PathBuf::from(env) });
+            return Ok(Self {
+                root: PathBuf::from(env),
+            });
         }
-        let dirs = directories::ProjectDirs::from("dev", "KotoScope", "KotoScope").ok_or_else(|| {
-            KotoError::not_found("cannot determine the OS data directory; set KOTOSCOPE_HOME")
-        })?;
-        Ok(Self { root: dirs.data_dir().to_path_buf() })
+        let dirs =
+            directories::ProjectDirs::from("dev", "KotoScope", "KotoScope").ok_or_else(|| {
+                KotoError::not_found("cannot determine the OS data directory; set KOTOSCOPE_HOME")
+            })?;
+        Ok(Self {
+            root: dirs.data_dir().to_path_buf(),
+        })
     }
 
     pub fn config(&self) -> PathBuf {
@@ -74,7 +81,9 @@ pub fn write_private_file(path: &Path, contents: &[u8]) -> Result<()> {
         .ok_or_else(|| KotoError::invalid_input(format!("{} has no parent", path.display())))?;
     let tmp = dir.join(format!(
         ".{}.tmp-{}",
-        path.file_name().map(|n| n.to_string_lossy()).unwrap_or_default(),
+        path.file_name()
+            .map(|n| n.to_string_lossy())
+            .unwrap_or_default(),
         std::process::id()
     ));
     {

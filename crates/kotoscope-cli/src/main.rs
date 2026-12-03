@@ -27,7 +27,11 @@ fn main() {
             std::process::exit(code);
         }
     };
-    let o = OutputOpts { json: cli.json, verbose: cli.verbose, quiet: cli.quiet };
+    let o = OutputOpts {
+        json: cli.json,
+        verbose: cli.verbose,
+        quiet: cli.quiet,
+    };
     let result = DataPaths::resolve(cli.data_dir.as_deref()).and_then(|p| run(cli.command, &p, o));
     if let Err(e) = result {
         output::emit_error(o, &e);

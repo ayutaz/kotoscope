@@ -14,6 +14,16 @@ path = "src/main.rs"
 
 [dependencies]
 kotoscope-core.workspace = true
+kotoscope-dictionary.workspace = true
+kotoscope-profiles.workspace = true
+kotoscope-security.workspace = true
+kotoscope-ranking.workspace = true
+kotoscope-reading.workspace = true
+kotoscope-pipeline.workspace = true
+kotoscope-export.workspace = true
+kotoscope-bench.workspace = true
+kotoscope-context.workspace = true
+kotoscope-indexer.workspace = true
 clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true

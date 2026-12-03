@@ -23,6 +23,8 @@ kotoscope-export = { path = "crates/kotoscope-export", version = "0.1.0" }
 kotoscope-bench = { path = "crates/kotoscope-bench", version = "0.1.0" }
 kotoscope-profiles = { path = "crates/kotoscope-profiles", version = "0.1.0" }
 kotoscope-protocol = { path = "crates/kotoscope-protocol", version = "0.1.0" }
+kotoscope-pipeline = { path = "crates/kotoscope-pipeline", version = "0.1.0" }
+kotoscope-ime = { path = "crates/kotoscope-ime", version = "0.1.0" }
 
 thiserror = "2"
 anyhow = "1"

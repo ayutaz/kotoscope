@@ -64,7 +64,10 @@ pub struct PrivacyConfig {
 
 impl Default for PrivacyConfig {
     fn default() -> Self {
-        Self { telemetry: false, learning: true }
+        Self {
+            telemetry: false,
+            learning: true,
+        }
     }
 }
 
@@ -106,7 +109,9 @@ impl Config {
             }
         }
         if self.privacy.telemetry {
-            return Err(KotoError::unsupported("telemetry is not implemented and must stay false"));
+            return Err(KotoError::unsupported(
+                "telemetry is not implemented and must stay false",
+            ));
         }
         Ok(())
     }

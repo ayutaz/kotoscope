@@ -1,0 +1,21 @@
+[package]
+name = "kotoscope-pipeline"
+description = "KotoScope dictionary generation pipeline: scan → extract terms → generate readings → apply to the store."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kotoscope-core.workspace = true
+kotoscope-security.workspace = true
+kotoscope-indexer.workspace = true
+kotoscope-context.workspace = true
+kotoscope-reading.workspace = true
+kotoscope-dictionary.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
