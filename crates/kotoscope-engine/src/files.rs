@@ -272,10 +272,11 @@ mod tests {
         let d = tempfile::tempdir().unwrap();
         std::fs::create_dir(d.path().join("a")).unwrap();
         let canon = std::fs::canonicalize(d.path().join("a")).unwrap();
-        assert_eq!(
-            canonical_hint_dir(&d.path().join("a").join("..").join("a")),
-            Some(canon.to_string_lossy().into_owned())
-        );
+        let got = canonical_hint_dir(&d.path().join("a").join("..").join("a")).unwrap();
+        // Windows: std::fs::canonicalize returns a verbatim `\\?\C:\...` path; the hint
+        // directory drops that prefix so that it compares equal to editor-supplied paths.
+        assert!(!got.starts_with(r"\\?\"), "{got}");
+        assert_eq!(std::fs::canonicalize(&got).unwrap(), canon);
         assert_eq!(canonical_hint_dir(&d.path().join("missing")), None);
         std::fs::write(d.path().join("f"), b"").unwrap();
         assert_eq!(canonical_hint_dir(&d.path().join("f")), None);

@@ -21,7 +21,7 @@ pub use compare::{
 pub use conversion::{
     case_set_hash, evaluate_conversion, evaluate_conversion_with, merge_conversion_reports,
     BootstrapConfig, ConversionCaseResult, ConversionConfig, ConversionEngine, ConversionReport,
-    ConversionSummary, KsrCaseResult, KsrSummary,
+    ConversionSummary, KsrCaseResult, KsrSummary, NO_PROJECT,
 };
 pub use extraction::{evaluate_extraction, ExtractionReport, KindRecall};
 pub use reading::{

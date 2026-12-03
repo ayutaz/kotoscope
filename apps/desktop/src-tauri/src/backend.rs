@@ -353,8 +353,9 @@ mod tests {
                 .kind,
             ErrorKind::InvalidInput
         );
+        let missing = std::env::temp_dir().join("kotoscope-definitely-not-here");
         assert_eq!(
-            b.scan_project("/definitely/not/here/kotoscope", None, true, false)
+            b.scan_project(&missing.to_string_lossy(), None, true, false)
                 .unwrap_err()
                 .kind,
             ErrorKind::NotFound

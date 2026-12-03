@@ -1,7 +1,7 @@
 # KotoScope built-in reading lexicon.
 # Created by KotoScope contributors from their own knowledge (no external dictionary files were copied).
 # License: same as the KotoScope project (MIT OR Apache-2.0).
-# Format: surface<TAB>reading1[,reading2...]<TAB>note   (readings in hiragana, best first)
+# Format: surface<TAB>readings(comma)<TAB>note   (readings in hiragana, best first)
 .NET	どっとねっと	fw
 1Password	わんぱすわーど	saas
 2D	つーでぃー	acronym

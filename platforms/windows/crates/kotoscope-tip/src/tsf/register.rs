@@ -5,8 +5,8 @@ use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, E_FAIL, MAX_PATH};
 use windows::Win32::System::Com::{CoCreateInstance, CLSCTX_INPROC_SERVER};
 use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
 use windows::Win32::System::Registry::{
-    RegCloseKey, RegCreateKeyExW, RegDeleteTreeW, RegSetValueExW, HKEY, HKEY_LOCAL_MACHINE,
-    KEY_WRITE, REG_OPTION_NON_VOLATILE, REG_SZ,
+    RegCloseKey, RegCreateKeyExW, RegDeleteKeyW, RegDeleteTreeW, RegSetValueExW, HKEY,
+    HKEY_LOCAL_MACHINE, KEY_WRITE, REG_OPTION_NON_VOLATILE, REG_SZ,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::HKL;
 use windows::Win32::UI::TextServices::{
@@ -166,7 +166,14 @@ pub(super) fn unregister() -> Result<()> {
             Ok(_) => {} // already removed (e.g. by the other-bitness DLL)
             Err(e) => note(Err(e)),
         }
-        let rc = RegDeleteTreeW(HKEY_LOCAL_MACHINE, &HSTRING::from(clsid_key()));
+        // RegDeleteTreeW removes the values and subkeys of the key but not the key itself;
+        // RegDeleteKeyW then removes the (now empty) {CLSID} key.
+        let key = HSTRING::from(clsid_key());
+        let rc = RegDeleteTreeW(HKEY_LOCAL_MACHINE, &key);
+        if rc != ERROR_FILE_NOT_FOUND {
+            note(rc.ok());
+        }
+        let rc = RegDeleteKeyW(HKEY_LOCAL_MACHINE, &key);
         if rc != ERROR_FILE_NOT_FOUND {
             note(rc.ok());
         }
