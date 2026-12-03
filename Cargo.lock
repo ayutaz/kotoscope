@@ -287,6 +287,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "kotoscope-profiles"
+version = "0.1.0"
+dependencies = [
+ "kotoscope-core",
+ "proptest",
+ "tempfile",
+]
+
+[[package]]
 name = "kotoscope-ranking"
 version = "0.1.0"
 dependencies = [
