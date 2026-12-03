@@ -53,6 +53,16 @@ fn decode_utf16(bytes: &[u8], unit: fn([u8; 2]) -> u16) -> Result<String, Decode
     Ok(s)
 }
 
+/// Redact secrets from document text: first [`kotoscope_security::redact_secrets`]
+/// (known formats, PEM blocks, values of secret-named assignments), then a token-level pass
+/// with [`looks_like_secret`] so that bare high-entropy tokens are caught as well.
+pub(crate) fn redact_secrets(text: &str) -> Cow<'_, str> {
+    match kotoscope_security::redact_secrets(text) {
+        Cow::Borrowed(_) => redact_tokens(text),
+        Cow::Owned(s) => Cow::Owned(redact_tokens(&s).into_owned()),
+    }
+}
+
 /// Placeholder written in place of a redacted token.
 pub(crate) const REDACTED: &str = "[REDACTED]";
 
@@ -70,8 +80,8 @@ fn is_token_byte(b: u8) -> bool {
 /// are not part of a token (so a sentence-ending period survives). `/` separates
 /// tokens to keep file paths intact.
 ///
-/// Private stand-in for `kotoscope_security::redact_secrets` (planned).
-pub(crate) fn redact_secrets(text: &str) -> Cow<'_, str> {
+/// Applied after [`kotoscope_security::redact_secrets`] by [`redact_secrets`].
+fn redact_tokens(text: &str) -> Cow<'_, str> {
     let bytes = text.as_bytes();
     let mut out: Option<String> = None;
     let mut copied = 0usize;
@@ -188,6 +198,15 @@ mod tests {
         let out = redact_secrets("token ghp_0123456789abcdefghijABCDEFGHIJklmnop.");
         assert!(!out.contains("ghp_0123456789"), "{out}");
         assert!(out.ends_with('.'), "{out}");
+    }
+
+    #[test]
+    fn redacts_named_assignments_and_pem_blocks() {
+        let text = "db_password = hunter2-correct-horse\n-----BEGIN RSA PRIVATE KEY-----\nMIIEabc\n-----END RSA PRIVATE KEY-----\nPostgreSQL";
+        let out = redact_secrets(text);
+        assert!(!out.contains("hunter2-correct-horse"), "{out}");
+        assert!(!out.contains("MIIEabc"), "{out}");
+        assert!(out.contains("PostgreSQL"));
     }
 
     #[test]
