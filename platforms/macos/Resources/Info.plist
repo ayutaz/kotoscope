@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  KotoScope.app/Contents/Info.plist template. scripts/build-app.sh replaces __VERSION__ / __BUILD__.
+  Keys follow docs/research/native-ime-platforms.md §2.2 (azooKey-Desktop 42173d3, MIT, as the model:
+  Japanese + Roman modes).
+-->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ja</string>
+	<key>CFBundleExecutable</key>
+	<string>KotoScopeIME</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.kotoscope.inputmethod.KotoScope</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>KotoScope</string>
+	<key>CFBundleDisplayName</key>
+	<string>KotoScope</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>KotoScope contributors. MIT OR Apache-2.0.</string>
+
+	<!-- Input methods are background-only apps. -->
+	<key>LSBackgroundOnly</key>
+	<true/>
+	<key>LSUIElement</key>
+	<true/>
+
+	<!-- InputMethodKit -->
+	<key>InputMethodConnectionName</key>
+	<string>dev.kotoscope.inputmethod.KotoScope_Connection</string>
+	<key>InputMethodServerControllerClass</key>
+	<string>KotoScopeInputController</string>
+	<key>tsInputMethodCharacterRepertoireKey</key>
+	<array>
+		<string>Latn</string>
+		<string>Hira</string>
+		<string>Kana</string>
+	</array>
+	<key>tsInputMethodIconFileKey</key>
+	<string>KotoScope.pdf</string>
+	<key>TISIntendedLanguage</key>
+	<string>ja</string>
+
+	<key>ComponentInputModeDict</key>
+	<dict>
+		<key>tsVisibleInputModeOrderedArrayKey</key>
+		<array>
+			<string>com.apple.inputmethod.Japanese</string>
+			<string>com.apple.inputmethod.Roman</string>
+		</array>
+		<key>tsInputModeListKey</key>
+		<dict>
+			<key>com.apple.inputmethod.Japanese</key>
+			<dict>
+				<key>TISInputSourceID</key>
+				<string>dev.kotoscope.inputmethod.KotoScope.Japanese</string>
+				<key>TISIntendedLanguage</key>
+				<string>ja</string>
+				<key>tsInputModeScriptKey</key>
+				<string>smJapanese</string>
+				<key>tsInputModePrimaryInScriptKey</key>
+				<true/>
+				<key>tsInputModeJISKeyboardShortcutKey</key>
+				<integer>1</integer>
+				<key>tsInputModeDefaultStateKey</key>
+				<true/>
+				<key>tsInputModeIsVisibleKey</key>
+				<true/>
+				<key>tsInputModeMenuIconFileKey</key>
+				<string>japanese.pdf</string>
+				<key>tsInputModeAlternateMenuIconFileKey</key>
+				<string>japanese.pdf</string>
+				<key>tsInputModePaletteIconFileKey</key>
+				<string>japanese.pdf</string>
+				<key>tsInputMethodAlternateIconFileKey</key>
+				<string>japanese.pdf</string>
+				<key>TISIconIsTemplate</key>
+				<true/>
+			</dict>
+			<key>com.apple.inputmethod.Roman</key>
+			<dict>
+				<key>TISInputSourceID</key>
+				<string>dev.kotoscope.inputmethod.KotoScope.Roman</string>
+				<key>TISIntendedLanguage</key>
+				<string>en</string>
+				<key>tsInputModeScriptKey</key>
+				<string>smRoman</string>
+				<key>tsInputModePrimaryInScriptKey</key>
+				<false/>
+				<key>tsInputModeJISKeyboardShortcutKey</key>
+				<integer>3</integer>
+				<key>tsInputModeDefaultStateKey</key>
+				<true/>
+				<key>tsInputModeIsVisibleKey</key>
+				<true/>
+				<key>tsInputModeMenuIconFileKey</key>
+				<string>roman.pdf</string>
+				<key>tsInputModeAlternateMenuIconFileKey</key>
+				<string>roman.pdf</string>
+				<key>tsInputModePaletteIconFileKey</key>
+				<string>roman.pdf</string>
+				<key>tsInputMethodAlternateIconFileKey</key>
+				<string>roman.pdf</string>
+				<key>TISIconIsTemplate</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>

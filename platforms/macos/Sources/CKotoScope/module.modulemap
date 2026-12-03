@@ -1,0 +1,4 @@
+module CKotoScope [system] {
+    header "include/kotoscope.h"
+    export *
+}
