@@ -1,0 +1,19 @@
+# KotoScope: Codex CLI のセッション開始時に、作業中のプロジェクトを KotoScope へ伝える。
+# ~/.codex/config.toml（ユーザー全体）または <project>/.codex/config.toml（信頼済みプロジェクトのみ）に追記する。
+# 参照: https://learn.chatgpt.com/docs/hooks （確認日 2026-12-03）
+#
+# hooks は既定で有効。無効にしている場合は次を有効にする:
+# [features]
+# hooks = true
+#
+# Codex はフックコマンドをセッションの cwd で実行するため、$PWD がプロジェクトのディレクトリになる。
+# 非 managed のフックは、初回（と変更後）に Codex 内の /hooks で確認・信頼するまで実行されない。
+
+[[hooks.SessionStart]]
+matcher = "startup|resume"
+
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = 'command -v kotoscope >/dev/null 2>&1 && kotoscope context hint --path "$PWD" --agent codex --quiet >/dev/null 2>&1; exit 0'
+timeout = 5
+async = true

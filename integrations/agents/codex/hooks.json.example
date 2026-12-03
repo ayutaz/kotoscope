@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v kotoscope >/dev/null 2>&1 && kotoscope context hint --path \"$PWD\" --agent codex --quiet >/dev/null 2>&1; exit 0",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

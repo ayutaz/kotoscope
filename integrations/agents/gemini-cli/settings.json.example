@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "kotoscope-context-hint",
+            "type": "command",
+            "command": "command -v kotoscope >/dev/null 2>&1 && kotoscope context hint --path \"${GEMINI_PROJECT_DIR:-$PWD}\" --agent gemini-cli --quiet >/dev/null 2>&1; echo '{}'",
+            "timeout": 3000,
+            "description": "Tell KotoScope (local Japanese IME) which project this session is in. Local only, no network."
+          }
+        ]
+      }
+    ]
+  }
+}

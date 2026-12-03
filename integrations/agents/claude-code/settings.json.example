@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v kotoscope >/dev/null 2>&1 && kotoscope context hint --path \"${CLAUDE_PROJECT_DIR:-$PWD}\" --agent claude-code --quiet >/dev/null 2>&1; exit 0",
+            "async": true,
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
