@@ -188,6 +188,24 @@ pub enum Request {
     Reload,
     /// Engine status (active project, layers, sizes).
     Status,
+    // ---- Added after protocol version 1 was first published. Additive only: older engines
+    // answer these with `Response::Error` (unknown request), older clients never send them.
+    /// Engine-side composition: switch the input mode directly (e.g. from a language-bar
+    /// button). Answered with `Response::Composition`; switching to `Direct` commits.
+    SetMode { mode: InputMode },
+    /// Engine-side composition: select candidate `index` (0-based, in the shown candidate
+    /// window) of the focused segment, e.g. a mouse click. Answered with
+    /// `Response::Composition`; `consumed == false` when no candidate window is shown.
+    SelectCandidate { index: u32 },
+    /// Engine-side composition settings. Omitted fields are left unchanged.
+    SetConfig {
+        /// Show the first conversion candidate in the preedit while typing.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        live_conversion: Option<bool>,
+    },
+    /// Engine-side composition: commit what is shown (focus moved away, the application
+    /// requested completion). Answered with `Response::Composition`.
+    CommitComposition,
 }
 
 /// Responses from the engine.
@@ -212,6 +230,12 @@ pub enum Response {
         index_version: u64,
         /// Whether learning / context capture is currently allowed.
         learning_allowed: bool,
+        /// Whether engine-side composition (`Key` requests) can convert general Japanese
+        /// text to kanji. `Some(false)`: only KotoScope dictionary words, kana and
+        /// alphanumeric forms (ADR-0007, no general kana-kanji engine yet). `None`: not
+        /// reported (older engines; the field is omitted from JSON).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        general_conversion: Option<bool>,
     },
     Error {
         code: ErrorCode,
@@ -430,6 +454,97 @@ mod tests {
             ..Default::default()
         };
         assert_eq!(s.preedit(), "PostgreSQLを");
+    }
+
+    #[test]
+    fn added_requests_have_stable_json_shapes() {
+        let cases = [
+            (
+                Request::SetMode {
+                    mode: InputMode::Direct,
+                },
+                r#"{"type":"set_mode","mode":"direct"}"#,
+            ),
+            (
+                Request::SelectCandidate { index: 2 },
+                r#"{"type":"select_candidate","index":2}"#,
+            ),
+            (
+                Request::SetConfig {
+                    live_conversion: Some(true),
+                },
+                r#"{"type":"set_config","live_conversion":true}"#,
+            ),
+            (
+                Request::SetConfig {
+                    live_conversion: None,
+                },
+                r#"{"type":"set_config"}"#,
+            ),
+            (
+                Request::CommitComposition,
+                r#"{"type":"commit_composition"}"#,
+            ),
+        ];
+        for (req, json) in cases {
+            assert_eq!(to_json(&req).unwrap(), json);
+            assert_eq!(from_json::<Request>(json).unwrap(), req);
+        }
+        // Omitted optional settings mean "leave unchanged".
+        assert_eq!(
+            from_json::<Request>(r#"{"type":"set_config"}"#).unwrap(),
+            Request::SetConfig {
+                live_conversion: None
+            }
+        );
+    }
+
+    #[test]
+    fn status_can_state_that_general_conversion_is_unavailable() {
+        let status = Response::Status {
+            project: None,
+            layers: vec![],
+            entries: 0,
+            index_version: 0,
+            learning_allowed: false,
+            general_conversion: Some(false),
+        };
+        let json = to_json(&status).unwrap();
+        assert_eq!(
+            json,
+            r#"{"type":"status","project":null,"layers":[],"entries":0,"index_version":0,"learning_allowed":false,"general_conversion":false}"#
+        );
+        assert_eq!(from_json::<Response>(&json).unwrap(), status);
+    }
+
+    #[test]
+    fn existing_message_shapes_are_unchanged() {
+        // Byte-for-byte JSON of messages that existed before the additions (Swift / TIP peers).
+        let status = Response::Status {
+            project: Some("alpha".into()),
+            layers: vec!["user".into(), "global".into()],
+            entries: 3,
+            index_version: 1,
+            learning_allowed: true,
+            general_conversion: None,
+        };
+        let old_json = r#"{"type":"status","project":"alpha","layers":["user","global"],"entries":3,"index_version":1,"learning_allowed":true}"#;
+        assert_eq!(to_json(&status).unwrap(), old_json);
+        assert_eq!(from_json::<Response>(old_json).unwrap(), status);
+        for (req, json) in [
+            (Request::Status, r#"{"type":"status"}"#),
+            (Request::Reset, r#"{"type":"reset"}"#),
+            (Request::Reload, r#"{"type":"reload"}"#),
+            (
+                Request::Commit {
+                    reading: "らぐ".into(),
+                    surface: "RAG".into(),
+                },
+                r#"{"type":"commit","reading":"らぐ","surface":"RAG"}"#,
+            ),
+        ] {
+            assert_eq!(to_json(&req).unwrap(), json);
+        }
     }
 
     proptest! {

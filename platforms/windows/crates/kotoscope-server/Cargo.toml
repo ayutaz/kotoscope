@@ -18,8 +18,12 @@ path = "src/main.rs"
 [dependencies]
 kotoscope-core.workspace = true
 kotoscope-protocol.workspace = true
+kotoscope-engine.workspace = true
 kotoscope-win-ipc.workspace = true
 thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows = { workspace = true, features = [

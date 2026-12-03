@@ -12,7 +12,9 @@
 #   BUILD_NUMBER   CFBundleVersion (default: 1)
 #   SIGN_IDENTITY  "-" ad-hoc (default, runs only on this Mac) | "" skip signing |
 #                  "Developer ID Application: ..." (adds hardened runtime + secure timestamp)
-#   KOTOSCOPE_FFI_LIB  absolute path of libkotoscope_ffi.a; when set, KotoScope candidates are enabled.
+#   KOTOSCOPE_FFI_LIB  absolute path of libkotoscope_ffi.a (scripts/build-ffi.sh); when set,
+#                  KotoScope candidates are enabled.
+#   SCRATCH_PATH   swiftpm build directory (--scratch-path; default: platforms/macos/.build)
 #
 # This script never installs the app or touches input-source settings.
 set -euo pipefail
@@ -28,6 +30,7 @@ OUT="${OUT:-$ROOT/build}"
 VERSION="${VERSION:-0.1.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
 SIGN_IDENTITY="${SIGN_IDENTITY--}"
+SCRATCH_PATH="${SCRATCH_PATH:-}"
 PRODUCT=KotoScopeIME
 APP="$OUT/KotoScope.app"
 
@@ -44,6 +47,7 @@ case "$BUILDER" in
   swiftpm)
     arch_args=()
     for a in $ARCHS; do arch_args+=(--arch "$a"); done
+    [[ -n "$SCRATCH_PATH" ]] && arch_args+=(--scratch-path "$SCRATCH_PATH")
     swift build -c "$CONFIGURATION" --product "$PRODUCT" "${arch_args[@]}"
     BIN_DIR="$(swift build -c "$CONFIGURATION" --product "$PRODUCT" "${arch_args[@]}" --show-bin-path)"
     ;;
@@ -65,7 +69,7 @@ DICT="$(find "$BIN_DIR" -type d -name Dictionary -path '*KanaKanjiConverterModul
 [[ -n "$DICT" && -d "$DICT/louds" ]] || die "AzooKey dictionary not found under $BIN_DIR"
 
 # Package checkouts (SwiftPM: .build/checkouts, xcodebuild: DerivedData/SourcePackages/checkouts).
-CHECKOUTS="$ROOT/.build/checkouts"
+CHECKOUTS="${SCRATCH_PATH:-$ROOT/.build}/checkouts"
 [[ "$BUILDER" == xcodebuild ]] && CHECKOUTS="$OUT/DerivedData/SourcePackages/checkouts"
 [[ -d "$CHECKOUTS" ]] || die "package checkouts not found: $CHECKOUTS"
 DICT_LICENSE="$CHECKOUTS/AzooKeyKanaKanjiConverter/Sources/KanaKanjiConverterModuleWithDefaultDictionary/azooKey_dictionary_storage/LICENSE"

@@ -328,7 +328,8 @@ try {
     Write-Host '     すぐに試すときは、管理者ではない普通の PowerShell から次を実行する（このウィンドウからは起動しない）:'
     Write-Host "       Start-Process '$server'"
     Write-Host '  2. 設定 > 時刻と言語 > 言語と地域 > 日本語 > 言語のオプション > キーボードの追加 で KotoScope を追加する。'
-    Write-Host '  注意: 現在のサーバは暫定版で、キーをすべてアプリへそのまま渡します（日本語入力はまだできません）。'
+    Write-Host '  注意: 変換できるのは KotoScope 辞書の語・かな・英数だけです（一般の文の漢字変換はまだできません）。'
+    Write-Host '  サーバのログ: %LOCALAPPDATA%\KotoScope\logs\server.log'
     if ($script:RebootRecommended) {
         Write-Warning '使用中だった古いファイルを退避しました。すべてのアプリで新しい DLL を使うには再起動してください。'
     }

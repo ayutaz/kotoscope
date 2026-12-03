@@ -19,11 +19,13 @@
 
     終了コード: 0 = 完了、3010 = 完了したが削除の一部が再起動待ち、1 = 失敗（残骸あり）。
 
-    利用者ごとのデータ（%LOCALAPPDATA%\KotoScope、ログ・学習データ）は既定では消さない。
+    利用者ごとのデータ（%LOCALAPPDATA%\KotoScope のログ、%APPDATA%\KotoScope の辞書・学習データ・設定）は
+    既定では消さない。辞書・学習データは CLI（kotoscope）と共有している。
     状態: 作成済み・実機確認待ち（Windows 上で実行していない）。
 
 .PARAMETER RemoveUserData
-    このスクリプトを実行しているユーザーの %LOCALAPPDATA%\KotoScope も消す（ほかのユーザーの分は消さない）。
+    このスクリプトを実行しているユーザーの %LOCALAPPDATA%\KotoScope（ログ）と %APPDATA%\KotoScope
+    （辞書・学習データ・設定。CLI と共有）も消す。ほかのユーザーの分と、KOTOSCOPE_HOME で指定した場所は消さない。
 
 .PARAMETER ForceRegistryCleanup
     DLL が既に無いなどで regsvr32 /u が使えないとき、残っている CLSID キーと CTF\TIP キーを直接消す。
@@ -231,7 +233,9 @@ try {
     Remove-InstallDirectory -Dir $dir64
     Remove-InstallDirectory -Dir $dir32
     if ($RemoveUserData) {
+        Write-Warning '利用者データを消します（CLI の kotoscope と共有している辞書・学習データを含む）。'
         Remove-InstallDirectory -Dir (Join-Path $env:LOCALAPPDATA 'KotoScope')
+        Remove-InstallDirectory -Dir (Join-Path $env:APPDATA 'KotoScope')
     }
 
     # 5. 完全削除の確認

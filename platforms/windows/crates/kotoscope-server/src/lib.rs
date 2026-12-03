@@ -6,8 +6,10 @@
 //!
 //! Layers:
 //! - [`RequestHandler`] / [`HandlerFactory`]: the contract the conversion engine implements.
-//!   [`PassthroughHandler`] is the **provisional** implementation used until the engine exists:
-//!   it never consumes keys and answers unimplemented requests with `Unsupported`.
+//!   [`EngineHandlerFactory`] (`kotoscope-engine`: KotoScope dictionaries, learning and the
+//!   `kotoscope-ime` composer) is the default. It converts only dictionary words plus kana /
+//!   alphanumeric forms (no general kana-kanji engine yet, ADR-0007).
+//!   [`PassthroughHandler`] never consumes keys (kept for tests and diagnosis).
 //! - [`serve_connection`]: framing + handshake loop over any `Read + Write` (unit-tested on every
 //!   OS).
 //! - [`pipe`] (Windows only): the named-pipe listener (security descriptor, first-instance
@@ -16,6 +18,7 @@
 
 pub mod cli;
 mod connection;
+mod engine_handler;
 mod handler;
 mod lifecycle_log;
 #[cfg(windows)]
@@ -23,6 +26,7 @@ pub mod pipe;
 mod pipe_config;
 
 pub use connection::{serve_connection, ConnectionSummary, Rejection, ServeError};
+pub use engine_handler::{EngineHandler, EngineHandlerFactory};
 pub use handler::{HandlerFactory, PassthroughHandler, RequestHandler, PASSTHROUGH_SERVER_NAME};
 pub use lifecycle_log::{default_log_path, LifecycleLog, MAX_LOG_BYTES};
 pub use pipe_config::{

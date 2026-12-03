@@ -60,8 +60,11 @@ fn run() -> ExitCode {
 fn run() -> ExitCode {
     use std::sync::Arc;
 
+    use kotoscope_engine::EngineOptions;
     use kotoscope_server::pipe::{PipeServer, ServerError};
-    use kotoscope_server::{default_log_path, LifecycleLog, PassthroughHandler, PipeServerConfig};
+    use kotoscope_server::{
+        default_log_path, EngineHandlerFactory, LifecycleLog, PipeServerConfig,
+    };
 
     /// Another server already owns the pipe (normal on a second logon-time start).
     const EXIT_ALREADY_RUNNING: u8 = 3;
@@ -92,7 +95,7 @@ fn run() -> ExitCode {
     };
 
     write(&format!(
-        "start {} pid={} handler=provisional-passthrough (no conversion)",
+        "start {} pid={} handler=engine (dictionary-only conversion, ADR-0007)",
         version_line(),
         std::process::id()
     ));
@@ -109,6 +112,28 @@ fn run() -> ExitCode {
     };
     write(&format!("listening on {}", server.pipe_name()));
 
+    // Data directory: KOTOSCOPE_HOME, else the same OS data directory as the CLI.
+    let factory = match EngineOptions::resolve(None).and_then(EngineHandlerFactory::open) {
+        Ok(f) => {
+            let write = write.clone();
+            f.with_learning_error_reporter(move |code| {
+                // Only the error code: learning failures must never log typed text.
+                write(&format!("learning failed: {code}"));
+            })
+        }
+        Err(e) => {
+            write(&format!(
+                "exit: engine failed to open: {} ({})",
+                e.code, e.message
+            ));
+            return ExitCode::FAILURE;
+        }
+    };
+    write(&format!(
+        "engine data directory {}",
+        factory.shared().data_dir().display()
+    ));
+
     let on_closed = {
         let write = write.clone();
         move |id: u64, result: &Result<_, kotoscope_server::ServeError>| {
@@ -118,7 +143,7 @@ fn run() -> ExitCode {
             }
         }
     };
-    match server.run(PassthroughHandler::new, on_closed) {
+    match server.run(factory, on_closed) {
         Ok(never) => match never {},
         Err(e) => {
             write(&format!("exit: server stopped: {e}"));

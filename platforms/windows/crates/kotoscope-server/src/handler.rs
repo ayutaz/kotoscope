@@ -105,10 +105,19 @@ impl RequestHandler for PassthroughHandler {
                 entries: 0,
                 index_version: 0,
                 learning_allowed: self.sensitivity.allows_learning(),
+                general_conversion: Some(false),
             },
             Request::Lookup { .. } => unsupported(NO_ENGINE.to_owned() + ": lookup"),
             Request::Commit { .. } => unsupported(NO_ENGINE.to_owned() + ": commit"),
             Request::Reload => unsupported(NO_ENGINE.to_owned() + ": reload"),
+            Request::SetMode { .. } => unsupported(NO_ENGINE.to_owned() + ": set_mode"),
+            Request::SelectCandidate { .. } => {
+                unsupported(NO_ENGINE.to_owned() + ": select_candidate")
+            }
+            Request::SetConfig { .. } => unsupported(NO_ENGINE.to_owned() + ": set_config"),
+            Request::CommitComposition => {
+                unsupported(NO_ENGINE.to_owned() + ": commit_composition")
+            }
         }
     }
 }
@@ -201,6 +210,7 @@ mod tests {
                 entries: 0,
                 index_version: 0,
                 learning_allowed: false,
+                general_conversion: Some(false),
             }
         );
     }

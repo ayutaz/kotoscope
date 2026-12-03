@@ -2,11 +2,12 @@
 
 Windows 11（x64 / ARM64）向けの KotoScope IME です。TSF（Text Services Framework）のテキストサービス（TIP）として動きます。
 
-> **重要: 現在のサーバは暫定版です。日本語入力はまだできません。**
-> `kotoscope-server.exe` は `Hello` と `Status` にだけ応答し、キー（`Key`）には常に `consumed=false` を返します。
-> そのため KotoScope を選んでも、キーはすべてそのままアプリに渡ります（何も変換しないパススルー）。
-> かな漢字変換の本体（`kotoscope-engine`）は別に作っていて、できたらサーバの `RequestHandler` trait に差し込みます。
-> 汎用のかな漢字エンジンの選定は [ADR-0007](../../docs/adr/0007-kana-kanji-engine-selection.md) で Proposed（未確定）です。
+> **重要: 一般の文の漢字変換はまだできません。**
+> `kotoscope-server.exe` は `kotoscope-engine`（`EngineHandlerFactory`）で変換します。変換できるのは
+> **KotoScope 辞書に入っている語、ひらがな・カタカナ、英数**だけです。辞書に無い語を漢字にする汎用のかな漢字エンジンは
+> [ADR-0007](../../docs/adr/0007-kana-kanji-engine-selection.md) で Proposed（未確定）です。
+> サーバの `Status` 応答には `general_conversion: false` が入ります。
+> キーを一切変換しない `PassthroughHandler` も残してありますが、テストと切り分け用で、既定では使いません。
 
 Windows の実機ではまだ一度も動かしていません。下の「状態」と「実機テストのチェックリスト」を見てください。
 
@@ -27,8 +28,9 @@ Windows の実機ではまだ一度も動かしていません。下の「状態
 ┌──────────────────────▼───────────────────────┐
 │ kotoscope-server.exe （ユーザーごとに 1 つ、中整合性）  │
 │  ・kotoscope-protocol の Request/Response を処理   │
-│  ・現在は暫定ハンドラ（Hello / Status のみ。Key は素通し）│
-│  ・ログ: %LOCALAPPDATA%\KotoScope\logs\server.log（予定）│
+│  ・kotoscope-engine で変換（辞書の語・かな・英数のみ）  │
+│  ・データ: KOTOSCOPE_HOME か %APPDATA%\KotoScope\KotoScope\data │
+│  ・ログ: %LOCALAPPDATA%\KotoScope\logs\server.log       │
 └──────────────────────────────────────────────┘
 ```
 
@@ -41,7 +43,7 @@ TIP は全アプリのプロセスに読み込まれるので、薄く保ちま�
 | クレート | 種類 | 役割 |
 |---|---|---|
 | `kotoscope-tip` | cdylib（+ rlib） → `kotoscope_tip.dll` | TSF のテキストサービス本体。COM の登録（`DllRegisterServer` / `DllUnregisterServer`）、キーの受け取り、変換中文字列と表示属性、候補ウィンドウ（独自の Win32 ウィンドウ。UILess 用に `ITfCandidateListUIElement` の枠あり）、InputScope によるパスワード欄の判定。rlib は OS に依存しない部分を単体テストするため |
-| `kotoscope-server` | bin → `kotoscope-server.exe`（+ lib） | ユーザーごとの常駐プロセス。名前付きパイプのサーバ。変換処理は `RequestHandler` trait で差し替える（現在は暫定ハンドラ） |
+| `kotoscope-server` | bin → `kotoscope-server.exe`（+ lib） | ユーザーごとの常駐プロセス。名前付きパイプのサーバ。変換処理は `RequestHandler` / `HandlerFactory` trait で差し替える。既定は `EngineHandlerFactory`（`kotoscope-engine`。KotoScope 辞書・学習・`kotoscope-ime` の状態機械）。`PassthroughHandler` はテスト・切り分け用 |
 | `kotoscope-win-ipc` | lib | TIP とサーバで共有するパイプの層。パイプ名（ユーザー SID 入り）、SDDL、クライアントのセッション（`Hello` の握手、再接続の待ち時間、再接続後の `SetContext` の再送）、パイプ所有者の確認 |
 
 ### 識別子
@@ -56,6 +58,8 @@ TIP は全アプリのプロセスに読み込まれるので、薄く保ちま�
 | 表示属性: 変換済みの文節 | `{8B62FE84-66B1-498B-AE29-89CAF86B6FEF}` |
 | 登録されるカテゴリ | `GUID_TFCAT_TIP_KEYBOARD`、`GUID_TFCAT_DISPLAYATTRIBUTEPROVIDER`、`GUID_TFCAT_TIPCAP_IMMERSIVESUPPORT`、`GUID_TFCAT_TIPCAP_SYSTRAYSUPPORT`、`GUID_TFCAT_TIPCAP_UIELEMENTENABLED`、`GUID_TFCAT_TIPCAP_INPUTMODECOMPARTMENT`、`GUID_TFCAT_TIPCAP_COMLESS`（`GUID_TFCAT_TIPCAP_SECUREMODE` は secure mode での振る舞い要件が未確認のため登録しない） |
 | サーバの自動起動 | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run` の値 `KotoScopeServer` |
+| サーバのデータ | `KOTOSCOPE_HOME`。無ければ CLI（`kotoscope`）と同じ OS の既定 `%APPDATA%\KotoScope\KotoScope\data`。辞書・学習データは CLI と共有する |
+| サーバのログ | `%LOCALAPPDATA%\KotoScope\logs\server.log`（起動・停止・接続エラーのみ） |
 
 ## プライバシーとセキュリティ
 
@@ -68,7 +72,7 @@ TIP は入力されるすべてのキーを見る位置にあります。次の�
 | InputScope が取れない | — | Unknown として扱う |
 | キーボード無効・空のコンテキスト | `GUID_COMPARTMENT_KEYBOARD_DISABLED` / `GUID_COMPARTMENT_EMPTYCONTEXT` が非ゼロ | パススルー（何もしない） |
 | secure mode（UAC の確認画面、ログオン画面） | `ActivateEx` の `TF_TMAE_SECUREMODE` | **サーバに接続しない** |
-| ログ | — | **キーの内容・入力した文字列をログに書かない** |
+| ログ | — | **キーの内容・入力した文字列をログに書かない**。学習に失敗したときもエラーコードだけを書く |
 
 パイプの安全対策（`kotoscope-win-ipc`）:
 
@@ -115,17 +119,22 @@ cargo build --manifest-path platforms\windows\Cargo.toml --release --target x86_
 
 リンクには MSVC が要るので、macOS / Linux では成果物は作れません。型検査はできます。
 
+サーバは `kotoscope-engine` 経由で `rusqlite`（同梱の SQLite）に依存しています。macOS / Linux でそのまま `cargo check --target x86_64-pc-windows-msvc` を実行すると、SQLite の C コードを Windows SDK のヘッダ無しでコンパイルしようとして失敗します。次の環境変数で C のビルドを飛ばします（リンクしないので型検査専用）。
+
 ```sh
 rustup target add x86_64-pc-windows-msvc
-cargo check --manifest-path platforms/windows/Cargo.toml --target x86_64-pc-windows-msvc
+LIBSQLITE3_SYS_USE_PKG_CONFIG=1 SQLITE3_LIB_DIR=/nonexistent \
+  cargo check --manifest-path platforms/windows/Cargo.toml --workspace --target x86_64-pc-windows-msvc --all-targets
 ```
+
+Windows 上の実際のビルドでは、SQLite も MSVC でコンパイルされる想定です（未確認。Windows の CI 待ち）。
 
 ## テスト
 
 | 範囲 | どこで | 内容 |
 |---|---|---|
 | 純 Rust の部分 | macOS / Linux / Windows | パイプ名・SID の検査、SDDL の組み立て、クライアントのセッション（握手・再接続・待ち時間）、InputScope からプライバシー区分への写し方など。`cargo test --manifest-path platforms/windows/Cargo.toml` |
-| Win32 の部分 | Windows の CI（`windows-latest`。`.github/workflows/ci.yml` の `windows-ime`） | clippy、テスト、リリースビルド。パイプの往復（サーバを起動して TIP 側のクライアントで `Hello` / `Status` / `Key`）、SDDL が実際に適用されるか |
+| Win32 の部分 | Windows の CI（`windows-latest`。`.github/workflows/ci.yml` の `windows-ime`） | clippy、テスト、リリースビルド（同梱の SQLite を MSVC でコンパイルできるかを含む）。パイプの往復（サーバを起動して TIP 側のクライアントで `Hello` / `Status` / `Key` など）、SDDL が実際に適用されるか |
 | TSF の実際の動作 | **Windows 11 の実機のみ** | 下の「実機テストのチェックリスト」。GitHub の Windows ランナーで TIP を有効にして実アプリへ入力できるという一次情報は無い（調査文書 1.8、6 章） |
 
 ## インストール（手動）
@@ -193,7 +202,7 @@ powershell -ExecutionPolicy Bypass -File .\platforms\windows\scripts\uninstall.p
 
 オプション:
 
-- `-RemoveUserData`: 実行したユーザーの `%LOCALAPPDATA%\KotoScope`（ログ・学習データ）も消す。既定では消さない。
+- `-RemoveUserData`: 実行したユーザーの `%LOCALAPPDATA%\KotoScope`（ログ）と `%APPDATA%\KotoScope`（辞書・学習データ・設定）も消す。既定では消さない。**このデータは CLI（`kotoscope`）と共有している**ので、CLI を使い続けるなら付けない。`KOTOSCOPE_HOME` で別の場所にしたデータは消さない。
 - `-ForceRegistryCleanup`: DLL が既に無くて `regsvr32 /u` が使えないとき、残った CLSID キーと CTF\TIP キーを直接消す（最後の手段。通常は `DllUnregisterServer` に任せる）。
 
 ## サーバの自動起動
@@ -235,8 +244,8 @@ powershell -ExecutionPolicy Bypass -File .\platforms\windows\scripts\uninstall.p
 
 ## 既知の制限
 
-- **暫定ハンドラのため変換しない**（日本語入力ができない）。キーはすべてアプリへ渡る。
-- 汎用かな漢字エンジンが未確定（ADR-0007、Proposed）。
+- **一般の文の漢字変換ができない**。変換できるのは KotoScope 辞書の語、ひらがな・カタカナ、英数だけ（`Status` の `general_conversion: false`）。汎用かな漢字エンジンは未確定（ADR-0007、Proposed）。
+- サーバは起動時に `kotoscope-engine` を開けないと（`config.toml` が不正など）、ログに `exit: engine failed to open: <code> (<message>)` を書いて終了する。このとき TIP はキーをそのままアプリへ渡す（入力は止まらない）。
 - LPAC（`S-1-15-2-2`）を許可していないため、Edge の一部のプロセスなど LPAC のプロセスからサーバへ接続できない可能性がある（要件が未確認）。
 - ARM64X の DLL を作っていないため、ARM64 版 Windows では x64 アプリか ARM64 アプリのどちらか一方でしか読み込まれない。
 - `GUID_TFCAT_TIPCAP_SECUREMODE` を登録していない（secure mode での振る舞い要件が未確認）。UAC の確認画面などで KotoScope は使えない見込み。
@@ -254,10 +263,11 @@ Windows の実機では、まだ何も動かしていません。「動作確認
 |---|---|
 | `kotoscope-win-ipc`: パイプ名・SDDL・クライアントのセッション（純 Rust 部分） | Implemented（macOS / Linux で単体テスト。Windows の CI 待ち） |
 | `kotoscope-win-ipc`: Win32 のパイプ（作成・接続・所有者の確認・タイムアウト） | Implemented（CI 待ち） |
-| `kotoscope-server`: パイプのサーバと暫定ハンドラ（Hello / Status、Key は素通し） | Implemented（CI 待ち）／実機確認待ち |
+| `kotoscope-server`: パイプのサーバ、起動・停止のログ | Implemented（CI 待ち）／実機確認待ち |
+| `kotoscope-server`: `EngineHandlerFactory`（辞書の語・かな・英数の変換、学習） | Implemented（CI 待ち）／実機確認待ち |
 | `kotoscope-tip`: COM 登録、TSF のプロファイル・カテゴリ登録 | Implemented（CI 待ち）／実機確認待ち |
 | `kotoscope-tip`: キー処理、InputScope 判定、secure mode、候補ウィンドウ | Implemented（CI 待ち）／実機確認待ち |
-| 変換（`kotoscope-engine` の差し込み） | 未着手（別担当） |
+| 汎用かな漢字エンジン（一般の文の漢字変換） | 未着手（ADR-0007、Proposed） |
 | `scripts/build.ps1`、`install.ps1`、`uninstall.ps1` | 作成済み。PowerShell の構文検査は未実施（開発機に `pwsh` が無い）。実機確認待ち |
 | x86（32bit）版 DLL | ビルドの手順のみ。実機確認待ち |
 | ARM64 版 | ビルドの手順のみ。実機確認待ち（ARM64 の実機が要る） |
@@ -276,13 +286,14 @@ Windows 11 の実機（x64。可能なら ARM64 も）で行います。結果�
 - [ ] 再サインイン後、タスクマネージャーの詳細で `kotoscope-server.exe` が本人のユーザー名で動いている。整合性レベル（Process Explorer 等で確認）が「中」で、昇格していない。
 - [ ] 設定で KotoScope を追加でき、タスクトレイの入力インジケーターで切り替えられる。
 - [ ] サーバのログ（`%LOCALAPPDATA%\KotoScope\logs\server.log`）に、入力したキーや文字列が書かれていない。
+- [ ] `%APPDATA%\KotoScope\KotoScope\data`（または `KOTOSCOPE_HOME`）の辞書が読まれる。`config.toml` を壊すと、サーバがログに `exit: engine failed to open: …` を書いて終了し、そのあいだも入力が止まらない。
 
 ### アプリごとの確認
 
 各アプリで、KotoScope に切り替えて確認する観点:
 
 - **読み込み**: TIP が読み込まれるか（Process Explorer でそのアプリのプロセスに `kotoscope_tip.dll` がある）。
-- **パススルー**: 英数字を打つとそのまま入る（暫定ハンドラなので変換されない）。
+- **変換**: ローマ字でひらがなが入る。KotoScope 辞書にある語が候補に出る。辞書に無い一般の語は漢字にならない（現状の仕様）。
 - **サーバ停止時**: `kotoscope-server.exe` を終了しても、入力が止まらない・固まらない・アプリが落ちない。サーバを再起動すると再接続する。
 - **アプリ名**: サーバが受け取った `SetContext` のアプリ名が、そのアプリの exe 名（小文字）になっている（ログに出す場合はアプリ名だけ）。
 

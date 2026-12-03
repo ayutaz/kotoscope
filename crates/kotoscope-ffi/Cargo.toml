@@ -1,0 +1,23 @@
+[package]
+name = "kotoscope-ffi"
+description = "C ABI of the KotoScope engine for the macOS InputMethodKit front-end (JSON kotoscope-protocol messages)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "kotoscope_ffi"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+kotoscope-core.workspace = true
+kotoscope-protocol.workspace = true
+kotoscope-engine = { path = "../kotoscope-engine" }
+
+[dev-dependencies]
+kotoscope-dictionary.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true

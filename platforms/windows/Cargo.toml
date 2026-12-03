@@ -17,10 +17,12 @@ authors = ["KotoScope contributors"]
 [workspace.dependencies]
 kotoscope-core = { path = "../../crates/kotoscope-core" }
 kotoscope-protocol = { path = "../../crates/kotoscope-protocol" }
+kotoscope-engine = { path = "../../crates/kotoscope-engine" }
 kotoscope-win-ipc = { path = "crates/kotoscope-win-ipc" }
 windows = "0.62"
 windows-core = "0.62"
 thiserror = "2"
+tempfile = "3"
 
 [profile.release]
 lto = "thin"
