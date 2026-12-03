@@ -1,0 +1,322 @@
+[
+  {
+    "name": "ajimee-bench",
+    "project": null,
+    "role": "external",
+    "repo": "azooKey/AJIMEE-Bench",
+    "repo_url": "https://github.com/azooKey/AJIMEE-Bench",
+    "ref": "main",
+    "commit": "401666cd56d1a570c2021798b64b6da4396bfd45",
+    "license": "CC-BY-SA-3.0",
+    "license_note": "README: data follows the source (JWTD v2) and is CC BY-SA 3.0 (GitHub: null)",
+    "sparse_paths": [
+      "JWTD_v2"
+    ]
+  },
+  {
+    "name": "angular-code",
+    "project": "angular",
+    "role": "code",
+    "repo": "angular/angular",
+    "repo_url": "https://github.com/angular/angular",
+    "ref": "main",
+    "commit": "a90023bd62e659ad93596c469bb796a938b2c99f",
+    "license": "MIT",
+    "license_note": "GitHub: MIT",
+    "sparse_paths": []
+  },
+  {
+    "name": "angular-docs",
+    "project": "angular",
+    "role": "docs",
+    "repo": "angular/angular-ja",
+    "repo_url": "https://github.com/angular/angular-ja",
+    "ref": "main",
+    "commit": "76a29ec3d3c5144404b9968d2f5ac981de760724",
+    "license": "MIT",
+    "license_note": "LICENSE (GitHub: MIT)",
+    "sparse_paths": [
+      "adev-ja/src/content"
+    ]
+  },
+  {
+    "name": "astro-code",
+    "project": "astro",
+    "role": "code",
+    "repo": "withastro/astro",
+    "repo_url": "https://github.com/withastro/astro",
+    "ref": "main",
+    "commit": "dc14aa61f9d2e97dfc89117537b92e6237e05498",
+    "license": "MIT",
+    "license_note": "LICENSE starts with 'MIT License' (GitHub: NOASSERTION)",
+    "sparse_paths": []
+  },
+  {
+    "name": "astro-docs",
+    "project": "astro",
+    "role": "docs",
+    "repo": "withastro/docs",
+    "repo_url": "https://github.com/withastro/docs",
+    "ref": "main",
+    "commit": "42e4d7f56d7fc97228add2f3b00ce2b416bde53f",
+    "license": "MIT",
+    "license_note": "LICENSE (GitHub: MIT)",
+    "sparse_paths": [
+      "src/content/docs/ja"
+    ]
+  },
+  {
+    "name": "biome-code",
+    "project": "biome",
+    "role": "code",
+    "repo": "biomejs/biome",
+    "repo_url": "https://github.com/biomejs/biome",
+    "ref": "main",
+    "commit": "2bd04a2562b4930613dfdf6e394454fb67619f7a",
+    "license": "Apache-2.0 OR MIT",
+    "license_note": "GitHub: Apache-2.0 (dual MIT)",
+    "sparse_paths": []
+  },
+  {
+    "name": "biome-docs",
+    "project": "biome",
+    "role": "docs",
+    "repo": "biomejs/website",
+    "repo_url": "https://github.com/biomejs/website",
+    "ref": "main",
+    "commit": "e537dc00a939a2d6d3606d13bd81be5d402cda16",
+    "license": "MIT",
+    "license_note": "LICENSE (GitHub: MIT)",
+    "sparse_paths": [
+      "src/content/docs/ja"
+    ]
+  },
+  {
+    "name": "js-primer-docs",
+    "project": "js-primer",
+    "role": "docs",
+    "repo": "js-primer/js-primer",
+    "repo_url": "https://github.com/js-primer/js-primer",
+    "ref": "master",
+    "commit": "14154b69b79bb1ec9d36dbb10af5d846a9eaadc7",
+    "license": "CC-BY-4.0",
+    "license_note": "README/LICENSE: text CC BY 4.0, code MIT (GitHub: CC-BY-4.0)",
+    "sparse_paths": [
+      "source"
+    ]
+  },
+  {
+    "name": "kubernetes-code",
+    "project": "kubernetes",
+    "role": "code",
+    "repo": "kubernetes/kubernetes",
+    "repo_url": "https://github.com/kubernetes/kubernetes",
+    "ref": "master",
+    "commit": "95543ece9b16e17d866212c9079d7757fee5220e",
+    "license": "Apache-2.0",
+    "license_note": "GitHub: Apache-2.0",
+    "sparse_paths": []
+  },
+  {
+    "name": "kubernetes-docs",
+    "project": "kubernetes",
+    "role": "docs",
+    "repo": "kubernetes/website",
+    "repo_url": "https://github.com/kubernetes/website",
+    "ref": "main",
+    "commit": "62406a55786297fbb32def2f18cf0b93d6403753",
+    "license": "CC-BY-4.0",
+    "license_note": "LICENSE (GitHub: CC-BY-4.0)",
+    "sparse_paths": [
+      "content/ja"
+    ]
+  },
+  {
+    "name": "mozc-quality-regression",
+    "project": null,
+    "role": "external",
+    "repo": "google/mozc",
+    "repo_url": "https://github.com/google/mozc",
+    "ref": "master",
+    "commit": "26a0f5ee9fafebf8524598194390d5510a51000c",
+    "license": "BSD-3-Clause",
+    "license_note": "LICENSE (BSD-3-Clause, Google); src/data/dictionary* carry extra terms but quality_regression_test is under the BSD notice",
+    "sparse_paths": [
+      "src/data/test/quality_regression_test"
+    ]
+  },
+  {
+    "name": "nodejs-code",
+    "project": "nodejs",
+    "role": "code",
+    "repo": "nodejs/node",
+    "repo_url": "https://github.com/nodejs/node",
+    "ref": "main",
+    "commit": "987328738c47d665cdab0ece0a70b3157397a521",
+    "license": "MIT",
+    "license_note": "LICENSE: Node.js MIT-style licence with bundled third-party notices (GitHub: NOASSERTION)",
+    "sparse_paths": []
+  },
+  {
+    "name": "nodejs-docs",
+    "project": "nodejs",
+    "role": "docs",
+    "repo": "nodejs/nodejs.org",
+    "repo_url": "https://github.com/nodejs/nodejs.org",
+    "ref": "main",
+    "commit": "01d7a76cb8f154e5b1ee2ce206e3c3bd806b552d",
+    "license": "MIT",
+    "license_note": "LICENSE (GitHub: MIT)",
+    "sparse_paths": [
+      "apps/site/pages/ja"
+    ]
+  },
+  {
+    "name": "react-code",
+    "project": "react",
+    "role": "code",
+    "repo": "react/react",
+    "repo_url": "https://github.com/react/react",
+    "ref": "main",
+    "commit": "d27a4db0e22abd379013cf89a465d7d89678b8cb",
+    "license": "MIT",
+    "license_note": "GitHub: MIT",
+    "sparse_paths": []
+  },
+  {
+    "name": "react-docs",
+    "project": "react",
+    "role": "docs",
+    "repo": "reactjs/ja.react.dev",
+    "repo_url": "https://github.com/reactjs/ja.react.dev",
+    "ref": "main",
+    "commit": "d58449a339c0e06fb735380d321c4d2164471033",
+    "license": "CC-BY-4.0",
+    "license_note": "LICENSE-DOCS.md (GitHub: CC-BY-4.0)",
+    "sparse_paths": [
+      "src/content"
+    ]
+  },
+  {
+    "name": "repomix-docs",
+    "project": "repomix",
+    "role": "docs",
+    "repo": "yamadashy/repomix",
+    "repo_url": "https://github.com/yamadashy/repomix",
+    "ref": "main",
+    "commit": "a4dbfd8119952283e016805b055735a051c67e09",
+    "license": "MIT",
+    "license_note": "LICENSE (GitHub: MIT)",
+    "sparse_paths": [
+      "website/client/src/ja"
+    ]
+  },
+  {
+    "name": "rust-by-example-code",
+    "project": "rust-by-example",
+    "role": "code",
+    "repo": "rust-lang/rust-by-example",
+    "repo_url": "https://github.com/rust-lang/rust-by-example",
+    "ref": "master",
+    "commit": "dcc14f912bf8790792a2df082eddc82ab2539229",
+    "license": "MIT OR Apache-2.0",
+    "license_note": "GitHub: Apache-2.0",
+    "sparse_paths": []
+  },
+  {
+    "name": "rust-by-example-docs",
+    "project": "rust-by-example",
+    "role": "docs",
+    "repo": "rust-lang-ja/rust-by-example-ja",
+    "repo_url": "https://github.com/rust-lang-ja/rust-by-example-ja",
+    "ref": "master",
+    "commit": "d9ed1fd0a6279f8fd06d434e7176f5f8845c3156",
+    "license": "MIT OR Apache-2.0",
+    "license_note": "LICENSE-MIT and LICENSE-APACHE (GitHub: Apache-2.0)",
+    "sparse_paths": [
+      "src"
+    ]
+  },
+  {
+    "name": "tauri-code",
+    "project": "tauri",
+    "role": "code",
+    "repo": "tauri-apps/tauri",
+    "repo_url": "https://github.com/tauri-apps/tauri",
+    "ref": "dev",
+    "commit": "bd9e9fd08f9339e5d32aaf9147d3eed768d1a72c",
+    "license": "Apache-2.0 OR MIT",
+    "license_note": "GitHub: Apache-2.0 (dual MIT)",
+    "sparse_paths": []
+  },
+  {
+    "name": "tauri-docs",
+    "project": "tauri",
+    "role": "docs",
+    "repo": "tauri-apps/tauri-docs",
+    "repo_url": "https://github.com/tauri-apps/tauri-docs",
+    "ref": "v2",
+    "commit": "f4c459dd2cab2749d9abdccbcda2ad456386dbec",
+    "license": "MIT",
+    "license_note": "LICENSE (GitHub: MIT)",
+    "sparse_paths": [
+      "src/content/docs/ja"
+    ]
+  },
+  {
+    "name": "vite-code",
+    "project": "vite",
+    "role": "code",
+    "repo": "vitejs/vite",
+    "repo_url": "https://github.com/vitejs/vite",
+    "ref": "main",
+    "commit": "c126c33a8bf9d7b7ad0adce2a37d8b434c6a76c3",
+    "license": "MIT",
+    "license_note": "GitHub: MIT",
+    "sparse_paths": []
+  },
+  {
+    "name": "vite-docs",
+    "project": "vite",
+    "role": "docs",
+    "repo": "vitejs/docs-ja",
+    "repo_url": "https://github.com/vitejs/docs-ja",
+    "ref": "main",
+    "commit": "3ceb07fb3491a5a10290f91655e22d5eed2e5614",
+    "license": "MIT",
+    "license_note": "LICENSE (GitHub: MIT)",
+    "sparse_paths": [
+      "guide",
+      "config",
+      "plugins",
+      "blog",
+      "changes"
+    ]
+  },
+  {
+    "name": "vue-code",
+    "project": "vue",
+    "role": "code",
+    "repo": "vuejs/core",
+    "repo_url": "https://github.com/vuejs/core",
+    "ref": "main",
+    "commit": "ce70d74e973e9a0e48af3d828955d592a0dfb979",
+    "license": "MIT",
+    "license_note": "GitHub: MIT",
+    "sparse_paths": []
+  },
+  {
+    "name": "vue-docs",
+    "project": "vue",
+    "role": "docs",
+    "repo": "vuejs-translations/docs-ja",
+    "repo_url": "https://github.com/vuejs-translations/docs-ja",
+    "ref": "main",
+    "commit": "2eeac0d237e222bf66e9e7cf47938e51343c1a6e",
+    "license": "CC-BY-4.0",
+    "license_note": "LICENSE: contents except image files are CC BY 4.0 (GitHub: NOASSERTION)",
+    "sparse_paths": [
+      "src"
+    ]
+  }
+]

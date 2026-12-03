@@ -5,7 +5,12 @@ description = "Research, dataset and evaluation tooling for KotoScope."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT OR Apache-2.0"
-dependencies = []
+dependencies = [
+    "fugashi>=1.5.2",
+    "sudachidict-core>=20261015",
+    "sudachipy>=0.7.0",
+    "unidic-lite>=1.0.8",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11"]

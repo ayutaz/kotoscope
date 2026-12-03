@@ -1,0 +1,143 @@
+{"surface": "AI", "qids": ["Q208027"], "readings": ["えーあい"]}
+{"surface": "Action", "qids": ["Q2823636", "Q3271630", "Q12410670", "Q3280414"], "readings": ["あくしょん", "ぱーふぇくとらいふ"]}
+{"surface": "Activity", "qids": ["Q241636"], "readings": ["あくてぃびてぃ"]}
+{"surface": "Andrew Clark", "qids": ["Q4756610"], "readings": ["あんどりゅーくらーく"]}
+{"surface": "Android", "qids": ["Q94", "Q512469", "Q929205"], "readings": ["あんどろいど"]}
+{"surface": "Apple", "qids": ["Q227418", "Q1754545", "Q142348910"], "readings": ["あっぷる", "りんご"]}
+{"surface": "Astro", "qids": ["Q283831", "Q16489080", "Q12155953", "Q3627624", "Q55978654"], "readings": ["あすとろ"]}
+{"surface": "Babel", "qids": ["Q29449"], "readings": ["ばべる"]}
+{"surface": "Bob", "qids": ["Q832635", "Q19901955", "Q18105736", "Q4931616", "Q3641264", "Q3820946", "Q19953046"], "readings": ["ぼぶ", "ろばーとりちゃーず"]}
+{"surface": "CA", "qids": ["Q3139227"], "readings": ["いえろー", "あうとびじょん"]}
+{"surface": "CD", "qids": ["Q105745"], "readings": ["しーでぃー"]}
+{"surface": "CPU", "qids": ["Q11308883"], "readings": ["しーぴーゆー"]}
+{"surface": "Canary", "qids": ["Q21200180"], "readings": ["かなりー", "きゃなりー"]}
+{"surface": "Cargo", "qids": ["Q360400", "Q675205", "Q39074257"], "readings": ["かーご"]}
+{"surface": "ChatGPT", "qids": ["Q115564437"], "readings": ["ちゃっとじーぴーてぃー"]}
+{"surface": "Chrome", "qids": ["Q1087640", "Q187639"], "readings": ["くろーむ"]}
+{"surface": "Claude", "qids": ["Q235890", "Q17523984", "Q118876059"], "readings": ["くろーど", "くるーど"]}
+{"surface": "Claude Code", "qids": ["Q138457287"], "readings": ["くろーどこーど"]}
+{"surface": "Contact", "qids": ["Q394963", "Q623083", "Q741013"], "readings": ["こんたくと"]}
+{"surface": "Content Security Policy", "qids": ["Q1128636"], "readings": ["こんてんとせきゅりてぃぽりしー"]}
+{"surface": "Cookie", "qids": ["Q257238", "Q5167065", "Q5167066", "Q142349133"], "readings": ["くっきー"]}
+{"surface": "Cypress", "qids": ["Q36379", "Q685224", "Q2671705", "Q4280779", "Q5200300", "Q37294801"], "readings": ["さいぷれす"]}
+{"surface": "Discord", "qids": ["Q22907849", "Q3030144"], "readings": ["でぃすこーど"]}
+{"surface": "Docker", "qids": ["Q910577"], "readings": ["どっかーず"]}
+{"surface": "Electron", "qids": ["Q12103724", "Q18471030"], "readings": ["えれくとろん"]}
+{"surface": "End", "qids": ["Q5375804", "Q12248956"], "readings": ["えんど", "えんどれこーど", "えんどれこーず"]}
+{"surface": "Enter", "qids": ["Q161935"], "readings": ["えんたー"]}
+{"surface": "Escape", "qids": ["Q11197778", "Q1932577", "Q5396912", "Q5396914", "Q252678", "Q130601849"], "readings": ["えすけいぷ", "えすけーぷ"]}
+{"surface": "Expo", "qids": ["Q356967"], "readings": ["えくすぽ", "えきすぽ"]}
+{"surface": "Firebase", "qids": ["Q18150728"], "readings": ["ふぁいあべーす"]}
+{"surface": "Firefox", "qids": ["Q225156", "Q1418932"], "readings": ["ふぁいやーふぉっくす", "ふぁいあーふぉっくす", "ふぁいあふぉっくす", "ふぁいやふぉっくす"]}
+{"surface": "Function", "qids": ["Q5508769", "Q96702826"], "readings": ["ふぁんくしょん"]}
+{"surface": "Gemini", "qids": ["Q111082", "Q5876686", "Q116698014", "Q123688361", "Q28970980"], "readings": ["じぇみに", "れぷりかーたー", "ばーど", "じぇみない", "みっしんぐがーる"]}
+{"surface": "Generator", "qids": ["Q227907"], "readings": ["じぇねれーたー"]}
+{"surface": "GitHub", "qids": ["Q364"], "readings": ["ぎっとはぶ"]}
+{"surface": "Google", "qids": ["Q95"], "readings": ["ぐーぐる"]}
+{"surface": "Grit", "qids": ["Q18150453", "Q129201294"], "readings": ["ぐりっと", "びりー"]}
+{"surface": "Grok", "qids": ["Q123361035"], "readings": ["ぐろっく"]}
+{"surface": "Hello World", "qids": ["Q107304796"], "readings": ["はろーわーるど"]}
+{"surface": "Hono", "qids": ["Q11337971"], "readings": ["ほの"]}
+{"surface": "ID", "qids": ["Q668203", "Q105944765"], "readings": ["いんゔぇすてぃげいしょんでぃすかゔぁりー", "いんべすてぃげーしょんでぃすかばりー", "いんゔぇすてぃげーしょんでぃすかゔぁりー", "あいでぃー"]}
+{"surface": "IPC", "qids": ["Q11282395", "Q230812"], "readings": ["あいぴーしー"]}
+{"surface": "Ingress", "qids": ["Q55614467"], "readings": ["いんぐれす", "いんぐれすじあにめーしょん"]}
+{"surface": "IntelliSense", "qids": ["Q570024"], "readings": ["いんてりせんす"]}
+{"surface": "Issue", "qids": ["Q1247982", "Q125589349"], "readings": ["いしゅー", "いっしゅ"]}
+{"surface": "Ivy", "qids": ["Q340331", "Q6099788", "Q1269797", "Q3142165", "Q3221969", "Q115486647", "Q135227912", "Q140727026"], "readings": ["あいびー", "はんぐる", "あいゔぃー"]}
+{"surface": "JS", "qids": ["Q11309073"], "readings": ["じぇいえす"]}
+{"surface": "Jasmine", "qids": ["Q951483", "Q962208", "Q400816", "Q36954238", "Q509814", "Q4963071", "Q61220759"], "readings": ["じゃすみん"]}
+{"surface": "JavaScript", "qids": ["Q2005"], "readings": ["じゃばすくりぷと", "じゃゔぁすくりぷと"]}
+{"surface": "Job", "qids": ["Q179962", "Q347583", "Q687423", "Q16860837", "Q2569062"], "readings": ["よぶ", "じょぶ", "よぷ"]}
+{"surface": "Jul", "qids": ["Q16730480", "Q3188310"], "readings": ["じゅる", "じゅりあんふらんそわあらんまり"]}
+{"surface": "Jun", "qids": ["Q12100975", "Q13403067", "Q27342860", "Q125235398", "Q126128324", "Q65926029", "Q106957656", "Q97011931"], "readings": ["じゅん"]}
+{"surface": "KMS", "qids": ["Q124731787"], "readings": ["かれいどすこーぷめでぃあさーびす"]}
+{"surface": "Karma", "qids": ["Q224407", "Q1571202", "Q1643401", "Q1756326", "Q427584", "Q2568022", "Q16250181", "Q100255011", "Q108830818"], "readings": ["かるま", "かーま"]}
+{"surface": "Kotlin", "qids": ["Q439574"], "readings": ["ことりん"]}
+{"surface": "Linux", "qids": ["Q388"], "readings": ["らいなっくす", "りなっくす"]}
+{"surface": "MB", "qids": ["Q14819296"], "readings": ["みおぐろびん"]}
+{"surface": "Mac", "qids": ["Q11340414", "Q17361473", "Q19901550", "Q75687", "Q243909"], "readings": ["まく", "まっく", "まっきんとっしゅ", "まっきんとっしゅこんぴゅーた"]}
+{"surface": "Mar", "qids": ["Q1308588", "Q16421811", "Q21029461", "Q37173359"], "readings": ["まる"]}
+{"surface": "Markdown", "qids": ["Q1193600"], "readings": ["まーくだうん"]}
+{"surface": "Material Design", "qids": ["Q17590603"], "readings": ["まてりあるでざいん"]}
+{"surface": "Matt Carroll", "qids": ["Q1909170", "Q3299408"], "readings": ["まっときゃろる"]}
+{"surface": "Menu", "qids": ["Q226580"], "readings": ["めにゅー"]}
+{"surface": "Meta", "qids": ["Q225827", "Q72265", "Q12796400", "Q1437426", "Q57167572"], "readings": ["めた", "めーた"]}
+{"surface": "Microsoft", "qids": ["Q2283"], "readings": ["まいくろそふとこーぽれーしょん", "まいくろそふと"]}
+{"surface": "Mocha", "qids": ["Q339258", "Q110654545"], "readings": ["もかこーひー", "もちゃ", "もか"]}
+{"surface": "Model", "qids": ["Q2259614", "Q4819219", "Q6888128", "Q234018", "Q13657796", "Q16861306", "Q21466924", "Q27894565", "Q22774361", "Q63864408", "Q63864412", "Q136757587"], "readings": ["もでる"]}
+{"surface": "Model Context Protocol", "qids": ["Q133436854"], "readings": ["もでるこんてきすとぷろとこる"]}
+{"surface": "Module", "qids": ["Q4043142"], "readings": ["もじゅらす"]}
+{"surface": "NES", "qids": ["Q14906812"], "readings": ["ねすちん"]}
+{"surface": "Neon", "qids": ["Q234950", "Q14325097", "Q110426581", "Q137731095", "Q30603559", "Q122747987"], "readings": ["ねおん"]}
+{"surface": "Netlify", "qids": ["Q56102498"], "readings": ["ねっとりふぁい"]}
+{"surface": "Next", "qids": ["Q228728", "Q1815568", "Q614425", "Q85788885"], "readings": ["ねくすと", "ねくすといんぱくと"]}
+{"surface": "Node", "qids": ["Q2128997"], "readings": ["のーど"]}
+{"surface": "Note", "qids": ["Q2002118", "Q25489157"], "readings": ["のーと", "のた"]}
+{"surface": "Number", "qids": ["Q4516286"], "readings": ["なんばー"]}
+{"surface": "OAuth", "qids": ["Q743238"], "readings": ["おーおーえす", "おーおーす"]}
+{"surface": "OK", "qids": ["Q217844"], "readings": ["おーけー", "おっけー"]}
+{"surface": "OS", "qids": ["Q11293103"], "readings": ["おーえす"]}
+{"surface": "Object", "qids": ["Q2011843"], "readings": ["おぶじぇくと"]}
+{"surface": "Pod", "qids": ["Q577520"], "readings": ["ぽっど"]}
+{"surface": "Polyfill", "qids": ["Q42758362"], "readings": ["ぽりふぃる"]}
+{"surface": "Prism", "qids": ["Q7245674", "Q424426", "Q7245668", "Q17214319", "Q14467113"], "readings": ["ぷりずむ"]}
+{"surface": "Private", "qids": ["Q344867"], "readings": ["ぷらいべーと"]}
+{"surface": "Promise", "qids": ["Q526034", "Q19935617"], "readings": ["ぷろみす"]}
+{"surface": "Python", "qids": ["Q15721", "Q15728", "Q2120075", "Q3411448", "Q747452", "Q115868695"], "readings": ["ぴゅーとーん", "ぱいそん", "ぴとん", "ぴゅとん"]}
+{"surface": "README", "qids": ["Q539662"], "readings": ["りーどみー"]}
+{"surface": "React", "qids": ["Q7300236", "Q19399674"], "readings": ["りあくと"]}
+{"surface": "React Native", "qids": ["Q55774523"], "readings": ["りあくとねいてぃゔ", "りあくとねいてぃぶ"]}
+{"surface": "Reference", "qids": ["Q11128228"], "readings": ["れふぁれんす"]}
+{"surface": "Rejected", "qids": ["Q2142323"], "readings": ["りじぇくてっど"]}
+{"surface": "Rust", "qids": ["Q254206", "Q37093688", "Q109051190"], "readings": ["るすと", "らすと"]}
+{"surface": "Safari", "qids": ["Q35773", "Q224378", "Q26864387", "Q10515757"], "readings": ["さふぁり"]}
+{"surface": "Script", "qids": ["Q230273"], "readings": ["すくりぷと", "すぷりくと"]}
+{"surface": "Secret", "qids": ["Q2069388", "Q539452", "Q341820", "Q63985542", "Q7443929", "Q139559041"], "readings": ["しーくれっと", "ひみつ"]}
+{"surface": "Send", "qids": ["Q2186179"], "readings": ["せんど"]}
+{"surface": "Service", "qids": ["Q232576"], "readings": ["さーびす", "さーゔぃす"]}
+{"surface": "Set", "qids": ["Q607738", "Q69523713"], "readings": ["せっと", "せっ"]}
+{"surface": "Sharp", "qids": ["Q227924", "Q2277317", "Q5265065", "Q12602085", "Q48757454"], "readings": ["しゃーぷ", "ぱんおりむ"]}
+{"surface": "Shiki", "qids": ["Q3959468", "Q51166128", "Q123518590"], "readings": ["しき", "らるゔぁ"]}
+{"surface": "Solid", "qids": ["Q1646182", "Q124974", "Q7557809"], "readings": ["そりっど"]}
+{"surface": "Space", "qids": ["Q9038745", "Q11312980", "Q25657856"], "readings": ["ぱくすんひょん", "すぺーす"]}
+{"surface": "Starlight", "qids": ["Q253197", "Q30599319", "Q1998745", "Q107701534", "Q106830316"], "readings": ["すたーらいと", "あにーじゃにゅありー"]}
+{"surface": "Step", "qids": ["Q512221", "Q594799", "Q1054682", "Q11312269", "Q4442288", "Q4442289", "Q4442291", "Q4442292", "Q4442293", "Q4442294", "Q4512466", "Q83921389", "Q17228874"], "readings": ["すてっぷ"]}
+{"surface": "String", "qids": ["Q226673"], "readings": ["すとりんぐ"]}
+{"surface": "Suspense", "qids": ["Q13652328"], "readings": ["さすぺんす"]}
+{"surface": "Swift", "qids": ["Q229576", "Q18331735", "Q26156814"], "readings": ["すいふと", "すうぃふと", "すぴーどすたー"]}
+{"surface": "Symbol", "qids": ["Q74325", "Q16177611", "Q119344921"], "readings": ["しんぼる", "かんどんひょん"]}
+{"surface": "Tauri", "qids": ["Q1145096"], "readings": ["たうろい"]}
+{"surface": "Taylor", "qids": ["Q685966", "Q218224", "Q981995", "Q3981665", "Q42571187", "Q988136", "Q15080511", "Q117459447", "Q5356021"], "readings": ["ていらー", "てーらー"]}
+{"surface": "Teleport", "qids": ["Q7696760", "Q26156784"], "readings": ["てれぽーと"]}
+{"surface": "Tokio", "qids": ["Q355898"], "readings": ["ときお", "ときよ"]}
+{"surface": "TypeScript", "qids": ["Q978185"], "readings": ["たいぷすくりぷと"]}
+{"surface": "URL", "qids": ["Q42253"], "readings": ["うぇぶあどれす", "ほーむぺーじあどれす", "ゆにふぉーむりそーすろけーたー"]}
+{"surface": "UTF-8", "qids": ["Q193537"], "readings": ["ゆーてぃーえふえいと"]}
+{"surface": "Web", "qids": ["Q61978852"], "readings": ["うぇぶ"]}
+{"surface": "Wikipedia", "qids": ["Q52", "Q3890886", "Q4390943"], "readings": ["うぃきぺでぃあ", "うぃきぺでぃあもばいる"]}
+{"surface": "WordPress", "qids": ["Q13166"], "readings": ["わーどぷれす"]}
+{"surface": "YAML", "qids": ["Q281876"], "readings": ["やむる", "やめる"]}
+{"surface": "Zed", "qids": ["Q184241", "Q100255115"], "readings": ["ぜっと", "ぜど"]}
+{"surface": "apply", "qids": ["Q4781618"], "readings": ["あぷらい"]}
+{"surface": "capability", "qids": ["Q5034466"], "readings": ["けいぱびりてぃ"]}
+{"surface": "context", "qids": ["Q196626", "Q726718"], "readings": ["こんてきすと", "こんてくすと"]}
+{"surface": "form", "qids": ["Q20707190"], "readings": ["ふぉーむおぶじぇくと"]}
+{"surface": "getter", "qids": ["Q935396"], "readings": ["げったー"]}
+{"surface": "glob", "qids": ["Q3283875"], "readings": ["ぐろぶ"]}
+{"surface": "head", "qids": ["Q15824240"], "readings": ["へっど"]}
+{"surface": "input", "qids": ["Q1854565", "Q107231997"], "readings": ["いんぷっと"]}
+{"surface": "key", "qids": ["Q1117156", "Q1424692", "Q132041", "Q471771", "Q534932", "Q42935438", "Q113983345", "Q113983600"], "readings": ["きー", "わいやーろっく"]}
+{"surface": "macOS", "qids": ["Q14116"], "readings": ["まっくおーえす"]}
+{"surface": "model", "qids": ["Q1979154", "Q4610556", "P2634", "Q19978167"], "readings": ["もでる", "しったー", "ふぁっしょんもでる", "ぽーざー"]}
+{"surface": "nonce", "qids": ["Q1749235"], "readings": ["のんす"]}
+{"surface": "null", "qids": ["Q543287"], "readings": ["ぬる"]}
+{"surface": "password", "qids": ["Q161157", "Q628911"], "readings": ["ぱすわーど", "ぱすふれーず"]}
+{"surface": "project", "qids": ["Q170584"], "readings": ["ぷろじぇくと"]}
+{"surface": "prop", "qids": ["Q59163", "Q1424551", "Q60618268", "Q64526586"], "readings": ["ぷろっぷ", "すてい"]}
+{"surface": "range", "qids": ["Q40548497"], "readings": ["れんじ", "いんたーゔぁる", "いんたーばる", "れいんじ"]}
+{"surface": "setter", "qids": ["Q39640", "Q230851"], "readings": ["せったー"]}
+{"surface": "spread", "qids": ["Q1472481"], "readings": ["すぷれっど"]}
+{"surface": "state", "qids": ["Q599031", "Q106458883"], "readings": ["すてーと", "すてーとふる"]}
+{"surface": "switch", "qids": ["Q114981662"], "readings": ["すうぃっち", "とぐる", "すいっち"]}
+{"surface": "title", "qids": ["P1476", "Q783521"], "readings": ["たいとる"]}
+{"surface": "transition", "qids": ["Q1606712"], "readings": ["とらんじしょん"]}

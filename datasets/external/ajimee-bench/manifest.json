@@ -1,0 +1,29 @@
+{
+  "name": "kotoscope-bench-external-ajimee",
+  "version": "0.1.0",
+  "created": "2026-12-03",
+  "sources": [
+    {
+      "project": "ajimee-bench-dev",
+      "repo_url": "https://github.com/azooKey/AJIMEE-Bench",
+      "commit": "401666cd56d1a570c2021798b64b6da4396bfd45",
+      "license": "CC-BY-SA-3.0",
+      "split": "dev"
+    },
+    {
+      "project": "ajimee-bench-test",
+      "repo_url": "https://github.com/azooKey/AJIMEE-Bench",
+      "commit": "401666cd56d1a570c2021798b64b6da4396bfd45",
+      "license": "CC-BY-SA-3.0",
+      "split": "test"
+    }
+  ],
+  "files": {
+    "conversion.jsonl": {
+      "count": 200
+    }
+  },
+  "sha256": {
+    "conversion.jsonl": "6d882a5b54159558fab415ba6a3496f553bb9cb6de93586052a3009275a9eead"
+  }
+}

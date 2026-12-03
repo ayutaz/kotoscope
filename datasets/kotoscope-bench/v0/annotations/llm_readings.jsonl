@@ -1,0 +1,1014 @@
+{"surface": "$HOME", "readings": ["ほーむ", "どるほーむ", "だらーほーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "$RESOURCE", "readings": ["りそーす", "どるりそーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "$attrs", "readings": ["あとりびゅーつ", "あとりびゅーと", "あったーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "@Component", "readings": ["あっとこんぽーねんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "@defer", "readings": ["あっとでふぁー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "@for", "readings": ["あっとふぉー", "あっとふぉあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "@if", "readings": ["あっといふ", "いふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "@import", "readings": ["あっといんぽーと", "いんぽーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "@placeholder", "readings": ["あっとぷれーすほるだー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ACL", "readings": ["えーしーえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AI", "readings": ["えーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "API", "readings": ["えーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "APK", "readings": ["えーぴーけー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "APPLE_API_ISSUER", "readings": ["あっぷるえーぴーあいいしゅあー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "APPLE_API_KEY", "readings": ["あっぷるえーぴーあいきー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "APPLE_CERTIFICATE", "readings": ["あっぷるさーてぃふぃけーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "APPLE_CERTIFICATE_PASSWORD", "readings": ["あっぷるさーてぃふぃけーとぱすわーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ARIA", "readings": ["ありあ", "えーあーるあいえー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ARM", "readings": ["あーむ", "えーあーるえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AST", "readings": ["えーえすてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AUR", "readings": ["えーゆーあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Action", "readings": ["あくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Activity", "readings": ["あくてぃびてぃ", "あくてぃびてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Add", "readings": ["あど", "あっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Agent Skills", "readings": ["えーじぇんとすきるず", "えーじぇんとすきる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AlpineJS", "readings": ["あるぱいんじぇいえす", "あるぱいんじぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Always", "readings": ["おーるうぇいず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Andrew Clark", "readings": ["あんどりゅーくらーく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Android", "readings": ["あんどろいど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Android Studio", "readings": ["あんどろいどすたじお"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular", "readings": ["あんぎゅらー", "あんぐらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular API", "readings": ["あんぎゅらーえーぴーあい", "あんぎゅらえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular Aria", "readings": ["あんぎゅらーありあ", "あんぐらーありあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular CDK", "readings": ["あんぎゅらーしーでぃーけー", "あんぎゅらしーでぃーけー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular CLI", "readings": ["あんぎゅらーしーえるあい", "あんぐらーしーえるあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular DevTools", "readings": ["あんぎゅらーでぶつーるず", "あんぎゅらーでぶつーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular Material", "readings": ["あんぎゅらーまてりある", "あんぐらーまてりある"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Angular Router", "readings": ["あんぎゅらーるーたー", "あんぎゅらーらうたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AngularJS", "readings": ["あんぎゅらーじぇいえす", "あんぐらーじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Animal", "readings": ["あにまる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Animations", "readings": ["あにめーしょんず", "あにめーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "App", "readings": ["あっぷ", "あぷり"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "App Bundle", "readings": ["あっぷばんどる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "App Store", "readings": ["あっぷすとあ", "あっぷすとあー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "App Store Connect", "readings": ["あっぷすとあこねくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "App.js", "readings": ["あっぷじぇいえす", "あっぷどっとじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AppArmor", "readings": ["あっぷあーまー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AppHandle", "readings": ["あっぷはんどる", "あぷりはんどる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "AppImage", "readings": ["あっぷいめーじ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Apple", "readings": ["あっぷる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Apple Developer", "readings": ["あっぷるでべろっぱー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Apple ID", "readings": ["あっぷるあいでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Array", "readings": ["あれい", "あれー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Array-like", "readings": ["あれいらいく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Arrow Function", "readings": ["あろーふぁんくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Astro", "readings": ["あすとろ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Astro CLI", "readings": ["あすとろしーえるあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Astro VS Code", "readings": ["あすとろぶいえすこーど", "あすとろびーえすこーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Astro.props", "readings": ["あすとろぷろっぷす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Async Function", "readings": ["あしんくふぁんくしょん", "えいしんくふぁんくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Authentication", "readings": ["おーせんてぃけーしょん", "おーそんてぃけーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Autocomplete", "readings": ["おーとこんぷりーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Awesome Vite", "readings": ["おーさむゔぃーと", "おーさむびーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "BEM", "readings": ["べむ", "びーいーえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Babel", "readings": ["ばべる", "べいべる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Baseline Widely Available", "readings": ["べーすらいんわいどりーあべいらぶる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "BigInt", "readings": ["びっぐいんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Biome", "readings": ["ばいおーむ", "ばいおむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Bob", "readings": ["ぼぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Bogus", "readings": ["ぼーがす", "ぼがす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Boolean", "readings": ["ぶーりあん", "ぶーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Box", "readings": ["ぼっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Bundling CJS", "readings": ["ばんどりんぐしーじぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CA", "readings": ["しーえー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CD", "readings": ["しーでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CDK", "readings": ["しーでぃーけー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CDN", "readings": ["しーでぃーえぬ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CI", "readings": ["しーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CJS", "readings": ["しーじぇーえす", "こもんじぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CLI", "readings": ["しーえるあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CLS", "readings": ["しーえるえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CMS", "readings": ["しーえむえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CNCF", "readings": ["しーえぬしーえふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CNI", "readings": ["しーえぬあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CORS", "readings": ["こーす", "こるす", "しーおーあーるえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CPU", "readings": ["しーぴーゆー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CRI", "readings": ["しーあーるあい", "くらい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CRI-O", "readings": ["くらいおー", "しーあーるあいおー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CSI", "readings": ["しーえすあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CSIMigration", "readings": ["しーえすあいまいぐれーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CSP", "readings": ["しーえすぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CSR", "readings": ["しーえすあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CSS", "readings": ["しーえすえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CSS-in-JS", "readings": ["しーえすえすいんじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CST", "readings": ["しーえすてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cache-Control", "readings": ["きゃっしゅこんとろーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Canary", "readings": ["かなりー", "かなりあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Capabilities", "readings": ["けいぱびりてぃーず", "けーぱびりてぃーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cargo", "readings": ["かーご"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cargo.toml", "readings": ["かーごとむる", "かーごどっととむる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ChatGPT", "readings": ["ちゃっとじーぴーてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ChatRoom", "readings": ["ちゃっとるーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Child", "readings": ["ちゃいるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Chrome", "readings": ["くろーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Chrome DevTools", "readings": ["くろーむでぶつーるず", "くろーむでぶつーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Claude", "readings": ["くろーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Claude Code", "readings": ["くろーどこーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cloudflare", "readings": ["くらうどふれあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cloudflare Vite", "readings": ["くらうどふれあゔぃーと", "くらうどふれあびーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cloudflare Workers", "readings": ["くらうどふれあわーかーず", "くらうどふれあーわーかーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ClusterRole", "readings": ["くらすたーろーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Code Point", "readings": ["こーどぽいんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Code Unit", "readings": ["こーどゆにっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CodePen", "readings": ["こーどぺん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CodeSandbox", "readings": ["こーどさんどぼっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CommonJS", "readings": ["こもんじぇいえす", "こもんじぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ComponentHarness", "readings": ["こんぽーねんとはーねす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Composition API", "readings": ["こんぽじしょんえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Condition", "readings": ["こんでぃしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ConfigMap", "readings": ["こんふぃぐまっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Console API", "readings": ["こんそーるえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Contact", "readings": ["こんたくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Container API", "readings": ["こんてなーえーぴーあい", "こんていなーえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Content Security Policy", "readings": ["こんてんつせきゅりてぃぽりしー", "こんてんつせきゅりてぃーぽりしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cookie", "readings": ["くっきー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Core Web Vitals", "readings": ["こあうぇぶばいたるず", "こあうぇぶばいたる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CoreDNS", "readings": ["こあでぃーえぬえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CrabNebula", "readings": ["くらぶねびゅら"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CrabNebula Cloud", "readings": ["くらぶねぶらくらうど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Create React App", "readings": ["くりえいとりあくとあっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Create Story", "readings": ["くりえいとすとーりー", "くりえーとすとーりー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "CronJob", "readings": ["くろんじょぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Ctrl", "readings": ["こんとろーる", "しーてぃーあーるえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cursor", "readings": ["かーそる", "かーさー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Cypress", "readings": ["さいぷれす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DI", "readings": ["でぃーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DMG", "readings": ["でぃーえむじー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DNS", "readings": ["でぃーえぬえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DOM", "readings": ["どむ", "でぃーおーえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DOM API", "readings": ["どむえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DRA", "readings": ["でぃーあーるえー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DaemonSet", "readings": ["でーもんせっと", "だいもんせっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Dan Abramov", "readings": ["だんあぶらもふ", "だんあぶらもう"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Date", "readings": ["でいと", "でーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Debian", "readings": ["でびあん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DebugElement", "readings": ["でばっぐえれめんと", "でばぐえれめんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Deno", "readings": ["での", "でぃーの"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Deployment", "readings": ["でぷろいめんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DevEnvironment", "readings": ["でぶえんばいろんめんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "DevTools", "readings": ["でぶつーるず", "でぶつーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Discord", "readings": ["でぃすこーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Disruption", "readings": ["でぃすらぷしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Docker", "readings": ["どっかー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Drop", "readings": ["どろっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "E2E", "readings": ["いーとぅーいー", "いーつーいー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ECMAScript", "readings": ["えくますくりぷと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "EOL", "readings": ["いーおーえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES", "readings": ["いーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2015", "readings": ["いーえすにせんじゅうご", "いーえすにーぜろいちご"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2016", "readings": ["いーえすにせんじゅうろく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2017", "readings": ["いーえすにせんじゅうなな", "いーえすにーぜろいちなな"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2018", "readings": ["いーえすにせんじゅうはち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2019", "readings": ["いーえすにせんじゅうきゅう"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2020", "readings": ["いーえすにせんにじゅう"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2021", "readings": ["いーえすにせんにじゅういち", "いーえすにーぜろにーいち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2022", "readings": ["いーえすにせんにじゅうに"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2023", "readings": ["いーえすにせんにじゅうさん", "いーえすにーぜろにさん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES2025", "readings": ["いーえすにせんにじゅうご"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ES5", "readings": ["いーえすご", "いーえすふぁいぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ESLint", "readings": ["いーえすりんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ESM", "readings": ["いーえすえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Electron", "readings": ["えれくとろん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "End", "readings": ["えんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "EndpointSlice", "readings": ["えんどぽいんとすらいす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Enter", "readings": ["えんたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Environment API", "readings": ["えんばいろんめんとえーぴーあい", "えんゔぁいろんめんとえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Environment API PR", "readings": ["えんばいろめんとえーぴーあいぴーあーる", "えんゔぁいろめんとえーぴーあいぴーあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Eq", "readings": ["いーきゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Err", "readings": ["えらー", "いーあーるあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Escape", "readings": ["えすけーぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "EventEmitter", "readings": ["いべんとえみったー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Experimental", "readings": ["えくすぺりめんたる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Expo", "readings": ["えくすぽ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ExpressionChangedAfterItHasBeenCheckedError", "readings": ["えくすぷれっしょんちぇんじどあふたーいっとはずびーんちぇっくどえらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "FFI", "readings": ["えふえふあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Feb", "readings": [], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)", "reject": "月名の略記で技術用語ではない"}
+{"surface": "Feedback discussion", "readings": ["ふぃーどばっくでぃすかっしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Fetch API", "readings": ["ふぇっちえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Firebase", "readings": ["ふぁいあーべーす", "ふぁいやーべーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Firefox", "readings": ["ふぁいあふぉっくす", "ふぁいあーふぉっくす", "ふぁいやーふぉっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "FizzBuzz", "readings": ["ふぃずばず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Flatpak", "readings": ["ふらっとぱっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Fn", "readings": ["えふえぬ", "ふぁんく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "FnMut", "readings": ["えふえぬみゅーと", "えふえぬまっと", "ふぁんくみゅーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "FnOnce", "readings": ["えふえぬわんす", "ふぁんくわんす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Form", "readings": ["ふぉーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "FormControl", "readings": ["ふぉーむこんとろーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "FormGroup", "readings": ["ふぉーむぐるーぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "From", "readings": ["ふろむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Fulfilled", "readings": ["ふるふぃるど", "ふぁるふぃるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Function", "readings": ["ふぁんくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GA", "readings": ["じーえー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GET", "readings": ["げっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GPG", "readings": ["じーぴーじー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GPU", "readings": ["じーぴーゆー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Gateway API", "readings": ["げーとうぇいえーぴーあい", "げーとうぇーえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Gemini", "readings": ["じぇみに", "じぇみない"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Generator", "readings": ["じぇねれーた", "じぇねれーたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Genkit", "readings": ["げんきっと", "じぇんきっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Git", "readings": ["ぎっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Git LFS", "readings": ["ぎっとえるえふえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GitHub", "readings": ["ぎっとはぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GitHub Action", "readings": ["ぎっとはぶあくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GitHub Actions", "readings": ["ぎっとはぶあくしょんず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GitHub Discussions", "readings": ["ぎっとはぶでぃすかっしょんず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Glob", "readings": ["ぐろぶ", "ぐろーぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Google", "readings": ["ぐーぐる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Google Cloud", "readings": ["ぐーぐるくらうど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Google Play", "readings": ["ぐーぐるぷれい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GraphQL", "readings": ["ぐらふきゅーえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Grit", "readings": ["ぐりっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "GritQL", "readings": ["ぐりっときゅーえる", "ぐりっとしーくえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Grok", "readings": ["ぐろっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Guaranteed", "readings": ["ぎゃらんてぃーど", "がらんてぃーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HMR", "readings": ["えいちえむあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HMR API", "readings": ["えいちえむあーるえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HTML", "readings": ["えいちてぃーえむえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HTML5", "readings": ["えいちてぃーえむえるふぁいぶ", "えっちてぃーえむえるふぁいぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HTTP", "readings": ["えいちてぃーてぃーぴー", "えっちてぃーてぃーぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Hash", "readings": ["はっしゅ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HashMap", "readings": ["はっしゅまっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Hello World", "readings": ["はろーわーるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Hermes Agent", "readings": ["へるめすえーじぇんと", "はーみーずえーじぇんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HeroDevs", "readings": ["ひーろーでぶず", "ひーろーでぶす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Home", "readings": ["ほーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Hono", "readings": ["ほの", "ほのー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HorizontalPodAutoscaler", "readings": ["ほりぞんたるぽっどおーとすけーらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HousingLocation", "readings": ["はうじんぐろけーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "HttpClient", "readings": ["えいちてぃーてぃーぴーくらいあんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ID", "readings": ["あいでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IDE", "readings": ["あいでぃーいー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IE", "readings": ["あいいー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IEEE", "readings": ["あいとりぷるいー", "あいいーいーいー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IIFE", "readings": ["いふぃー", "あいあいえふいー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IP", "readings": ["あいぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IPC", "readings": ["あいぴーしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IPv6", "readings": ["あいぴーぶいろく", "あいぴーぶいしっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Immer", "readings": ["いまー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Info.plist", "readings": ["いんふぉぴーりすと", "いんふぉぷりすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Ingress", "readings": ["いんぐれす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Init", "readings": ["いにっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Inject", "readings": ["いんじぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "IntelliSense", "readings": ["いんてりせんす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Into", "readings": ["いんとぅー", "いんとぅ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Issue", "readings": ["いしゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Iterable", "readings": ["いてらぶる", "いてれーぶる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Iterable Iterator", "readings": ["いてらぶるいてれーたー", "いてれーぶるいてれーたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Iterator", "readings": ["いてれーたー", "いてれーた"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Ivy", "readings": ["あいびー", "あいゔぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JS", "readings": ["じぇいえす", "じぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JSON", "readings": ["じぇいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JSONP", "readings": ["じぇいそんぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JSX", "readings": ["じぇいえすえっくす", "じぇーえすえっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Jasmine", "readings": ["じゃすみん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JavaScript", "readings": ["じゃばすくりぷと", "じゃゔぁすくりぷと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JavaScript API", "readings": ["じゃばすくりぷとえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JavaScript Guest", "readings": ["じゃばすくりぷとげすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "JavaScript Primer", "readings": ["じゃばすくりぷとぷらいまー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Jest", "readings": ["じぇすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Job", "readings": ["じょぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Joe Savona", "readings": ["じょーさぼな", "じょーさゔぉな"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Jul", "readings": [], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)", "reject": "日付の月名略記で用語ではない"}
+{"surface": "Jun", "readings": [], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)", "reject": "月名の略記(June)で用語ではない"}
+{"surface": "KEP", "readings": ["けっぷ", "けーいーぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "KMS", "readings": ["けーえむえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "KUBECONFIG", "readings": ["きゅーぶこんふぃぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Karma", "readings": ["かるま"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Kotlin", "readings": ["ことりん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Kubelet", "readings": ["くーぶれっと", "くぶれっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "KubeletConfiguration", "readings": ["きゅーぶれっとこんふぃぎゅれーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Kubernetes", "readings": ["くーばねてぃす", "くばねてぃす", "くーべねてぃす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Kubernetes API", "readings": ["くーばねてぃすえーぴーあい", "くばねてぃすえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "LAN", "readings": ["らん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "LCP", "readings": ["えるしーぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "LF", "readings": ["えるえふ", "らいんふぃーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "LLM", "readings": ["えるえるえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "LSP", "readings": ["えるえすぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "LTS", "readings": ["えるてぃーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Laravel", "readings": ["ららべる", "られべる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Largest Contentful Paint", "readings": ["らーじぇすとこんてんとふるぺいんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Lauren Tan", "readings": ["ろーれんたん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Less", "readings": ["れす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Lightning CSS", "readings": ["らいとにんぐしーえすえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Linux", "readings": ["りなっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "List", "readings": ["りすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Listbox", "readings": ["りすとぼっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MB", "readings": ["めがばいと", "えむびー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MCP", "readings": ["えむしーぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MDN", "readings": ["えむでぃーえぬ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MDX", "readings": ["えむでぃーえっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MIT", "readings": ["えむあいてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MPA", "readings": ["えむぴーえー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MSI", "readings": ["えむえすあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Mac", "readings": ["まっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Makefile", "readings": ["めいくふぁいる", "めーくふぁいる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Manager", "readings": ["まねーじゃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Map", "readings": ["まっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Mar", "readings": [], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)", "reject": "日付の月名略記で用語ではない"}
+{"surface": "Markdoc", "readings": ["まーくどっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Markdown", "readings": ["まーくだうん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "MarkdownPostLayout.astro", "readings": ["まーくだうんぽすとれいあうとあすとろ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Material Design", "readings": ["まてりあるでざいん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Matt Carroll", "readings": ["まっときゃろる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Menu", "readings": ["めにゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Meta", "readings": ["めた"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Microsoft", "readings": ["まいくろそふと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Microsoft Store", "readings": ["まいくろそふとすとあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Mocha", "readings": ["もか"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Model", "readings": ["もでる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Model Context Protocol", "readings": ["もでるこんてきすとぷろとこる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Module", "readings": ["もじゅーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ModuleRunner", "readings": ["もじゅーるらんなー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Multiselect", "readings": ["まるちせれくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NES", "readings": ["えぬいーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NFC", "readings": ["えぬえふしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NODE_ENV", "readings": ["のーどえんぶ", "のーどえんゔ", "のーどいーえぬぶい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NOTE", "readings": ["のーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NPM", "readings": ["えぬぴーえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NSIS", "readings": ["えぬえすあいえす", "えぬしす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NaN", "readings": ["なん", "えぬえーえぬ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Namespace", "readings": ["ねーむすぺーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Neon", "readings": ["ねおん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Netlify", "readings": ["ねとりふぁい", "ねっとりふぁい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Next", "readings": ["ねくすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Next.js", "readings": ["ねくすとじぇいえす", "ねくすとじぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NgModule", "readings": ["えぬじーもじゅーる", "んぐもじゅーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NgOptimizedImage", "readings": ["えぬじーおぷてぃまいずどいめーじ", "んぐおぷてぃまいずどいめーじ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Node", "readings": ["のーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Node.js", "readings": ["のーどじぇいえす", "のーどどっとじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NodePort", "readings": ["のーどぽーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "NodeSource", "readings": ["のーどそーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "None", "readings": ["なん", "のーん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Note", "readings": ["のーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Nov", "readings": [], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)", "reject": "日付の月名略記で用語ではない"}
+{"surface": "Nullish coalescing", "readings": ["ぬりっしゅこあれっしんぐ", "なりっしゅこあれっしんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Number", "readings": ["なんばー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "OAuth", "readings": ["おーおーす", "おーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "OK", "readings": ["おーけー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "OS", "readings": ["おーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Object", "readings": ["おぶじぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Object.hasOwn", "readings": ["おぶじぇくとはずおうん", "おぶじぇくとどっとはずおうん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Object.prototype", "readings": ["おぶじぇくとぷろとたいぷ", "おぶじぇくとどっとぷろとたいぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Observable", "readings": ["おぶざーばぶる", "おぶざーばる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Official", "readings": ["おふぃしゃる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "OnPush", "readings": ["おんぷっしゅ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Open Collective", "readings": ["おーぷんこれくてぃぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "OpenClaw", "readings": ["おーぷんくろー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "OpenJS", "readings": ["おーぷんじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "OpenJS Foundation", "readings": ["おーぷんじぇいえすふぁうんでーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Option", "readings": ["おぷしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Optional chaining", "readings": ["おぷしょなるちぇいにんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Options API", "readings": ["おぷしょんずえーぴーあい", "おぷしょんえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Oxc", "readings": ["おーえっくすしー", "おくしっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Oxc Minifier", "readings": ["おーえっくすしーみにふぁいやー", "おーえっくすしーみにふぁいあー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Oxc Transformer", "readings": ["おーえっくすしーとらんすふぉーまー", "おっくすとらんすふぉーまー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PATH", "readings": ["ぱす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PC", "readings": ["ぴーしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PDB", "readings": ["ぴーでぃーびー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PID", "readings": ["ぴーあいでぃー", "ぴっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "POST", "readings": ["ぽすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PR", "readings": ["ぴーあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PV", "readings": ["ぴーぶい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PVC", "readings": ["ぴーぶいしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Parcel", "readings": ["ぱーせる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Partytown", "readings": ["ぱーてぃーたうん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PascalCase", "readings": ["ぱすかるけーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Pending", "readings": ["ぺんでぃんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PersistentVolume", "readings": ["ぱーしすてんとぼりゅーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PersistentVolumeClaim", "readings": ["ぱーしすてんとぼりゅーむくれーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Pinia", "readings": ["ぴにあ", "ぴーにゃ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Playground", "readings": ["ぷれいぐらうんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Playwright", "readings": ["ぷれいらいと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Plugin", "readings": ["ぷらぐいん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Pod", "readings": ["ぽっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PodGroup", "readings": ["ぽっどぐるーぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Polyfill", "readings": ["ぽりふぃる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PostCSS", "readings": ["ぽすとしーえすえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Posts", "readings": ["ぽすつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "PowerShell", "readings": ["ぱわーしぇる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Preact", "readings": ["ぷりあくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Prettier", "readings": ["ぷりてぃあ", "ぷりてぃあー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Prism", "readings": ["ぷりずむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Private", "readings": ["ぷらいべーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Profile", "readings": ["ぷろふぃーる", "ぷろふぁいる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Promise", "readings": ["ぷろみす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Prop Drilling", "readings": ["ぷろっぷどりりんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Props", "readings": ["ぷろっぷす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Provide", "readings": ["ぷろばいど", "ぷろゔぁいど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Proxy", "readings": ["ぷろきしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Python", "readings": ["ぱいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "QoS", "readings": ["きゅーおーえす", "くおす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RBAC", "readings": ["あーるばっく", "あーるびーえーしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RC", "readings": ["あーるしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "README", "readings": ["りーどみー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "README.md", "readings": ["りーどみーえむでぃー", "りーどみー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "REPL", "readings": ["れぷる", "あーるいーぴーえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RFC", "readings": ["あーるえふしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RPM", "readings": ["あーるぴーえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RSC", "readings": ["あーるえすしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RSS", "readings": ["あーるえすえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RTL", "readings": ["あーるてぃーえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React", "readings": ["りあくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Compiler", "readings": ["りあくとこんぱいらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Conf", "readings": ["りあくとこんふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React DOM", "readings": ["りあくとどむ", "りあくとでぃーおーえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React DevTools", "readings": ["りあくとでぶつーるず", "りあくとでぶつーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Developer Tools", "readings": ["りあくとでべろっぱーつーるず", "りあくとでべろっぱーつーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Foundation", "readings": ["りあくとふぁうんでーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Hooks", "readings": ["りあくとふっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Labs", "readings": ["りあくとらぼ", "りあくとらぶず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Native", "readings": ["りあくとねいてぃぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Router", "readings": ["りあくとるーたー", "りあくとらうたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "React Server Components", "readings": ["りあくとさーばーこんぽーねんつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Reactivity Transform", "readings": ["りあくてぃびてぃとらんすふぉーむ", "りあくてぃびてぃーとらんすふぉーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Ready", "readings": ["れでぃ", "れでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Reference", "readings": ["りふぁれんす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RegExp", "readings": ["れぐえくすぷ", "れじぇっくすぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Rejected", "readings": ["りじぇくてっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ReplicaSet", "readings": ["れぷりかせっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ReplicationController", "readings": ["れぷりけーしょんこんとろーらー", "れぷりけーしょんこんとろーら"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Repomix", "readings": ["れぽみっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Repomix CLI", "readings": ["れぽみっくすしーえるあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Request", "readings": ["りくえすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ResourceClaim", "readings": ["りそーすくれーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ResourceSlice", "readings": ["りそーすすらいす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Response", "readings": ["れすぽんす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Result", "readings": ["りざると"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Role", "readings": ["ろーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Rolldown", "readings": ["ろーるだうん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RollingUpdate", "readings": ["ろーりんぐあっぷでーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Rollup", "readings": ["ろーるあっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Router", "readings": ["るーたー", "らうたー", "るーた"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RouterLink", "readings": ["るーたーりんく", "らうたーりんく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Rsbuild", "readings": ["あーるえすびるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Rust", "readings": ["らすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Rust API", "readings": ["らすとえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Rust Playground", "readings": ["らすとぷれいぐらうんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "RxJS", "readings": ["あーるえっくすじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SDK", "readings": ["えすでぃーけー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SELinux", "readings": ["えすいーりなっくす", "せりなっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SEO", "readings": ["えすいーおー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SFC", "readings": ["えすえふしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SHASUMS", "readings": ["しゃーさむず", "しゃさむず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SIG", "readings": ["しぐ", "えすあいじー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SIG Node", "readings": ["しぐのーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SPA", "readings": ["えすぴーえー", "すぱ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SSG", "readings": ["えすえすじー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SSR", "readings": ["えすえすあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SVG", "readings": ["えすぶいじー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SWC", "readings": ["えすだぶりゅーしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Safari", "readings": ["さふぁり"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Sass", "readings": ["さす", "さーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Sathya Gunasekaran", "readings": ["さてぃやぐなせからん", "さてぃあぐなせからん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Scrimba", "readings": ["すくりんば"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Script", "readings": ["すくりぷと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Secret", "readings": ["しーくれっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Secretlint", "readings": ["しーくれっとりんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Select", "readings": ["せれくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Send", "readings": ["せんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Service", "readings": ["さーびす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ServiceAccount", "readings": ["さーびすあかうんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Set", "readings": ["せっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Seth Webster", "readings": ["せすうぇぶすたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Setup Context", "readings": ["せっとあっぷこんてきすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Sharp", "readings": ["しゃーぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Shiki", "readings": ["しき"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Solid", "readings": ["そりっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SolidJS", "readings": ["そりっどじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Space", "readings": ["すぺーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "StackBlitz", "readings": ["すたっくぶりっつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Starlight", "readings": ["すたーらいと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "StatefulSet", "readings": ["すてーとふるせっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Step", "readings": ["すてっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "StorageClass", "readings": ["すとれーじくらす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Strict Mode", "readings": ["すとりくともーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "String", "readings": ["すとりんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Submit", "readings": ["さぶみっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Supabase", "readings": ["すーぱーべーす", "すぱべーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Suspense", "readings": ["さすぺんす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Svelte", "readings": ["すべると", "すゔぇると"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SvelteKit", "readings": ["すべるときっと", "すゔぇるときっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Swift", "readings": ["すいふと", "すうぃふと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Symbol", "readings": ["しんぼる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "SyntaxError", "readings": ["しんたっくすえらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TDZ", "readings": ["てぃーでぃーぜっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TLS", "readings": ["てぃーえるえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TODO", "readings": ["とぅーどぅー", "とぅどぅ", "とーどー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TOML", "readings": ["とむる", "てぃーおーえむえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TS", "readings": ["てぃーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TSX", "readings": ["てぃーえすえっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tailwind", "readings": ["ているうぃんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tailwind CSS", "readings": ["ているうぃんどしーえすえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tauri", "readings": ["たうり", "とーり"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tauri API", "readings": ["たうりえーぴーあい", "とーりえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tauri CLI", "readings": ["たうりしーえるあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tauri Core", "readings": ["たうりこあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Taylor", "readings": ["ていらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Teleport", "readings": ["てれぽーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TestBed", "readings": ["てすとべっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Todo", "readings": ["とぅーどぅー", "とぅどぅ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TodoListModel", "readings": ["とぅーどぅーりすともでる", "とどりすともでる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TodoMVC", "readings": ["とぅーどぅーえむぶいしー", "とぅどぅえむぶいしー", "とどえむぶいしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tokio", "readings": ["ときお", "とーきお"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Toolbar", "readings": ["つーるばー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Tree-sitter", "readings": ["つりーしったー", "とぅりーしったー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "True", "readings": ["とぅるー", "とるー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Trusted Types", "readings": ["とらすてっどたいぷす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Turso", "readings": ["たーそ", "とぅるそ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "TypeScript", "readings": ["たいぷすくりぷと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "UI", "readings": ["ゆーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "UMD", "readings": ["ゆーえむでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "URI", "readings": ["ゆーあーるあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "URL", "readings": ["ゆーあーるえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "UTF-16", "readings": ["ゆーてぃーえふじゅうろく", "ゆーてぃーえふじゅーろく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "UTF-8", "readings": ["ゆーてぃーえふえいと", "ゆーてぃーえふはち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Unicode", "readings": ["ゆにこーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Unified", "readings": ["ゆないふぁいど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Unstorage", "readings": ["あんすとれーじ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VCS", "readings": ["ぶいしーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VDOM", "readings": ["ぶいどむ", "ゔぃーどむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VNode", "readings": ["ぶいのーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VS Code", "readings": ["ぶいえすこーど", "びーえすこーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VSCode", "readings": ["ぶいえすこーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vercel", "readings": ["ばーせる", "ゔぁーせる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vetur", "readings": ["べたー", "ゔぇたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "View", "readings": ["びゅー", "ゔゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "View Engine", "readings": ["びゅーえんじん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ViewContainerRef", "readings": ["びゅーこんてなーれふ", "びゅーこんてなれふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vite", "readings": ["ゔぃーと", "びーと", "ばいと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VitePress", "readings": ["ゔぃーとぷれす", "びーとぷれす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vitest", "readings": ["ゔぃてすと", "びてすと", "ゔぃーてすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Volar", "readings": ["ゔぉらー", "ぼらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VolumeSnapshot", "readings": ["ぼりゅーむすなっぷしょっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vue", "readings": ["びゅー", "ゔゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vue CLI", "readings": ["びゅーしーえるあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vue DevTools", "readings": ["びゅーでぶつーるず", "びゅーでぶつーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vue Router", "readings": ["びゅーるーたー", "ゔゅーるーたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vue SFC", "readings": ["びゅーえすえふしー", "ゔゅーえすえふしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Vue.js", "readings": ["びゅーじぇいえす", "ゔゅーじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "VueUse", "readings": ["びゅーゆーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WRY", "readings": ["らい", "だぶりゅーあーるわい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WSL2", "readings": ["だぶりゅーえすえるつー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Web", "readings": ["うぇぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Web API", "readings": ["うぇぶえーぴーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Web Stream", "readings": ["うぇぶすとりーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Web Worker", "readings": ["うぇぶわーかー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebDriver", "readings": ["うぇぶどらいばー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebKit", "readings": ["うぇぶきっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebSocket", "readings": ["うぇぶそけっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebStorm", "readings": ["うぇぶすとーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebView", "readings": ["うぇぶびゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebView2", "readings": ["うぇぶびゅーつー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebdriverIO", "readings": ["うぇぶどらいばーあいおー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Webhook", "readings": ["うぇぶふっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Webview", "readings": ["うぇぶびゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WebviewWindow", "readings": ["うぇぶびゅーういんどう", "うぇぶびゅーうぃんどう"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WiX", "readings": ["うぃっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Wikipedia", "readings": ["うぃきぺでぃあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Window", "readings": ["うぃんどう", "うぃんどー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Windows", "readings": ["うぃんどうず", "うぃんどーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "WordPress", "readings": ["わーどぷれす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Worker", "readings": ["わーかー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "XHR", "readings": ["えっくすえいちあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "XML", "readings": ["えっくすえむえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "XSRF", "readings": ["えっくすえすあーるえふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "XSS", "readings": ["えっくすえすえす", "くろすさいとすくりぷてぃんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Xcode", "readings": ["えっくすこーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "YAML", "readings": ["やむる", "やまる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Yarn", "readings": ["やーん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Zed", "readings": ["ぜっど", "ぜど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Zod", "readings": ["ぞっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Zone.js", "readings": ["ぞーんじぇいえす", "ぞーんどっとじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "Zoneless", "readings": ["ぞーんれす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "a11y", "readings": ["あくせしびりてぃ", "えーいれぶんわい", "あくせしびりてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "about.astro", "readings": ["あばうとあすとろ", "あばうとどっとあすとろ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "action", "readings": ["あくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "add", "readings": ["あど", "あっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "allow", "readings": ["あらう", "あろう"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "alt", "readings": ["おると", "あると"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "angular.json", "readings": ["あんぎゅらーじぇいそん", "あんぎゅらじぇいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "animate.enter", "readings": ["あにめーとえんたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "animate.leave", "readings": ["あにめーとりーぶ", "あにめいとりーぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "apiVersion", "readings": ["えーぴーあいばーじょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "app.ts", "readings": ["あっぷてぃーえす", "あっぷどっとてぃーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "apply", "readings": ["あぷらい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "arguments", "readings": ["あーぎゅめんつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "astro", "readings": ["あすとろ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "astro add", "readings": ["あすとろあど", "あすとろあっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "astro build", "readings": ["あすとろびるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "astro dev", "readings": ["あすとろでぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "astro.config.mjs", "readings": ["あすとろこんふぃぐえむじぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "astro.new", "readings": ["あすとろにゅー", "あすとろどっとにゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "astro:actions", "readings": ["あすとろあくしょんず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "attrs", "readings": ["あとりびゅーつ", "あとりびゅーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "await", "readings": ["あうぇいと", "あうぇーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "base", "readings": ["べーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "base64", "readings": ["べーすろくじゅうよん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "beforeBuildCommand", "readings": ["びふぉーびるどこまんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "beforeDevCommand", "readings": ["びふぉーでぶこまんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "bind", "readings": ["ばいんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "biome", "readings": ["ばいおーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "biome check", "readings": ["ばいおーむちぇっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "biome lint", "readings": ["ばいおーむりんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "biome.json", "readings": ["ばいおーむじぇいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "biome.jsonc", "readings": ["ばいおーむじぇいそんしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "blog.astro", "readings": ["ぶろぐあすとろ", "ぶろぐどっとあすとろ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "build", "readings": ["びるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "build.outDir", "readings": ["びるどあうとでぃあ", "びるどあうとでぃれくとり"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "build.rolldownOptions.input", "readings": ["びるどろーるだうんおぷしょんずいんぷっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "build.target", "readings": ["びるどたーげっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "bundle", "readings": ["ばんどる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "call", "readings": ["こーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "camelCase", "readings": ["きゃめるけーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "capabilities", "readings": ["けいぱびりてぃーず", "けーぱびりてぃーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "capability", "readings": ["けいぱびりてぃ", "けーぱびりてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "cargo", "readings": ["かーご"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "catch", "readings": ["きゃっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "cgroup", "readings": ["しーぐるーぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "check", "readings": ["ちぇっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "children", "readings": ["ちるどれん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ci", "readings": ["しーあい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "class", "readings": ["くらす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "click", "readings": ["くりっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "client", "readings": ["くらいあんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "client:load", "readings": ["くらいあんとろーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "closed", "readings": ["くろーずど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "codemod", "readings": ["こーどもっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "components", "readings": ["こんぽーねんつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "computed", "readings": ["こんぴゅーてっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "computed()", "readings": ["こんぴゅーてっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "config", "readings": ["こんふぃぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "configResolved", "readings": ["こんふぃぐりぞるぶど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "configureServer", "readings": ["こんふぃぎゅあさーばー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "connect", "readings": ["こねくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "const", "readings": ["こんすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "constructor", "readings": ["こんすとらくた", "こんすとらくたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "containerd", "readings": ["こんてなーでぃー", "こんてなーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "context", "readings": ["こんてきすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "count", "readings": ["かうんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "cpu", "readings": ["しーぴーゆー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "crates.io", "readings": ["くれいつあいおー", "くれーつあいおー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "create", "readings": ["くりえいと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "create astro", "readings": ["くりえいとあすとろ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "create-tauri-app", "readings": ["くりえいとたうりあっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "createRoot", "readings": ["くりえいとるーと", "くりえーとるーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "crictl", "readings": ["くりこんとろーる", "くりしーてぃーえる", "しーあーるあいしーてぃーえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "curl", "readings": ["かーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "data", "readings": ["でーた"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "debugger", "readings": ["でばっがー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "default", "readings": ["でふぉると"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "define", "readings": ["でふぁいん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "defineComponent()", "readings": ["でふぁいんこんぽーねんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "defineEmits", "readings": ["でぃふぁいんえみっつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "defineProps", "readings": ["でふぁいんぷろっぷす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "defineProps()", "readings": ["でふぁいんぷろっぷす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "deny", "readings": ["でない", "でにー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "derive", "readings": ["でらいぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "dev", "readings": ["でぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "devtools", "readings": ["でぶつーるず", "でぶつーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "dirty", "readings": ["だーてぃ", "だーてぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "dispatch", "readings": ["でぃすぱっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "dist", "readings": ["でぃすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "document", "readings": ["どきゅめんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "drop", "readings": ["どろっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "editor.codeActionsOnSave", "readings": ["えでぃたーこーどあくしょんずおんせーぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "effect", "readings": ["えふぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "emit", "readings": ["えみっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "emits", "readings": ["えみっつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "emptyDir", "readings": ["えんぷてぃでぃあ", "えんぷてぃーでぃれくとり"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "enter", "readings": ["えんたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "entering", "readings": ["えんたりんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "enum", "readings": ["いーなむ", "えなむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "env", "readings": ["えんぶ", "いーえぬぶい", "えんゔ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "error", "readings": ["えらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "error NG0500", "readings": [], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)", "reject": "エラーコードを含む文の断片"}
+{"surface": "esbuild", "readings": ["いーえすびるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "etcd", "readings": ["えとしーでぃー", "えっとしーでぃー", "いーてぃーしーでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "exclude", "readings": ["えくすくるーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "exports", "readings": ["えくすぽーつ", "えきすぽーつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "extends", "readings": ["えくすてんず", "えくすてんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "false", "readings": ["ふぉるす", "ふぉーるす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "falsy", "readings": ["ふぉるしー", "ふぁるしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "fetch()", "readings": ["ふぇっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "fetchUserInfo", "readings": ["ふぇっちゆーざーいんふぉ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "file", "readings": ["ふぁいる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "files.includes", "readings": ["ふぁいるずいんくるーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "filter", "readings": ["ふぃるたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "flatpak", "readings": ["ふらっとぱっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "flushSync", "readings": ["ふらっしゅしんく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "fmt::Debug", "readings": ["ふぉーまっとでばっぐ", "えふえむてぃーでばっぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "fmt::Display", "readings": ["ふぉーまっとでぃすぷれい", "えふえむてぃーでぃすぷれい", "ふむとでぃすぷれい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "fn", "readings": ["えふえぬ", "ふぁんくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "foo", "readings": ["ふー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "for", "readings": ["ふぉー", "ふぉあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "for...of", "readings": ["ふぉーおぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "forEach", "readings": ["ふぉーいーち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "form", "readings": ["ふぉーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "formatter", "readings": ["ふぉーまったー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "frontend", "readings": ["ふろんとえんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "frontendDist", "readings": ["ふろんとえんどでぃすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "fs", "readings": ["えふえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "function", "readings": ["ふぁんくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "getCollection()", "readings": ["げっとこれくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "getImage()", "readings": ["げっといめーじ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "getStaticPaths", "readings": ["げっとすたてぃっくぱす", "げっとすたてぃっくぱすず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "getStaticPaths()", "readings": ["げっとすたてぃっくぱすず", "げっとすたてぃっくぱす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "getter", "readings": ["げったー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "git", "readings": ["ぎっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "glob", "readings": ["ぐろぶ", "ぐろーぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "global", "readings": ["ぐろーばる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "grep", "readings": ["ぐれっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "handleClick", "readings": ["はんどるくりっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "handleHotUpdate", "readings": ["はんどるほっとあっぷでーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "head", "readings": ["へっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "height", "readings": ["はいと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "hidden", "readings": ["ひどぅん", "ひでん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "hoisting", "readings": ["ほいすてぃんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "host", "readings": ["ほすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "hostPath", "readings": ["ほすとぱす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "hostname", "readings": ["ほすとねーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "hotUpdate", "readings": ["ほっとあっぷでーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "http", "readings": ["えいちてぃーてぃーぴー", "えっちてぃーてぃーぴー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "hydrateRoot", "readings": ["はいどれーとるーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "iOS", "readings": ["あいおーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "id", "readings": ["あいでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "if let", "readings": ["いふれっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ignore", "readings": ["いぐのあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "imagePullPolicy", "readings": ["いめーじぷるぽりしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "imagePullSecrets", "readings": ["いめーじぷるしーくれっつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "imagefs", "readings": ["いめーじえふえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "impl", "readings": ["いんぷる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "impl Trait", "readings": ["いんぷるとれいと", "いんぷりめんととれいと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "import", "readings": ["いんぽーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "import.meta.env", "readings": ["いんぽーとめたえんぶ", "いんぽーとめたえんゔ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "import.meta.glob()", "readings": ["いんぽーとめたぐろぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "import.meta.url", "readings": ["いんぽーとめたゆーあーるえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "imports", "readings": ["いんぽーつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "include", "readings": ["いんくるーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "includes", "readings": ["いんくるーず", "いんくるーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "index.astro", "readings": ["いんでっくすあすとろ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "index.html", "readings": ["いんでっくすえいちてぃーえむえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "index.js", "readings": ["いんでっくすじぇいえす", "いんでっくすじぇーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "indexOf", "readings": ["いんでっくすおぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "inject", "readings": ["いんじぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "inject()", "readings": ["いんじぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "input", "readings": ["いんぷっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "input.processors", "readings": ["いんぷっとぷろせっさーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "integrations", "readings": ["いんてぐれーしょんず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "invoke", "readings": ["いんぼーく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "is", "readings": ["いず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "is:inline", "readings": ["いずいんらいん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "issue", "readings": ["いしゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "iterable", "readings": ["いてらぶる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "jq", "readings": ["じぇいきゅー", "じぇーきゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "js-primer", "readings": ["じぇいえすぷらいまー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "json.parser.allowComments", "readings": ["じぇいそんぱーさーあろーこめんつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "json.parser.allowTrailingCommas", "readings": ["じぇいそんぱーさーあろーとれーりんぐかんまず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "jsprimer", "readings": ["じぇいえすぷらいまー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kb", "readings": ["きろばいと", "けーびー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kebab-case", "readings": ["けばぶけーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "key", "readings": ["きー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kind", "readings": ["かいんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kube-apiserver", "readings": ["きゅーぶえーぴーあいさーばー", "くーべえーぴーあいさーばー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kube-controller-manager", "readings": ["きゅーぶこんとろーらーまねーじゃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kube-proxy", "readings": ["きゅーぶぷろきし", "くーべぷろきし"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kube-scheduler", "readings": ["きゅーぶすけじゅーらー", "くーべすけじゅーらー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kube-system", "readings": ["くーぶしすてむ", "くぶしすてむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubeadm", "readings": ["きゅーぶあどむ", "きゅーぶあどみん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubeadm init", "readings": ["きゅーぶあどみんいにっと", "きゅーぶえーでぃーえむいにっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubeadm join", "readings": ["きゅーぶあどみんじょいん", "きゅーぶえーでぃーえむじょいん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubeconfig", "readings": ["きゅーぶこんふぃぐ", "くーべこんふぃぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubectl", "readings": ["きゅーぶこんとろーる", "きゅーぶしーてぃーえる", "くーべしーてぃーえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubectl apply", "readings": ["きゅーぶこんとろーるあぷらい", "きゅーぶしーてぃーえるあぷらい", "くーべこんとろーるあぷらい"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubectl drain", "readings": ["きゅーぶこんとろーるどれいん", "きゅーぶしーてぃーえるどれいん", "きゅーぶかとるどれいん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubectl exec", "readings": ["きゅーぶこんとろーるえぐぜっく", "きゅーぶしーてぃーえるえぐぜっく", "くーべこんとろーるえぐぜっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubectl get", "readings": ["きゅーぶこんとろーるげっと", "きゅーぶしーてぃーえるげっと", "くーべしーてぃーえるげっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubectl patch", "readings": ["きゅーぶこんとろーるぱっち", "きゅーぶしーてぃーえるぱっち", "くーべしーてぃーえるぱっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kubelet", "readings": ["きゅーぶれっと", "くーぶれっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "kustomization.yaml", "readings": ["かすたまいぜーしょんやむる", "かすたまいぜーしょんやめる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "layout", "readings": ["れいあうと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "leave", "readings": ["りーぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "length", "readings": ["れんぐす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "let", "readings": ["れっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "lib.rs", "readings": ["りぶあーるえす", "らいぶあーるえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "limits", "readings": ["りみっつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "linkedSignal", "readings": ["りんくどしぐなる", "りんくとしぐなる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "lint", "readings": ["りんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "linux", "readings": ["りなっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "listen", "readings": ["りっすん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "load", "readings": ["ろーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "locals", "readings": ["ろーかるず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "loop", "readings": ["るーぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "macOS", "readings": ["まっくおーえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "main", "readings": ["めいん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "map", "readings": ["まっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "map()", "readings": ["まっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "marked", "readings": ["まーくど", "まーくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "match", "readings": ["まっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "maxUnavailable", "readings": ["まっくすあんあべいらぶる", "まっくすあんあべーらぶる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "memo", "readings": ["めも"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "message", "readings": ["めっせーじ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "meta", "readings": ["めた"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "migrate", "readings": ["まいぐれーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "model", "readings": ["もでる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "module preload polyfill", "readings": ["もじゅーるぷりろーどぽりふぃる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "mounted", "readings": ["まうんてっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ms", "readings": ["みりびょう", "えむえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "mustaches", "readings": ["ますたっしゅ", "ますたっしず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "name", "readings": ["ねーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "new", "readings": ["にゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ng serve", "readings": ["えぬじーさーぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ngOnInit", "readings": ["えぬじーおんいにっと", "んぐおんいにっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ngSkipHydration", "readings": ["えぬじーすきっぷはいどれーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "nginx", "readings": ["えんじんえっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "noConsole", "readings": ["のーこんそーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "noDebugger", "readings": ["のーでばっがー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "noFloatingPromises", "readings": ["のーふろーてぃんぐぷろみせず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "node", "readings": ["のーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "node_modules", "readings": ["のーどもじゅーる", "のーどもじゅーるず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "nodefs", "readings": ["のーどえふえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "nodejs.org", "readings": ["のーどじぇいえすどっとおーぐ", "のーどじぇいえすおーあーるじー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "nonce", "readings": ["のんす", "なんす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "notification", "readings": ["のてぃふぃけーしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "npm", "readings": ["えぬぴーえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "npx", "readings": ["えぬぴーえっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "null", "readings": ["ぬる", "なる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "nursery", "readings": ["なーさりー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "nvm", "readings": ["えぬぶいえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "onChange", "readings": ["おんちぇんじ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "onClick", "readings": ["おんくりっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "open", "readings": ["おーぷん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "opinionated", "readings": ["おぴにおねいてっど", "おぴにおねーてっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "optimizeDeps.include", "readings": ["おぷてぃまいずでっぷすいんくるーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "options", "readings": ["おぷしょんず", "おぷしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "outDir", "readings": ["あうとでぃれくとり", "あうとでぃあ", "あうとでぃる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "output.compress", "readings": ["あうとぷっとこんぷれす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "output.instructionFilePath", "readings": ["あうとぷっといんすとらくしょんふぁいるぱす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "output.removeComments", "readings": ["あうとぷっとりむーぶこめんつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "package.json", "readings": ["ぱっけーじじぇいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "panic", "readings": ["ぱにっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "params", "readings": ["ぱらむす", "ぱらむず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "password", "readings": ["ぱすわーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "path", "readings": ["ぱす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "pending", "readings": ["ぺんでぃんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "permissions", "readings": ["ぱーみっしょんず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "petite-vue", "readings": ["ぷちびゅー", "ぺてぃーとびゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "picomatch", "readings": ["ぴこまっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "plugin-legacy", "readings": ["ぷらぐいんれがしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "plugins", "readings": ["ぷらぐいん", "ぷらぐいんず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "pnpm", "readings": ["ぴーえぬぴーえむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "prefetch()", "readings": ["ぷりふぇっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "pristine", "readings": ["ぷりすてぃん", "ぷりすてぃーん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "process.env.NODE_ENV", "readings": ["ぷろせすえんぶのーどえんぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "project", "readings": ["ぷろじぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "prop", "readings": ["ぷろっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "props", "readings": ["ぷろっぷす", "ぷろぷす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "prototype", "readings": ["ぷろとたいぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "provide", "readings": ["ぷろばいど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "provide()", "readings": ["ぷろばいど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "providers", "readings": ["ぷろばいだーず", "ぷろばいだー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "public", "readings": ["ぱぶりっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "range", "readings": ["れんじ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "react", "readings": ["りあくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "react-dom", "readings": ["りあくとどむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "react.dev", "readings": ["りあくとでぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "reactive", "readings": ["りあくてぃぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "reactive()", "readings": ["りあくてぃぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "recma", "readings": ["れくま"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ref", "readings": ["れふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ref()", "readings": ["れふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "rehype", "readings": ["りはいぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "reject", "readings": ["りじぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "release", "readings": ["りりーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "remark", "readings": ["りまーく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "render", "readings": ["れんだー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "repomix", "readings": ["れぽみっくす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "repomix-output.xml", "readings": ["れぽみっくすあうとぷっとえっくすえむえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "repomix.config.json", "readings": ["れぽみっくすこんふぃぐじぇいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "requests", "readings": ["りくえすつ", "りくえすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "require", "readings": ["りくわいあ", "りくわいやー", "りくあいあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "requireLiteralLeadingDot", "readings": ["りくわいあーりてらるりーでぃんぐどっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "resolve", "readings": ["りぞるぶ", "れぞるぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "resources", "readings": ["りそーしず", "りそーす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "restartPolicy", "readings": ["りすたーとぽりしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "return", "readings": ["りたーん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "roomId", "readings": ["るーむあいでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "root", "readings": ["るーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "rustc", "readings": ["らすとしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "scoped", "readings": ["すこーぷど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "script", "readings": ["すくりぷと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "seccomp", "readings": ["せっくこんぷ", "せっこんぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "securityContext", "readings": ["せきゅりてぃこんてきすと", "せきゅりてぃーこんてきすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "semver", "readings": ["せむばー", "せむゔぁー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "serve", "readings": ["さーぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "server", "readings": ["さーばー", "さーば"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "serverUrl", "readings": ["さーばーゆーあーるえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "set", "readings": ["せっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "setState", "readings": ["せっとすてーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "setter", "readings": ["せったー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "setup", "readings": ["せっとあっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "setup()", "readings": ["せっとあっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "shell", "readings": ["しぇる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "site", "readings": ["さいと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "slice", "readings": ["すらいす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "slots", "readings": ["すろっつ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "slug", "readings": ["すらっぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "source.fixAll.biome", "readings": ["そーすふぃっくすおーるばいおーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "spec", "readings": ["すぺっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "spread", "readings": ["すぷれっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "src", "readings": ["そーす", "えすあーるしー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "src-tauri", "readings": ["そーすたうり", "えすあーるしーたうり"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "ssr", "readings": ["えすえすあーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "startTransition", "readings": ["すたーととらんじしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "state", "readings": ["すてーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "static", "readings": ["すたてぃっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "static Pod", "readings": ["すたてぃっくぽっど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "status", "readings": ["すてーたす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "std", "readings": ["すたんだーど", "えすてぃーでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "std::fmt", "readings": ["すたんだーどふぉーまっと", "えすてぃーでぃーふぉーまっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "strict", "readings": ["すとりくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "strict mode", "readings": ["すとりくともーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "string", "readings": ["すとりんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "struct", "readings": ["すとらくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "style", "readings": ["すたいる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "switch", "readings": ["すいっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "taint", "readings": ["ていんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tarball", "readings": ["たーぼーる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "target", "readings": ["たーげっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri", "readings": ["たうり"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri build", "readings": ["たうりびるど", "とーりびるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri dev", "readings": ["たうりでぶ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri icon", "readings": ["たうりあいこん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri-action", "readings": ["たうりあくしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri-build", "readings": ["たうりびるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri-driver", "readings": ["たうりどらいばー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tauri.conf.json", "readings": ["たうりこんふじぇいそん", "たうりこんふぃぐじぇいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "test", "readings": ["てすと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "then", "readings": ["ぜん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "this", "readings": ["でぃす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "this.environment", "readings": ["でぃすえんばいろんめんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "throw", "readings": ["すろー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "timeout", "readings": ["たいむあうと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "title", "readings": ["たいとる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "toString", "readings": ["とぅーすとりんぐ", "とぅすとりんぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "todo", "readings": ["とぅーどぅー", "とど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "touched", "readings": ["たっちど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "transform", "readings": ["とらんすふぉーむ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "transition", "readings": ["とらんじしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "true", "readings": ["とぅるー", "とるー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tsconfig.json", "readings": ["てぃーえすこんふぃぐじぇいそん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "tteri", "readings": [], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)", "reject": "意味のない切れ端"}
+{"surface": "type", "readings": ["たいぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "typescript", "readings": ["たいぷすくりぷと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "undefined", "readings": ["あんでふぁいんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "unwrap", "readings": ["あんらっぷ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "updater", "readings": ["あっぷでーたー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "url", "readings": ["ゆーあーるえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "url()", "readings": ["ゆーあーるえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "use", "readings": ["ゆーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useActionState", "readings": ["ゆーずあくしょんすてーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useCallback", "readings": ["ゆーずこーるばっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useDeferredValue", "readings": ["ゆーずでぃふぁーどばりゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useEffect", "readings": ["ゆーずえふぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useEffectEvent", "readings": ["ゆーずえふぇくといべんと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useId", "readings": ["ゆーずあいでぃー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useLayoutEffect", "readings": ["ゆーずれいあうとえふぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useMemo", "readings": ["ゆーずめも"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useOptimistic", "readings": ["ゆーずおぷてぃみすてぃっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useReducer", "readings": ["ゆーずりでゅーさー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useRef", "readings": ["ゆーずれふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useSortedKeys", "readings": ["ゆーずそーてっどきーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useState", "readings": ["ゆーずすてーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "useTransition", "readings": ["ゆーずとらんじしょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-bind", "readings": ["ぶいばいんど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-else", "readings": ["ぶいえるす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-else-if", "readings": ["ぶいえるすいふ", "ゔぃーえるすいふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-for", "readings": ["ぶいふぉー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-html", "readings": ["ぶいえいちてぃーえむえる", "びーえいちてぃーえむえる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-if", "readings": ["ぶいいふ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-model", "readings": ["ぶいもでる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-on", "readings": ["ぶいおん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-show", "readings": ["ぶいしょー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v-slot", "readings": ["ぶいすろっと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "v1beta1", "readings": ["ぶいわんべーたわん", "ぶいいちべーたいち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "value", "readings": ["ばりゅー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "var", "readings": ["ばー", "ゔぁー", "ばる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "version", "readings": ["ばーじょん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "viewProviders", "readings": ["びゅーぷろばいだーず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "vite", "readings": ["ゔぃーと", "びーと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "vite build", "readings": ["ゔぃーとびるど", "びーとびるど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "vite-plugin-inspect", "readings": ["ゔぃーとぷらぐいんいんすぺくと", "びーとぷらぐいんいんすぺくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "vite.config.js", "readings": ["ゔぃーとこんふぃぐじぇいえす", "びーとこんふぃぐじぇいえす"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "vnode", "readings": ["ぶいのーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "vuejs.org", "readings": ["びゅーじぇいえすどっとおーぐ", "びゅーじぇいえすおーぐ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "warn", "readings": ["うぉーん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "watch", "readings": ["うぉっち"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "watchEffect()", "readings": ["うぉっちえふぇくと"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "webpack", "readings": ["うぇぶぱっく"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "where", "readings": ["うぇあ"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "while", "readings": ["ほわいる", "わいる"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "window", "readings": ["うぃんどう", "うぃんどー"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "windows", "readings": ["うぃんどうず"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "workerd", "readings": ["わーかーでぃー", "わーかーど"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}
+{"surface": "yarn", "readings": ["やーん"], "annotator": "claude-opus-5-5 (independent subagent, no access to KotoScope code/data, 2026-12-03)"}

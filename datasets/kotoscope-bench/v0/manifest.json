@@ -1,0 +1,117 @@
+{
+  "name": "kotoscope-bench",
+  "version": "0.1.0",
+  "created": "2026-12-03",
+  "sources": [
+    {
+      "project": "angular",
+      "repo_url": "https://github.com/angular/angular-ja",
+      "commit": "76a29ec3d3c5144404b9968d2f5ac981de760724",
+      "license": "MIT",
+      "split": "test"
+    },
+    {
+      "project": "astro",
+      "repo_url": "https://github.com/withastro/docs",
+      "commit": "42e4d7f56d7fc97228add2f3b00ce2b416bde53f",
+      "license": "MIT",
+      "split": "dev"
+    },
+    {
+      "project": "biome",
+      "repo_url": "https://github.com/biomejs/website",
+      "commit": "e537dc00a939a2d6d3606d13bd81be5d402cda16",
+      "license": "MIT",
+      "split": "dev"
+    },
+    {
+      "project": "js-primer",
+      "repo_url": "https://github.com/js-primer/js-primer",
+      "commit": "14154b69b79bb1ec9d36dbb10af5d846a9eaadc7",
+      "license": "CC-BY-4.0",
+      "split": "test"
+    },
+    {
+      "project": "kubernetes",
+      "repo_url": "https://github.com/kubernetes/website",
+      "commit": "62406a55786297fbb32def2f18cf0b93d6403753",
+      "license": "CC-BY-4.0",
+      "split": "test"
+    },
+    {
+      "project": "mozc-quality-regression-dev",
+      "repo_url": "https://github.com/google/mozc",
+      "commit": "26a0f5ee9fafebf8524598194390d5510a51000c",
+      "license": "BSD-3-Clause",
+      "split": "dev"
+    },
+    {
+      "project": "mozc-quality-regression-test",
+      "repo_url": "https://github.com/google/mozc",
+      "commit": "26a0f5ee9fafebf8524598194390d5510a51000c",
+      "license": "BSD-3-Clause",
+      "split": "test"
+    },
+    {
+      "project": "nodejs",
+      "repo_url": "https://github.com/nodejs/nodejs.org",
+      "commit": "01d7a76cb8f154e5b1ee2ce206e3c3bd806b552d",
+      "license": "MIT",
+      "split": "test"
+    },
+    {
+      "project": "react",
+      "repo_url": "https://github.com/reactjs/ja.react.dev",
+      "commit": "d58449a339c0e06fb735380d321c4d2164471033",
+      "license": "CC-BY-4.0",
+      "split": "dev"
+    },
+    {
+      "project": "repomix",
+      "repo_url": "https://github.com/yamadashy/repomix",
+      "commit": "a4dbfd8119952283e016805b055735a051c67e09",
+      "license": "MIT",
+      "split": "dev"
+    },
+    {
+      "project": "rust-by-example",
+      "repo_url": "https://github.com/rust-lang-ja/rust-by-example-ja",
+      "commit": "d9ed1fd0a6279f8fd06d434e7176f5f8845c3156",
+      "license": "MIT OR Apache-2.0",
+      "split": "test"
+    },
+    {
+      "project": "tauri",
+      "repo_url": "https://github.com/tauri-apps/tauri-docs",
+      "commit": "f4c459dd2cab2749d9abdccbcda2ad456386dbec",
+      "license": "MIT",
+      "split": "dev"
+    },
+    {
+      "project": "vite",
+      "repo_url": "https://github.com/vitejs/docs-ja",
+      "commit": "3ceb07fb3491a5a10290f91655e22d5eed2e5614",
+      "license": "MIT",
+      "split": "test"
+    },
+    {
+      "project": "vue",
+      "repo_url": "https://github.com/vuejs-translations/docs-ja",
+      "commit": "2eeac0d237e222bf66e9e7cf47938e51343c1a6e",
+      "license": "CC-BY-4.0",
+      "split": "test"
+    }
+  ],
+  "files": {
+    "terms.jsonl": {
+      "count": 1863
+    },
+    "conversion.jsonl": {
+      "count": 3082
+    }
+  },
+  "sha256": {
+    "terms.jsonl": "d4661ecc2e0fa7b80c4bbdeaabd293dcc0c5f86743ba13d61c5e36dd49cb9d79",
+    "conversion.jsonl": "24a0cfd68bd972c423ac507447ddd71a0afd75e45de5156544bd2162285d1874"
+  }
+}
