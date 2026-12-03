@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-init-data"
+description = "Enables the init_data command without any pre-configured scope."
+commands.allow = ["init_data"]
+
+[[permission]]
+identifier = "deny-init-data"
+description = "Denies the init_data command without any pre-configured scope."
+commands.deny = ["init_data"]

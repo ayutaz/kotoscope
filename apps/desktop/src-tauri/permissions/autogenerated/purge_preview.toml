@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-purge-preview"
+description = "Enables the purge_preview command without any pre-configured scope."
+commands.allow = ["purge_preview"]
+
+[[permission]]
+identifier = "deny-purge-preview"
+description = "Denies the purge_preview command without any pre-configured scope."
+commands.deny = ["purge_preview"]

@@ -1,0 +1,26 @@
+{
+  "name": "kotoscope-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KotoScope settings app (Tauri v2). Talks to the local kotoscope CLI only; no network.",
+  "license": "(MIT OR Apache-2.0)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.5",
+    "@tauri-apps/plugin-dialog": "2.8.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

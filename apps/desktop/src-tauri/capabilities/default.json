@@ -1,0 +1,29 @@
+{
+  "identifier": "default",
+  "description": "Main window: the app's typed KotoScope commands, and the native open/save file dialogs. Nothing else (no shell, no fs, no http, no core:default).",
+  "windows": ["main"],
+  "permissions": [
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "allow-cli-info",
+    "allow-init-data",
+    "allow-doctor",
+    "allow-context-status",
+    "allow-list-projects",
+    "allow-scan-project",
+    "allow-activate-project",
+    "allow-deactivate-project",
+    "allow-remove-project",
+    "allow-list-layers",
+    "allow-list-entries",
+    "allow-search-entries",
+    "allow-set-entry-enabled",
+    "allow-add-entry",
+    "allow-correct-reading",
+    "allow-export-dictionary",
+    "allow-validate-dictionary",
+    "allow-reset-learning",
+    "allow-purge-preview",
+    "allow-purge-data"
+  ]
+}

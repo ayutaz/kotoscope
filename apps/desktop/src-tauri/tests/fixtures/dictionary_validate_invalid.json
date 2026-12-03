@@ -1,0 +1,1 @@
+{"error":{"code":"parse","exit_code":8,"message":"mozc 形式の検証で 2 件のエラー: 1 行目 [ime_type] Mozc の自動判定が Mozc 形式にならない（NotSupported）。1 行目は # で始めるか、タブを含める; 1 行目 [columns] 列が 1 個しかない（読み・単語・品詞の 3 列が必要。Mozc はこの行を黙って捨てる）"},"ok":false}

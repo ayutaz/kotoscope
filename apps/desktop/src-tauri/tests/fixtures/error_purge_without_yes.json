@@ -1,0 +1,1 @@
+{"error":{"code":"invalid_input","exit_code":2,"message":"purge deletes all dictionaries, learning and settings; re-run with --yes (or --dry-run)"},"ok":false}

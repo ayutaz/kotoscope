@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-correct-reading"
+description = "Enables the correct_reading command without any pre-configured scope."
+commands.allow = ["correct_reading"]
+
+[[permission]]
+identifier = "deny-correct-reading"
+description = "Denies the correct_reading command without any pre-configured scope."
+commands.deny = ["correct_reading"]
