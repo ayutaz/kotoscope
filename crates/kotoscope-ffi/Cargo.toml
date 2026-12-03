@@ -15,7 +15,7 @@ crate-type = ["staticlib", "rlib"]
 [dependencies]
 kotoscope-core.workspace = true
 kotoscope-protocol.workspace = true
-kotoscope-engine = { path = "../kotoscope-engine" }
+kotoscope-engine.workspace = true
 
 [dev-dependencies]
 kotoscope-dictionary.workspace = true

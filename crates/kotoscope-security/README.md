@@ -41,7 +41,7 @@ KotoScope が読むリポジトリ、文書、コミットメッセージは **�
 1. `-----BEGIN ... PRIVATE KEY-----` から `-----END ...-----` まで（RSA / EC / OpenSSH /
    PGP / 暗号化済み）。終わりの行が無いときは、末尾まで消します（安全側）。差分の `+` 付きの行でも働きます。
    公開鍵と証明書は残します。
-2. URL の中のパスワード（`https://user:pass@host`）。
+2. URL の中のパスワード（`https://<user>:<password>@<host>`）。
 3. 秘密の名前への代入値：`password=...`、`API_KEY: ...`、`"token": "..."`、
    `client_secret = '...'`、`Authorization: Bearer ...`、`SECRET_KEY_BASE=...`、
    `パスワード：...`、`暗証番号: ...`。キー名と引用符は残し、値だけを置き換えます。

@@ -291,7 +291,7 @@ fn write_ime(format: ExportFormat, rows: &[Row], w: &mut dyn Write) -> Result<()
     Ok(())
 }
 
-fn xml_err(e: quick_xml::Error) -> KotoError {
+fn xml_err(e: std::io::Error) -> KotoError {
     KotoError::new(ErrorCode::Io, format!("failed to write plist: {e}")).with_source(e)
 }
 

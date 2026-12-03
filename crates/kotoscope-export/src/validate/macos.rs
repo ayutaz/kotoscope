@@ -179,10 +179,16 @@ fn line_of(text: &str, pos: usize) -> usize {
 }
 
 /// Reads the document into simplified events. Reports `xml` on a parse error.
+///
+/// quick-xml reports `&amp;`-style references as separate `GeneralRef` events,
+/// so a text run and the references inside it are joined back into one
+/// [`Ev::Text`] (the line is that of the run's first piece).
 fn read_events(text: &str, issues: &mut Issues) -> Option<Vec<(usize, Ev)>> {
     use quick_xml::events::Event;
     let mut reader = quick_xml::Reader::from_str(text);
-    let mut out = Vec::new();
+    let mut out: Vec<(usize, Ev)> = Vec::new();
+    // Whether the last event was part of a text run (text or reference).
+    let mut in_text_run = false;
     loop {
         let pos = usize::try_from(reader.buffer_position()).unwrap_or(usize::MAX);
         let event = match reader.read_event() {
@@ -198,15 +204,31 @@ fn read_events(text: &str, issues: &mut Issues) -> Option<Vec<(usize, Ev)>> {
             }
         };
         let line = line_of(text, pos);
+        let piece = match &event {
+            Event::Text(t) => Some(t.to_string()),
+            Event::GeneralRef(r) => match resolve_reference(r) {
+                Ok(s) => Some(s),
+                Err(e) => {
+                    issues.error(Some(line), "xml", format!("文字参照が不正: {e}"));
+                    return None;
+                }
+            },
+            _ => None,
+        };
+        if let Some(piece) = piece {
+            match out.last_mut() {
+                Some((_, Ev::Text(run))) if in_text_run => run.push_str(&piece),
+                _ => out.push((line, Ev::Text(piece))),
+            }
+            in_text_run = true;
+            continue;
+        }
+        in_text_run = false;
         let ev = match event {
             Event::Eof => return Some(out),
             Event::Decl(d) => {
-                let version = d
-                    .version()
-                    .map(|v| String::from_utf8_lossy(&v).into_owned());
-                let encoding = d
-                    .encoding()
-                    .map(|e| e.map(|e| String::from_utf8_lossy(&e).into_owned()));
+                let version = d.version().map(|v| v.into_owned());
+                let encoding = d.encoding().map(|e| e.map(|e| e.into_owned()));
                 match (version, encoding.transpose()) {
                     (Ok(version), Ok(encoding)) => Ev::Decl { version, encoding },
                     _ => {
@@ -215,16 +237,13 @@ fn read_events(text: &str, issues: &mut Issues) -> Option<Vec<(usize, Ev)>> {
                     }
                 }
             }
-            Event::DocType(t) => Ev::DocType(String::from_utf8_lossy(&t).into_owned()),
+            Event::DocType(t) => Ev::DocType(t.to_string()),
             Event::Start(s) => {
-                let name = String::from_utf8_lossy(s.name().as_ref()).into_owned();
+                let name = s.name().as_ref().to_owned();
                 let mut attrs = Vec::new();
                 for a in s.attributes() {
                     match a {
-                        Ok(a) => attrs.push((
-                            String::from_utf8_lossy(a.key.as_ref()).into_owned(),
-                            String::from_utf8_lossy(&a.value).into_owned(),
-                        )),
+                        Ok(a) => attrs.push((a.key.as_ref().to_owned(), a.value.into_owned())),
                         Err(e) => {
                             issues.error(Some(line), "xml", format!("属性が不正: {e}"));
                             return None;
@@ -233,19 +252,24 @@ fn read_events(text: &str, issues: &mut Issues) -> Option<Vec<(usize, Ev)>> {
                 }
                 Ev::Start(name, attrs)
             }
-            Event::End(e) => Ev::End(String::from_utf8_lossy(e.name().as_ref()).into_owned()),
-            Event::Empty(e) => Ev::Empty(String::from_utf8_lossy(e.name().as_ref()).into_owned()),
-            Event::Text(t) => match t.unescape() {
-                Ok(s) => Ev::Text(s.into_owned()),
-                Err(e) => {
-                    issues.error(Some(line), "xml", format!("文字参照が不正: {e}"));
-                    return None;
-                }
-            },
-            Event::CData(c) => Ev::Text(String::from_utf8_lossy(&c).into_owned()),
-            Event::Comment(_) | Event::PI(_) => continue,
+            Event::End(e) => Ev::End(e.name().as_ref().to_owned()),
+            Event::Empty(e) => Ev::Empty(e.name().as_ref().to_owned()),
+            Event::CData(c) => Ev::Text(c.to_string()),
+            Event::Text(_) | Event::GeneralRef(_) | Event::Comment(_) | Event::PI(_) => continue,
         };
         out.push((line, ev));
+    }
+}
+
+/// Resolves a character reference (`&#38;`) or one of the five predefined XML
+/// entities (`&amp;`). Any other entity is an error: a plist declares none.
+fn resolve_reference(r: &quick_xml::events::BytesRef<'_>) -> Result<String, String> {
+    match r.resolve_char_ref() {
+        Ok(Some(c)) => Ok(c.to_string()),
+        Ok(None) => quick_xml::escape::resolve_xml_entity(r)
+            .map(str::to_owned)
+            .ok_or_else(|| format!("未定義の実体参照 &{};", &**r)),
+        Err(e) => Err(e.to_string()),
     }
 }
 

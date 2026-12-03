@@ -40,7 +40,7 @@ pub(crate) fn en_cardinal(n: u64) -> Option<String> {
         0..=19 => Some(SMALL[n as usize].to_string()),
         20..=99 => {
             let mut s = TENS[(n / 10) as usize].to_string();
-            if n % 10 != 0 {
+            if !n.is_multiple_of(10) {
                 s.push_str(SMALL[(n % 10) as usize]);
             }
             Some(s)
@@ -88,7 +88,11 @@ pub(crate) fn ja_cardinal(n: u64) -> Option<String> {
         } else {
             let mut head = below_10000(q, true);
             // いっせんちょう / いっせんまん: 1000 before a big unit is いっせん.
-            if unit == 1_000_000_000_000 && q % 10 == 0 && q % 100 != 0 && q % 1000 != 0 {
+            if unit == 1_000_000_000_000
+                && q.is_multiple_of(10)
+                && !q.is_multiple_of(100)
+                && !q.is_multiple_of(1000)
+            {
                 head = head.replace("じゅう", "じゅっ");
             }
             if unit == 1_000_000_000_000 && head.ends_with("いち") {

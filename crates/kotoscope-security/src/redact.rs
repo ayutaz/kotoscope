@@ -14,7 +14,7 @@ pub const REDACTED: &str = "[REDACTED]";
 /// Redacted, in this order:
 /// 1. `-----BEGIN ... PRIVATE KEY-----` blocks up to the matching `-----END ...-----` line, or to
 ///    the end of the text when the block is not terminated (fail safe). Works on diffs too.
-/// 2. Passwords in URLs (`https://user:pass@host`).
+/// 2. Passwords in URLs (`https://<user>:<password>@<host>`).
 /// 3. Values assigned to secret-named keys: `password=...`, `API_KEY: ...`, `"token": "..."`,
 ///    `client_secret = '...'`, `Authorization: Bearer ...`, `パスワード：...`. The key and the
 ///    quotes are kept; only the value is replaced.
@@ -45,7 +45,7 @@ static PRIVATE_KEY_BLOCK: Lazy<Regex> = Lazy::new(|| {
     .expect("valid regex")
 });
 
-/// `scheme://user:password@` — group `pass` is the password.
+/// `scheme://<user>:<password>@` — group `pass` is the password.
 static URL_PASSWORD: Lazy<Regex> = Lazy::new(|| {
     Regex::new(r"(?i)(?P<head>\b[a-z][a-z0-9+.\-]*://[^\s:/@]+:)(?P<pass>[^\s@/]+)@")
         .expect("valid regex")

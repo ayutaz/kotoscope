@@ -137,4 +137,6 @@ benchmarks/azookey/build.sh                         # anco（約 2 分）
 benchmarks/azookey/run-kotoscope-bench.sh --split dev
 ```
 
+dev split について、このスクリプトを最初から（辞書の生成から）通しで実行し直し、§4 の dev の値（プロジェクトの文 0.459 / 0.528 / 0.505 / 0.923、一般文 0.650 / 0.650）がすべて同じになることを確かめました（2026-12-03、同じ機械）。
+
 test split は公開する結果のためだけに実行してください（[protocol.md](protocol.md)）。

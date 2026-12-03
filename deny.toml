@@ -14,7 +14,16 @@ version = 2
 yanked = "deny"
 # Add RUSTSEC ids here only with a reason and a follow-up issue, e.g.
 # { id = "RUSTSEC-0000-0000", reason = "not reachable: ... (see #123)" },
-ignore = []
+# Never ignore a vulnerability here; only informational advisories (unmaintained).
+ignore = [
+  # ttf-parser 0.25.1 is unmaintained (RUSTSEC-2026-0192). It is not a
+  # vulnerability. It comes in only through pdf-extract 0.12.1 (the latest
+  # release) -> lopdf 0.42, where it is a required dependency, so no update
+  # removes it. It is used only to read fonts embedded in PDFs the user has
+  # chosen to index. Revisit when pdf-extract moves to a newer lopdf, or
+  # replace pdf-extract (e.g. lopdf's own text extraction) if no release does.
+  { id = "RUSTSEC-2026-0192", reason = "unmaintained, not a vulnerability; required by lopdf 0.42 via pdf-extract 0.12.1 (latest), PDF reading only" },
+]
 
 [licenses]
 version = 2

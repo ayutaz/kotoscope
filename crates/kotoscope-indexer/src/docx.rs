@@ -58,30 +58,38 @@ fn text_from_document_xml(xml: &[u8]) -> Result<String> {
             .map_err(|e| xml_error(&reader, e))?;
         match event {
             Event::Start(e) => {
-                if e.local_name().as_ref() == b"t" {
+                if e.local_name().as_ref() == "t" {
                     in_text += 1;
                 }
             }
             Event::End(e) => match e.local_name().as_ref() {
-                b"t" => in_text = in_text.saturating_sub(1),
-                b"p" => out.push('\n'),
+                "t" => in_text = in_text.saturating_sub(1),
+                "p" => out.push('\n'),
                 _ => {}
             },
             Event::Empty(e) => match e.local_name().as_ref() {
-                b"tab" => out.push('\t'),
-                b"br" | b"cr" => out.push('\n'),
-                b"p" => out.push('\n'),
+                "tab" => out.push('\t'),
+                "br" | "cr" => out.push('\n'),
+                "p" => out.push('\n'),
                 _ => {}
             },
-            Event::Text(t) if in_text > 0 => {
-                let s = t.unescape().map_err(|e| xml_error(&reader, e))?;
-                out.push_str(&s);
-            }
-            Event::CData(t) if in_text > 0 => {
-                let s = std::str::from_utf8(&t)
-                    .map_err(|e| KotoError::parse(format!("invalid UTF-8 in DOCX: {e}")))?;
-                out.push_str(s);
-            }
+            Event::Text(t) if in_text > 0 => out.push_str(&t),
+            // `&amp;` and `&#38;` arrive as separate events between text pieces.
+            Event::GeneralRef(r) if in_text > 0 => match r.resolve_char_ref() {
+                Ok(Some(c)) => out.push(c),
+                Ok(None) => match quick_xml::escape::resolve_xml_entity(&r) {
+                    Some(s) => out.push_str(s),
+                    None => {
+                        return Err(KotoError::parse(format!(
+                            "malformed {DOCUMENT_XML} at byte {}: unknown entity &{};",
+                            reader.buffer_position(),
+                            &*r
+                        )))
+                    }
+                },
+                Err(e) => return Err(xml_error(&reader, e)),
+            },
+            Event::CData(t) if in_text > 0 => out.push_str(&t),
             Event::Eof => break,
             _ => {}
         }

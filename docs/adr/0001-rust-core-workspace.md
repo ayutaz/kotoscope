@@ -19,7 +19,7 @@ KotoScope は Windows（TSF）と macOS（InputMethodKit）の両方で動く日
 - コアは Rust で実装し、Cargo ワークスペース `crates/` に責務ごとの crate を置く（`kotoscope-core`, `-security`, `-indexer`, `-context`, `-reading`, `-dictionary`, `-ranking`, `-profiles`, `-export`, `-bench`, `-cli`）。
 - `kotoscope-core` は I/O と重い依存を持たない（ネイティブ IME にリンクできるようにする）。
 - ネイティブ IME からは、将来 `crates/kotoscope-ffi`（C ABI）を通して呼ぶ。macOS のフロントエンドは Swift、Windows は TSF の実装言語を別途決める（未確定）。
-- ツールチェーンは `rust-toolchain.toml` で固定する（現時点で 1.93.1、MSRV は 1.85）。
+- ツールチェーンは `rust-toolchain.toml` で固定する（現時点で 1.93.1、MSRV は 1.89。2026-12-03 に、脆弱性の修正版の rusqlite・zip が要求するため 1.85 から引き上げ）。
 - 研究・データセット・評価の補助ツールは `python/` に置き、製品のホットパスには含めない。
 
 ## 代替案

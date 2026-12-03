@@ -102,7 +102,7 @@ cd python && uv run pytest && uv run ruff check . && uv run mypy
 scripts/check.sh   # 上をまとめて実行する（※ 2026-12-03 時点で未作成）
 ```
 
-- Rust のツールチェーンは `rust-toolchain.toml` で固定（1.93.1）。MSRV は `Cargo.toml` の `rust-version`（1.85）。
+- Rust のツールチェーンは `rust-toolchain.toml` で固定（1.93.1）。MSRV は `Cargo.toml` の `rust-version`（1.89。rusqlite 0.43 と zip 9 が要求する。2026-12-03 に 1.85 から引き上げ）。
 - テストの種類と置き場所は `docs/development/test-strategy.md`。
 
 ## 6. 禁止事項
@@ -148,8 +148,8 @@ scripts/check.sh   # 上をまとめて実行する（※ 2026-12-03 時点で�
 
 ## 9. 現時点の未確定事項
 
-- かな漢字変換エンジンの選定（調査中）
-- 設定 GUI の技術選定（調査中）
-- 本体ライセンス `MIT OR Apache-2.0` の確定（ADR 0006 は Proposed。依存先のライセンス調査 `docs/research/license-analysis.md` の結果待ち）
-- CMUdict など読み生成に使うデータのライセンス確認
-- CI（GitHub Actions）と `scripts/check.sh` は未作成。remote も未設定
+- Windows の汎用かな漢字エンジン（[ADR-0007](docs/adr/0007-kana-kanji-engine-selection.md) は macOS が Accepted、Windows が Proposed）。決まるまで、Windows では一般文の漢字変換ができない。
+- 実機での検証（macOS の入力ソース登録と入力、Windows の TSF）。Real-device Verified はまだ 0 件。
+- 配布物の署名・公証（証明書の取得は費用がかかるので、利用者の承認が要る）とリリース（承認が要る）。
+- 決まったこと（記録の場所）：かな漢字エンジンの macOS 側（ADR-0007）、設定 GUI は Tauri v2（ADR-0008）、ライセンス `MIT OR Apache-2.0`（ADR-0006、Accepted）、同梱データのライセンス（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）、CI（`.github/workflows/`）と `scripts/check.sh`。
+- 未解決の問題の一覧は [docs/development/known-issues.md](docs/development/known-issues.md)、次の作業は [next-actions.md](docs/development/next-actions.md)。

@@ -240,7 +240,7 @@ pub(crate) fn decode_utf16(
     little_endian: bool,
     issues: &mut Issues,
 ) -> Option<String> {
-    if bytes.len() % 2 != 0 {
+    if !bytes.len().is_multiple_of(2) {
         issues.error(None, "encoding", "UTF-16 のバイト数が奇数");
         return None;
     }
