@@ -174,6 +174,13 @@ jobs:
       - run: swift --version
       - run: swift build
       - run: swift test
+      - name: Install Rust toolchain
+        working-directory: .
+        run: scripts/ci-install-rust.sh && rustup target add x86_64-apple-darwin
+      - name: Build the engine C ABI (universal staticlib)
+        run: scripts/build-ffi.sh
+      - name: swift test with the Rust engine linked
+        run: KOTOSCOPE_FFI_LIB="$PWD/build/ffi/libkotoscope_ffi.a" swift test
 
   windows-ime:
     name: Windows IME (TSF DLL)
@@ -202,6 +209,11 @@ jobs:
         run: cargo test --manifest-path platforms/windows/Cargo.toml --workspace --all-targets --locked
       - name: cargo build --release
         run: cargo build --manifest-path platforms/windows/Cargo.toml --workspace --release --locked
+      # Builds, tests, checks the four DLL exports with dumpbin, then registers and unregisters
+      # the TIP and verifies no registry entries remain (the hosted runner runs elevated).
+      - name: TIP export and registration cycle
+        shell: pwsh
+        run: ./platforms/windows/scripts/ci-check.ps1 -Arch x64 -RegisterCycle
 
   vscode:
     name: VS Code extension
