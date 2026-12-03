@@ -7,9 +7,14 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
+build = "build.rs"
 
 [dependencies]
 kotoscope-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+csv.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
