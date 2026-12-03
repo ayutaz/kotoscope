@@ -12,7 +12,7 @@ pub(crate) fn letter_reading(c: char) -> Option<&'static str> {
         "じー",
         "えいち",
         "あい",
-        "じぇー",
+        "じぇい",
         "けー",
         "える",
         "えむ",
@@ -39,13 +39,14 @@ pub(crate) fn letter_reading(c: char) -> Option<&'static str> {
 fn letter_alternative(c: char) -> Option<&'static str> {
     match c.to_ascii_lowercase() {
         'h' => Some("えっち"),
+        'j' => Some("じぇー"),
         'z' => Some("ずぃー"),
         _ => None,
     }
 }
 
 /// Spell an ASCII-letter word letter by letter. Returns the preferred reading
-/// first and an alternative (H → えっち, Z → ずぃー) when the word contains such letters.
+/// first and an alternative (H → えっち, J → じぇー, Z → ずぃー) when the word contains such letters.
 pub(crate) fn spell(word: &str) -> Vec<String> {
     let mut primary = String::new();
     let mut alt = String::new();
@@ -89,6 +90,14 @@ mod tests {
         let h = spell("HTML");
         assert_eq!(h[0], "えいちてぃーえむえる");
         assert_eq!(h[1], "えっちてぃーえむえる");
+    }
+
+    #[test]
+    fn j_prefers_jei_with_alternative() {
+        assert_eq!(
+            spell("JVM"),
+            vec!["じぇいぶいえむ".to_string(), "じぇーぶいえむ".to_string()]
+        );
     }
 
     #[test]

@@ -429,7 +429,14 @@ pub(crate) fn arpabet_to_kana(phones: &str, spelling: Option<&str>) -> Option<St
                     let gem = if final_like {
                         match c {
                             Cons::K | Cons::P | Cons::T | Cons::Ch | Cons::Sh | Cons::Jh => true,
-                            Cons::D => prev_stress > 0 && rest.is_empty(),
+                            // stressed final -d (`bed`), and -ted / -ded (`sorted` → そーてっど)
+                            Cons::D => {
+                                rest.is_empty()
+                                    && (prev_stress > 0
+                                        || (i >= 2
+                                            && matches!(units[i - 2], Unit::C(Cons::T | Cons::D))
+                                            && (sp.ends_with("ted") || sp.ends_with("ded"))))
+                            }
                             _ => false,
                         }
                     } else {
@@ -469,6 +476,18 @@ pub(crate) fn arpabet_to_kana(phones: &str, spelling: Option<&str>) -> Option<St
                     prev_stress = st;
                     vi += 1;
                     i += 2 + consumed;
+                    continue;
+                }
+                // final -sm (`prism`, `-ism`): no vowel between Z and M → ずむ
+                if c == Cons::Z
+                    && next == Some(&Unit::V(Vow::Ah, 0))
+                    && units.get(i + 2) == Some(&Unit::C(Cons::M))
+                    && i + 3 == units.len()
+                    && sp.ends_with("sm")
+                {
+                    out.push_str("ずむ");
+                    vi += 1;
+                    i += 3;
                     continue;
                 }
                 // syllabic -le (`table`, `bottleneck`): the schwa is spelled after the L
@@ -543,13 +562,64 @@ fn emit_vowel(
         && next == Some(&Unit::C(Cons::Jh))
         && i + 2 == units.len()
         && sp.ends_with("age");
-    let (mut base, mut tail, short) = vowel(v, st, hint, r_colored, is_final, before_final_age);
+    let (mut base, mut tail, mut short) = vowel(v, st, hint, r_colored, is_final, before_final_age);
+    // EY right after another vowel is a diphthong (`create` → くりえいと, not くりえーと)
+    if v == Vow::Ey && !r_colored && c.is_none() && i > 0 && is_vowel(units.get(i - 1)) {
+        tail = "い";
+    }
+    // unstressed re- / pre- / be- before the stressed syllable read with い
+    // (`return` → りたーん, `remark` → りまーく, `before` → びふぉあ); de- keeps え (デフォルト)
+    let unstressed_prefix = vi == 0
+        && st != 1
+        && !r_colored
+        && hint == Some("e")
+        && matches!(v, Vow::Ih | Vow::Iy | Vow::Ah)
+        && ["re", "pre", "be"].iter().any(|p| sp.starts_with(p))
+        && units[i + consumed..]
+            .iter()
+            .any(|u| matches!(u, Unit::V(_, 1)));
+    if unstressed_prefix {
+        base = 'i';
+        tail = "";
+        short = false;
+    }
+    let rest = &units[i + consumed..];
+    let only_plural_after = |from: usize| {
+        units
+            .get(from..)
+            .is_some_and(|r| r.iter().all(|u| matches!(u, Unit::C(Cons::S | Cons::Z))))
+    };
+    // EY before N + JH is short (`change` → ちぇんじ, `danger` → でんじゃー)
+    if v == Vow::Ey
+        && !r_colored
+        && rest.first() == Some(&Unit::C(Cons::N))
+        && rest.get(1) == Some(&Unit::C(Cons::Jh))
+    {
+        tail = "";
+    }
+    // IY before a final plural -s keeps the final long vowel (`properties` → ...てぃーず)
+    if v == Vow::Iy && !r_colored && !rest.is_empty() && only_plural_after(i + consumed) {
+        tail = "ー";
+    }
+    // unstressed UW + final L (+ plural) is long (`modules` → もじゅーるず)
+    if v == Vow::Uw
+        && st == 0
+        && rest.first() == Some(&Unit::C(Cons::L))
+        && only_plural_after(i + consumed + 1)
+    {
+        tail = "ー";
+    }
+    // secondary-stress OW before the main stress is short (`notification` → のてぃ...)
+    if v == Vow::Ow && st == 2 && !r_colored && rest.iter().any(|u| matches!(u, Unit::V(_, 1))) {
+        tail = "";
+    }
     // `watch`, `want`: /wɑ/ is written ウォ
     if c == Some(Cons::W) && v == Vow::Aa && !r_colored {
         base = 'o';
     }
     // final -ore (`core`, `store`, `more`) is written オア
-    if v == Vow::Ao && r_colored && is_final && sp.ends_with("ore") {
+    // ... except -fore, read like `for` (`before` → びふぉー)
+    if v == Vow::Ao && r_colored && is_final && sp.ends_with("ore") && !sp.ends_with("fore") {
         tail = "あ";
     }
     // -en after a labial / velar (`token`, `open`, `seven`) is written ウン
@@ -644,6 +714,90 @@ mod tests {
         assert_eq!(k("D AA1 K ER0", "docker"), "どっかー");
         assert_eq!(k("TH R AA1 T AH0 L", "throttle"), "すろっとる");
         assert_eq!(k("B AA1 K S", "box"), "ぼっくす");
+    }
+
+    #[test]
+    fn ey_after_a_vowel_is_a_diphthong() {
+        // hiatus: クリエイト, クリエイター
+        assert_eq!(k("K R IY0 EY1 T", "create"), "くりえいと");
+        assert_eq!(k("K R IY0 EY1 T ER0", "creator"), "くりえいたー");
+        // after a consonant the long form stays
+        assert_eq!(k("D EY1 T AH0", "data"), "でーた");
+        assert_eq!(k("S T EY1 T", "state"), "すてーと");
+    }
+
+    #[test]
+    fn unstressed_re_pre_be_read_with_i() {
+        assert_eq!(k("R IH0 M AA1 R K", "remark"), "りまーく");
+        assert_eq!(k("R IH0 T ER1 N", "return"), "りたーん");
+        assert_eq!(k("R IY2 K W AY1 ER0", "require"), "りくわいあー");
+        assert_eq!(k("B IH0 K AH1 M", "become"), "びかむ");
+        assert_eq!(k("P R IY0 S EH1 T", "preset"), "ぷりせっと");
+        // de- keeps え (デフォルト, デバッグ), stressed re- is unchanged
+        assert!(k("D IH0 F AO1 L T", "default").starts_with("でふ"));
+        assert_eq!(k("R EH1 N D ER0", "render"), "れんだー");
+        // a full vowel with secondary stress is not the prefix (レトロスペクティブ)
+        assert!(k("R EH2 T R AH0 S P EH1 K T IH0 V", "retrospective").starts_with("れ"));
+    }
+
+    #[test]
+    fn past_tense_ted_ded_geminates() {
+        // ソーテッド, ネステッド, アデッド
+        assert_eq!(k("S AO1 R T IH0 D", "sorted"), "そーてっど");
+        assert_eq!(k("N EH1 S T AH0 D", "nested"), "ねすてっど");
+        assert_eq!(k("AE1 D AH0 D", "added"), "あでっど");
+        assert_eq!(k("N IY1 D", "need"), "にーど");
+        assert_eq!(k("HH IH1 D AH0 N", "hidden"), "ひでん");
+    }
+
+    #[test]
+    fn ey_before_nj_is_short() {
+        // チェンジ, レンジ, デンジャー; before N + T the diphthong stays (ペインター)
+        assert_eq!(k("CH EY1 N JH", "change"), "ちぇんじ");
+        assert_eq!(k("R EY1 N JH", "range"), "れんじ");
+        assert_eq!(k("D EY1 N JH ER0", "danger"), "でんじゃー");
+        assert_eq!(k("P EY1 N T ER0", "painter"), "ぺいんたー");
+    }
+
+    #[test]
+    fn final_fore_reads_like_for() {
+        assert_eq!(k("B IH0 F AO1 R", "before"), "びふぉー");
+        assert_eq!(k("DH EH1 R F AO2 R", "therefore"), "ぜあふぉー");
+        assert_eq!(k("K AO1 R", "core"), "こあ");
+        assert_eq!(k("S T AO1 R", "store"), "すとあ");
+    }
+
+    #[test]
+    fn plural_ies_keeps_the_long_vowel() {
+        // プロパティーズ, ストーリーズ (the singular already ends in ー)
+        assert_eq!(k("P R AA1 P ER0 T IY0 Z", "properties"), "ぷろぱーてぃーず");
+        assert!(k("S T AO1 R IY0 Z", "stories").ends_with("りーず"));
+        assert_eq!(k("P R AA1 P ER0 T IY0", "property"), "ぷろぱーてぃー");
+    }
+
+    #[test]
+    fn final_sm_is_zumu() {
+        // プリズム, レイシズム (-ism)
+        assert_eq!(k("P R IH1 Z AH0 M", "prism"), "ぷりずむ");
+        assert_eq!(k("R EY1 S IH2 Z AH0 M", "racism"), "れーしずむ");
+    }
+
+    #[test]
+    fn unstressed_ule_is_long() {
+        // モジュール(ズ), スケジュールズ
+        assert_eq!(k("M AA1 JH UW0 L", "module"), "もじゅーる");
+        assert_eq!(k("M AA1 JH UW0 L Z", "modules"), "もじゅーるず");
+    }
+
+    #[test]
+    fn secondary_ow_before_the_main_stress_is_short() {
+        // ノティフィケーション; a final OW2 is unchanged
+        assert_eq!(
+            k("N OW2 T AH0 F AH0 K EY1 SH AH0 N", "notification"),
+            "のてぃふぃけーしょん"
+        );
+        assert!(k("M OW2 T AH0 V EY1 SH AH0 N", "motivation").starts_with("もて"));
+        assert!(k("F OW1 T OW2", "photo").starts_with("ふぉー"));
     }
 
     #[test]

@@ -371,8 +371,9 @@ impl ReadingGenerator {
                 let mut cands = self.lexicon_candidates(text);
                 let all_words = tokens[i..j].iter().all(|t| t.kind == TokenKind::Word);
                 if all_words && self.methods.phoneme {
-                    cands.extend(self.phoneme_candidates(text, 0.55));
+                    cands.extend(self.phoneme_candidates(text, 0.55, false));
                 }
+                add_vu_variants(text, &mut cands);
                 if !cands.is_empty() {
                     out.push((j, cands));
                 }
@@ -382,8 +383,15 @@ impl ReadingGenerator {
         let text = text_of(i, i + 1);
         let mut cands = match t.kind {
             TokenKind::Word => {
+                // The first piece of a lowerCamelCase identifier is a verb (`useMemo`).
+                let verb_position = i == 0
+                    && text.starts_with(|c: char| c.is_ascii_lowercase())
+                    && tokens.get(1).is_some_and(|n| {
+                        n.kind == TokenKind::Word
+                            && s[n.range.clone()].starts_with(|c: char| c.is_ascii_uppercase())
+                    });
                 let mut c = self.lexicon_candidates(text);
-                c.extend(self.word_candidates(text));
+                c.extend(self.word_candidates(text, verb_position));
                 c
             }
             TokenKind::Digits => {
@@ -421,6 +429,9 @@ impl ReadingGenerator {
                 .map(|k| Cand::new(k, Method::Spelling, 0.05))
                 .collect();
         }
+        if t.kind == TokenKind::Word {
+            add_vu_variants(text, &mut cands);
+        }
         if !cands.is_empty() {
             out.push((i + 1, cands));
         }
@@ -451,13 +462,18 @@ impl ReadingGenerator {
         out
     }
 
-    /// Pronunciation-dictionary readings of a whole ASCII word.
-    fn phoneme_candidates(&self, word: &str, base: f32) -> Vec<Cand> {
+    /// Pronunciation-dictionary readings of a whole ASCII word. In verb position the verb
+    /// form of a noun / verb pair that differs only in a final S / Z comes first (`use`).
+    fn phoneme_candidates(&self, word: &str, base: f32, verb: bool) -> Vec<Cand> {
         let Some(dict) = self.phoneme_dict() else {
             return Vec::new();
         };
         let lower = word.to_ascii_lowercase();
-        dict.lookup(&lower)
+        let mut prons = dict.lookup(&lower);
+        if verb {
+            prefer_verb_form(&mut prons);
+        }
+        prons
             .iter()
             .enumerate()
             .filter_map(|(k, p)| {
@@ -467,8 +483,9 @@ impl ReadingGenerator {
             .collect()
     }
 
-    /// Non-lexicon readings of one ASCII-letter token.
-    fn word_candidates(&self, w: &str) -> Vec<Cand> {
+    /// Non-lexicon readings of one ASCII-letter token. `verb`: the token is in verb
+    /// position (first piece of a lowerCamelCase identifier).
+    fn word_candidates(&self, w: &str, verb: bool) -> Vec<Cand> {
         let m = self.methods;
         let len = w.len();
         let lower = w.to_ascii_lowercase();
@@ -502,7 +519,7 @@ impl ReadingGenerator {
         let known_english = dict.is_some_and(|d| !d.lookup(&lower).is_empty());
         if m.phoneme {
             let base = if acronym { 0.4 } else { 0.6 };
-            out.extend(self.phoneme_candidates(&lower, base));
+            out.extend(self.phoneme_candidates(&lower, base, verb));
             if !known_english && len >= 5 {
                 out.extend(self.compound_candidates(&lower));
             }
@@ -530,6 +547,7 @@ impl ReadingGenerator {
         let Some(dict) = self.phoneme_dict() else {
             return Vec::new();
         };
+        let mut out = Vec::new();
         let known = |p: &str| -> Option<String> {
             if self.methods.lexicon {
                 if let Some((rs, _)) = self.lexicon.get(p) {
@@ -539,11 +557,77 @@ impl ReadingGenerator {
             let pron = dict.lookup(p);
             arpabet::arpabet_to_kana(pron.first()?, Some(p))
         };
-        derive::derive(lower, dict, &known)
-            .into_iter()
-            .map(|d| Cand::new(d.kana, Method::PhonemeCompound, d.score))
-            .collect()
+        if self.methods.spelling {
+            if let Some(k) = derive::spelled_prefix(lower, &known) {
+                out.push(Cand::new(k, Method::PhonemeCompound, 0.5));
+            }
+        }
+        out.extend(
+            derive::derive(lower, dict, &known)
+                .into_iter()
+                .map(|d| Cand::new(d.kana, Method::PhonemeCompound, d.score)),
+        );
+        out
     }
+}
+
+/// Confidence factor of a ゔ variant relative to the ば-row reading it was made from.
+const VU_FACTOR: f32 = 0.9;
+
+/// Swap pronunciations so that the verb form comes first when the first two differ only
+/// in a final S (noun) / Z (verb), as CMUdict lists `use`, `close`, `excuse`.
+fn prefer_verb_form(prons: &mut [&str]) {
+    if let [a, b, ..] = prons {
+        if let (Some((ha, "S")), Some((hb, "Z"))) = (a.rsplit_once(' '), b.rsplit_once(' ')) {
+            if ha == hb {
+                prons.swap(0, 1);
+            }
+        }
+    }
+}
+
+/// The ゔ form of a reading whose ば-row kana come from `v` (ば→ゔぁ, び→ゔぃ, べ→ゔぇ,
+/// ぼ→ゔぉ). ぶ (a lone v, `native`) and び + small kana (`view` びゅー) are kept.
+fn to_vu(kana: &str) -> Option<String> {
+    let chars: Vec<char> = kana.chars().collect();
+    let mut out = String::with_capacity(kana.len() + 6);
+    let mut changed = false;
+    for (k, &ch) in chars.iter().enumerate() {
+        let small_next = chars
+            .get(k + 1)
+            .is_some_and(|n| matches!(n, 'ゃ' | 'ゅ' | 'ょ' | 'ぃ' | 'ぇ'));
+        let vu = match ch {
+            'ば' => Some("ゔぁ"),
+            'び' if !small_next => Some("ゔぃ"),
+            'べ' => Some("ゔぇ"),
+            'ぼ' => Some("ゔぉ"),
+            _ => None,
+        };
+        match vu {
+            Some(v) => {
+                out.push_str(v);
+                changed = true;
+            }
+            None => out.push(ch),
+        }
+    }
+    changed.then_some(out)
+}
+
+/// Add ゔ variants (lower confidence) for a span written with `v` and without `b`, so that
+/// both ば-row and ゔ input (`vi` → ゔぃ) find the word. Spelled letters and user
+/// overrides are left as they are.
+fn add_vu_variants(text: &str, cands: &mut Vec<Cand>) {
+    let has = |c: u8| text.bytes().any(|b| b.eq_ignore_ascii_case(&c));
+    if !has(b'v') || has(b'b') {
+        return;
+    }
+    let extra: Vec<Cand> = cands
+        .iter()
+        .filter(|c| !matches!(c.method, Method::Spelling | Method::User))
+        .filter_map(|c| to_vu(&c.kana).map(|k| Cand::new(k, c.method, c.confidence * VU_FACTOR)))
+        .collect();
+    cands.extend(extra);
 }
 
 /// Readings of a symbol token.

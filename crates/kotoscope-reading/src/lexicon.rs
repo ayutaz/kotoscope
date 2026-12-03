@@ -140,4 +140,39 @@ mod tests {
         ]);
         assert_eq!(lex.get("GIF").unwrap().0, ["じふ", "ぎふ"]);
     }
+
+    fn builtin() -> Lexicon {
+        Lexicon::parse_tsv(include_str!("../data/lexicon.tsv")).0
+    }
+
+    /// -er / -or / -ar loanwords list the form with the final ー first.
+    #[test]
+    fn builtin_agent_nouns_list_the_long_vowel_first() {
+        for (surface, rs) in builtin().pairs() {
+            let lower = surface.to_ascii_lowercase();
+            if !(lower.ends_with("er") || lower.ends_with("or") || lower.ends_with("ar")) {
+                continue;
+            }
+            for (k, r) in rs.iter().enumerate() {
+                let long = format!("{r}ー");
+                if let Some(j) = rs.iter().position(|x| *x == long) {
+                    assert!(j < k, "{surface}: {rs:?}");
+                }
+            }
+        }
+    }
+
+    /// A letter J spelled じぇー is preceded by the same reading with じぇい.
+    #[test]
+    fn builtin_letter_j_lists_jei_first() {
+        for (surface, rs) in builtin().pairs() {
+            for (k, r) in rs.iter().enumerate() {
+                if r.contains("じぇー") {
+                    let jei = r.replace("じぇー", "じぇい");
+                    let j = rs.iter().position(|x| *x == jei);
+                    assert!(j.is_some_and(|j| j < k), "{surface}: {rs:?}");
+                }
+            }
+        }
+    }
 }

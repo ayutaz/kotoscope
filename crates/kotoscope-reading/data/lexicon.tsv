@@ -37,7 +37,7 @@ ad	あど	marketing
 Ada	えいだ	lang
 Adam	あだむ	ai
 AdamW	あだむだぶりゅー	ai
-adapter	あだぷた,あだぷたー	concept
+adapter	あだぷたー,あだぷた	concept
 adidas	あでぃだす	brand
 admin	あどみん	concept
 administrator	あどみにすとれーたー	it
@@ -127,7 +127,7 @@ Apigee	あぴじー	cloud
 APK	えーぴーけー	acronym
 APM	えーぴーえむ	acronym
 Apollo	あぽろ	product
-app	あぷり	it
+app	あっぷ,あぷり	it
 App Engine	あっぷえんじん	cloud
 App Store	あっぷすとあ	service
 AppKit	あっぷきっと	fw
@@ -315,7 +315,7 @@ Broadcom	ぶろーどこむ	company
 brochure	ぶろしゅあ	marketing
 broker	ぶろーかー	concept
 Brother	ぶらざー	company
-browser	ぶらうざ,ぶらうざー	it
+browser	ぶらうざー,ぶらうざ	it
 BS	びーえす	acronym
 BSD	びーえすでぃー	concept
 BtoB	びーとぅーびー	acronym
@@ -326,7 +326,7 @@ bucket	ばけっと	concept
 budget	ばじぇっと	business
 Budweiser	ばどわいざー	brand
 Buffalo	ばっふぁろー	company
-buffer	ばっふぁ,ばっふぁー	concept
+buffer	ばっふぁー,ばっふぁ	concept
 bug	ばぐ	concept
 build	びるど	concept
 Bun	ばん	tool
@@ -481,7 +481,7 @@ CloudFront	くらうどふろんと	cloud
 CloudSign	くらうどさいん	saas
 CloudWatch	くらうどうぉっち	cloud
 Clubhouse	くらぶはうす	service
-cluster	くらすた,くらすたー	concept
+cluster	くらすたー,くらすた	concept
 CMake	しーめいく	tool
 CMO	しーえむおー	acronym
 CMS	しーえむえす	acronym
@@ -517,7 +517,7 @@ company	かんぱにー	business
 competition	こんぺてぃしょん	business
 competitor	こんぺてぃたー	business
 compile	こんぱいる	concept
-compiler	こんぱいら,こんぱいらー	concept
+compiler	こんぱいらー,こんぱいら	concept
 compliance	こんぷらいあんす	business
 component	こんぽーねんと	concept
 Compose	こんぽーず	fw
@@ -544,7 +544,7 @@ Consul	こんさる	tool
 consultant	こんさるたんと	business
 consulting	こんさるてぃんぐ	business
 contact	こんたくと	business
-container	こんてな,こんてなー	concept
+container	こんてなー,こんてな	concept
 containerd	こんてなーでぃー	infra
 content	こんてんつ	marketing
 Contentful	こんてんとふる	saas
@@ -669,7 +669,7 @@ debug	でばっぐ	concept
 debugger	でばっがー	concept
 decode	でこーど	concept
 decoder	でこーだー	ai
-decorator	でこれーた,でこれーたー	concept
+decorator	でこれーたー,でこれーた	concept
 DeepL	でぃーぷえる	ai
 DeepMind	でぃーぷまいんど	company
 DeepSeek	でぃーぷしーく	ai
@@ -754,7 +754,7 @@ DR	でぃーあーる	acronym
 draft	どらふと	business
 DRAM	でぃーらむ	acronym
 drive	どらいぶ	business
-driver	どらいば,どらいばー	concept
+driver	どらいばー,どらいば	concept
 Drizzle	どりずる	lib
 Dropbox	どろっぷぼっくす	saas
 dropdown	どろっぷだうん	concept
@@ -807,7 +807,7 @@ Ember	えんばー	fw
 emoji	えもじ	concept
 Emotion	えもーしょん	lib
 EMS	いーえむえす	acronym
-emulator	えみゅれーた,えみゅれーたー	concept
+emulator	えみゅれーたー,えみゅれーた	concept
 encapsulation	えんかぷせれーしょん	concept
 encode	えんこーど	concept
 encoder	えんこーだー	ai
@@ -949,7 +949,7 @@ Flutter	ふらったー	fw
 Flux	ふらっくす	tool
 Fly.io	ふらいあいおー	cloud
 flyer	ふらいやー	marketing
-folder	ふぉるだ,ふぉるだー	concept
+folder	ふぉるだー,ふぉるだ	concept
 follow	ふぉろー	business
 follower	ふぉろわー	marketing
 followup	ふぉろーあっぷ	business
@@ -1013,7 +1013,7 @@ gem	じぇむ	tool
 Gemini	じぇみに	ai
 Gemma	じぇま	ai
 generalist	じぇねらりすと	business
-generator	じぇねれーた,じぇねれーたー	concept
+generator	じぇねれーたー,じぇねれーた	concept
 generics	じぇねりくす	concept
 genre	じゃんる	business
 Gensim	じぇんしむ	lib
@@ -1139,7 +1139,7 @@ HCL	えいちしーえる	lang
 HDD	えいちでぃーでぃー	abbr
 HDMI	えいちでぃーえむあい	concept
 head	へっど	business
-header	へっだ,へっだー	concept
+header	へっだー,へっだ	concept
 headline	へっどらいん	marketing
 headset	へっどせっと	it
 health	へるす	business
@@ -1191,7 +1191,7 @@ Hugo	ひゅーご	tool
 Hulu	ふーる	service
 hybrid	はいぶりっど	business
 Hyper-V	はいぱーぶい	product
-hyperparameter	はいぱーぱらめーた,はいぱーぱらめーたー	ai
+hyperparameter	はいぱーぱらめーたー,はいぱーぱらめーた	ai
 hypervisor	はいぱーばいざー	concept
 Hyundai	ひょんだい,ひゅんだい	company
 IaaS	いあーす,あいあーす	abbr
@@ -1300,7 +1300,7 @@ ISV	あいえすぶい	acronym
 IT	あいてぃー	acronym
 item	あいてむ	business
 iteration	いてれーしょん	business
-iterator	いてれーた,いてれーたー	concept
+iterator	いてれーたー,いてれーた	concept
 ITIL	あいてぃる	acronym
 iTunes	あいちゅーんず	product
 Jaeger	いぇーがー,じぇいがー	tool
@@ -1315,8 +1315,8 @@ Javadoc	じゃばどっく	tool
 JavaScript	じゃばすくりぷと	lang
 JAX	じゃっくす	ai
 JAXA	じゃくさ	acronym
-JCB	じぇーしーびー	company
-JDK	じぇーでぃーけー	tool
+JCB	じぇいしーびー,じぇーしーびー	company
+JDK	じぇいでぃーけー,じぇーでぃーけー	tool
 Jekyll	じきる	tool
 Jenkins	じぇんきんす	tool
 Jest	じぇすと	tool
@@ -1335,21 +1335,21 @@ JPEG	じぇいぺぐ	format
 jq	じぇいきゅー	tool
 jQuery	じぇいくえりー,じぇーくえりー	lib
 JR	じぇいあーる	company
-JRE	じぇーあーるいー	tool
-JS	じぇーえす	acronym
+JRE	じぇいあーるいー,じぇーあーるいー	tool
+JS	じぇいえす,じぇーえす	acronym
 js	じぇいえす	lang
 JSDoc	じぇいえすどっく	tool
 JSON	じぇいそん,じぇそん	format
 JSONL	じぇいそんえる	format
-JSX	じぇーえすえっくす	lang
+JSX	じぇいえすえっくす,じぇーえすえっくす	lang
 Julia	じゅりあ	lang
 Juman	じゅまん	lib
 junior	じゅにあ	business
 Jupyter	じゅぴたー	tool
 JupyterLab	じゅぴたーらぼ	tool
 JV	じぇいぶい	acronym
-JVM	じぇーぶいえむ	tool
-JWT	じょっと,じぇーだぶりゅーてぃー,じぇいだぶりゅーてぃー	sec
+JVM	じぇいぶいえむ,じぇーぶいえむ	tool
+JWT	じょっと,じぇいだぶりゅーてぃー,じぇーだぶりゅーてぃー	sec
 k8s	けーえいつ	infra
 Kafka	かふか	tool
 Kaggle	かぐる	product
@@ -1451,7 +1451,7 @@ Lightroom	らいとるーむ	product
 Lightsail	らいとせいる	cloud
 like	らいく	marketing
 limit	りみっと	concept
-limiter	りみった,りみったー	concept
+limiter	りみったー,りみった	concept
 LINE	らいん	service
 LINE WORKS	らいんわーくす	saas
 Linear	りにあ	tool
@@ -1732,7 +1732,7 @@ NFC	えぬえふしー	acronym
 NFS	えぬえふえす	net
 Nginx	えんじんえっくす	infra
 NGO	えぬじーおー	acronym
-ngrok	えぬじぇーろっく,えんぐろっく	tool
+ngrok	えぬじぇいろっく,えぬじぇーろっく,えんぐろっく	tool
 NHK	えぬえいちけー	acronym
 niche	にっち	marketing
 nickname	にっくねーむ	it
@@ -1791,7 +1791,7 @@ OAuth	おーおーす	sec
 object	おぶじぇくと	concept
 Objective-C	おぶじぇくてぃぶしー	lang
 observability	おぶざーばびりてぃ	concept
-observer	おぶざーば,おぶざーばー	concept
+observer	おぶざーばー,おぶざーば	concept
 Obsidian	おぶしでぃあん	product
 OCaml	おきゃむる	lang
 OCI	おーしーあい	cloud
@@ -1806,7 +1806,7 @@ offline	おふらいん	it
 offset	おふせっと	concept
 offshore	おふしょあ	business
 OIDC	おーあいでぃーしー	sec
-OJT	おーじぇーてぃー	acronym
+OJT	おーじぇいてぃー,おーじぇーてぃー	acronym
 OKR	おーけーあーる	concept
 Okta	おくた	product
 OLAP	おーらっぷ	acronym
@@ -1880,7 +1880,7 @@ pandas	ぱんだす	lib
 panel	ぱねる	business
 panic	ぱにっく	concept
 parallelism	ぱられりずむ	concept
-parameter	ぱらめーた,ぱらめーたー	concept
+parameter	ぱらめーたー,ぱらめーた	concept
 Parcel	ぱーせる	tool
 Pardot	ぱるどっと	marketing
 Parquet	ぱーけー,ぱーけっと	format
@@ -1975,7 +1975,7 @@ Podman	ぽっどまん	infra
 Poe	ぽー	ai
 Poetry	ぽえとりー	tool
 point	ぽいんと	marketing
-pointer	ぽいんた,ぽいんたー	concept
+pointer	ぽいんたー,ぽいんた	concept
 Pokémon	ぽけもん	brand
 Polars	ぽーらーず	lib
 policy	ぽりしー	business
@@ -2019,7 +2019,7 @@ preview	ぷれびゅー	concept
 price	ぷらいす	business
 pricing	ぷらいしんぐ	marketing
 Prime Video	ぷらいむびでお	service
-printer	ぷりんた,ぷりんたー	it
+printer	ぷりんたー,ぷりんた	it
 priority	ぷらいおりてぃ	business
 Prisma	ぷりずま	lib
 privacy	ぷらいばしー	it
@@ -2034,7 +2034,7 @@ production	ぷろだくしょん	concept
 productivity	ぷろだくてぃびてぃ	business
 professional	ぷろふぇっしょなる	business
 profile	ぷろふぃーる	it
-profiler	ぷろふぁいら,ぷろふぁいらー	concept
+profiler	ぷろふぁいらー,ぷろふぁいら	concept
 profiling	ぷろふぁいりんぐ	concept
 profit	ぷろふぃっと	business
 program	ぷろぐらむ	it
@@ -2164,7 +2164,7 @@ reduce	りでゅーす	concept
 reducer	りでゅーさー	concept
 redundancy	りだんだんしー	concept
 Redux	りだっくす	lib
-refactor	りふぁくた,りふぁくたー	concept
+refactor	りふぁくたー,りふぁくた	concept
 refactoring	りふぁくたりんぐ	concept
 reference	りふぁれんす	concept
 referral	りふぁらる	business
@@ -2255,7 +2255,7 @@ ROUGE	るーじゅ	ai
 round	らうんど	business
 Route 53	るーとごじゅうさん	cloud
 Route53	るーとふぃふてぃーすりー	cloud
-router	るーた,るーたー	net
+router	るーたー,るーた	net
 routine	るーてぃん	business
 routing	るーてぃんぐ	net
 row	ろう	concept
@@ -2310,10 +2310,10 @@ scalability	すけーらびりてぃ	business
 scale	すけーる	business
 Scale AI	すけーるえーあい	company
 scaling	すけーりんぐ	concept
-scanner	すきゃな,すきゃなー	it
+scanner	すきゃなー,すきゃな	it
 scenario	しなりお	business
 schedule	すけじゅーる	business
-scheduler	すけじゅーら,すけじゅーらー	concept
+scheduler	すけじゅーらー,すけじゅーら	concept
 schema	すきーま	concept
 Scheme	すきーむ	lang
 scheme	すきーむ	business
@@ -2348,7 +2348,7 @@ SEGA	せが	company
 segment	せぐめんと	marketing
 Seiko	せいこー	company
 select	せれくと	concept
-selector	せれくた,せれくたー	concept
+selector	せれくたー,せれくた	concept
 Selenium	せれにうむ	tool
 SEM	えすいーえむ	acronym
 semaphore	せまふぉ	concept
@@ -2367,7 +2367,7 @@ Serde	さーでぃ,せるで	lib
 serialization	しりあらいぜーしょん	concept
 serialize	しりあらいず	concept
 series	しりーず	business
-server	さーば,さーばー	concept
+server	さーばー,さーば	concept
 serverless	さーばーれす	concept
 service	さーびす	concept
 ServiceNow	さーびすなう	saas
@@ -2405,7 +2405,7 @@ SIM	しむ	acronym
 SIMD	しむでぃー	acronym
 similarity	しみらりてぃ	ai
 simulation	しみゅれーしょん	business
-simulator	しみゅれーた,しみゅれーたー	concept
+simulator	しみゅれーたー,しみゅれーた	concept
 Sinatra	しなとら	fw
 singleton	しんぐるとん	concept
 SIP	しっぷ	acronym
@@ -2705,7 +2705,7 @@ Transformer	とらんすふぉーまー	ai
 Transformers	とらんすふぉーまーず	lib
 transition	とらんじしょん	concept
 transpile	とらんすぱいる	concept
-transpiler	とらんすぱいら,とらんすぱいらー	concept
+transpiler	とらんすぱいらー,とらんすぱいら	concept
 Travis	とらびす	tool
 Travis CI	とらびすしーあい	saas
 tree	つりー	concept

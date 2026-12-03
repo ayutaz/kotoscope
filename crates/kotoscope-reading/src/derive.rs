@@ -68,6 +68,36 @@ pub(crate) fn derive(
     out
 }
 
+/// Two-letter consonant clusters that can begin an English word.
+const VALID_ONSETS: &[&str] = &[
+    "bl", "br", "ch", "cl", "cr", "dr", "dw", "fl", "fr", "gh", "gl", "gn", "gr", "kl", "kn", "kr",
+    "ph", "pl", "pn", "pr", "ps", "sc", "sh", "sk", "sl", "sm", "sn", "sp", "st", "sv", "sw", "th",
+    "tr", "tw", "wh", "wr", "zh",
+];
+
+/// An unknown word that starts with a consonant pair no English word starts with, read as
+/// a spelled abbreviation + a known word (`tsconfig` = TS + config, `gcloud` = G + cloud).
+/// The shortest abbreviation (1–3 letters) whose remainder is a known word wins.
+pub(crate) fn spelled_prefix(word: &str, known: &dyn Fn(&str) -> Option<String>) -> Option<String> {
+    let b = word.as_bytes();
+    let cluster = b.iter().take_while(|c| !b"aeiouy".contains(c)).count();
+    if cluster < 2 || !b.iter().all(u8::is_ascii_lowercase) {
+        return None;
+    }
+    if VALID_ONSETS.contains(&&word[..2]) {
+        return None;
+    }
+    (1..=cluster.min(3)).find_map(|k| {
+        let (abbr, rest) = word.split_at(k);
+        if rest.len() < 3 {
+            return None;
+        }
+        let rest_kana = known(rest)?;
+        let spelled = crate::spelling::spell(abbr).into_iter().next()?;
+        Some(format!("{spelled}{rest_kana}"))
+    })
+}
+
 /// Prefixes with their conventional readings.
 const PREFIXES: &[(&str, &str)] = &[
     ("anti", "あんち"),
@@ -98,6 +128,7 @@ const PREFIXES: &[(&str, &str)] = &[
     ("over", "おーばー"),
     ("post", "ぽすと"),
     ("pre", "ぷれ"),
+    ("pre", "ぷり"),
     ("re", "り"),
     ("self", "せるふ"),
     ("semi", "せみ"),
@@ -213,6 +244,21 @@ mod tests {
         assert_eq!(top("debounce"), "でばうんす");
         assert_eq!(top("upsell"), "あっぷせる");
         assert_eq!(top("onboarding"), "おんぼーでぃんぐ");
+    }
+
+    #[test]
+    fn spelled_prefix_needs_an_impossible_onset_and_a_known_rest() {
+        let d = dict();
+        let k = known(&d);
+        assert_eq!(
+            spelled_prefix("tslock", &k).as_deref(),
+            Some("てぃーえすろっく")
+        );
+        assert_eq!(spelled_prefix("gfile", &k).as_deref(), Some("じーふぁいる"));
+        // `sh` can begin an English word; the rest must be known
+        assert_eq!(spelled_prefix("shlock", &k), None);
+        assert_eq!(spelled_prefix("tszzz", &k), None);
+        assert_eq!(spelled_prefix("lock", &k), None);
     }
 
     #[test]
