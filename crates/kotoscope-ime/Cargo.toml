@@ -1,0 +1,21 @@
+[package]
+name = "kotoscope-ime"
+description = "Input state machine (romaji to kana, segments, candidates) shared by the KotoScope native IME front-ends."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kotoscope-core.workspace = true
+kotoscope-protocol.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "handle"
+harness = false

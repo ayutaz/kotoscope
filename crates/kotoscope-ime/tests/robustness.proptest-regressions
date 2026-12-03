@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc b99e33b85f9e5cb5f6511da0a92370b2b65ab59c469b911c9176c0169c89e3e0 # shrinks to s = "a"
+cc d466d975a0b165db036026f3f236f87e6d1644a7b2674228b2fc8066e8be724a # shrinks to evs = []
+cc 47e5cd6f56bb07c2e9bb5d24795bebbf657bb64e546ea6e4ecaaf67a8c63556a # shrinks to evs = [KeyEvent { key: Char('0'), modifiers: Modifiers { shift: false, ctrl: false, alt: false, meta: false } }]
+cc 25cabc0ab880eb29f09d971ffddfadc46e00347f466f7dad1fa134ddab2a7d0f # shrinks to evs = []
