@@ -1,6 +1,6 @@
 //! `kotoscope-server` executable.
 //!
-//! Started at logon from the HKCU Run key, so release builds use the GUI subsystem (no console
+//! Started at logon from the HKLM Run key (install.ps1), so release builds use the GUI subsystem (no console
 //! window). Lifecycle events go to `%LOCALAPPDATA%\KotoScope\logs\server.log`; key events and
 //! text are never logged.
 

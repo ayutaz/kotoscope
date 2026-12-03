@@ -31,7 +31,7 @@ kotoscope-server: per-user KotoScope engine host for the Windows text service
 USAGE:
     kotoscope-server [--help] [--version]
 
-Started at logon (HKCU Run key). Listens on the current user's named pipe
+Started at logon (HKLM Run key, written by install.ps1). Listens on the current user's named pipe
 \\\\.\\pipe\\kotoscope-<user SID>-engine and exits with an error if another server
 already owns it. Lifecycle events are logged to
 %LOCALAPPDATA%\\KotoScope\\logs\\server.log (never key or text content).
