@@ -287,6 +287,53 @@ pub fn evaluate_conversion_with(
     })
 }
 
+/// Merge reports of the same engine evaluated on disjoint parts of a case set (e.g. one run
+/// per project, each with that project's dictionary) into one report with recomputed
+/// summaries. All parts must use identical settings. The merged `case_set_hash` is the
+/// sha256 of the part hashes in order, so two engines merged over the same partition stay
+/// comparable.
+pub fn merge_conversion_reports(
+    engine: &str,
+    parts: Vec<ConversionReport>,
+) -> Result<ConversionReport> {
+    let first = parts
+        .first()
+        .ok_or_else(|| KotoError::invalid_input("no reports to merge"))?;
+    let config = first.config.clone();
+    let fingerprint = first.config_fingerprint.clone();
+    if let Some(bad) = parts.iter().find(|p| p.config_fingerprint != fingerprint) {
+        return Err(KotoError::invalid_input(format!(
+            "cannot merge reports with different settings ({} vs {})",
+            bad.engine, first.engine
+        )));
+    }
+    let hash_input: String = parts
+        .iter()
+        .map(|p| p.case_set_hash.as_str())
+        .collect::<Vec<_>>()
+        .join("\n");
+    let case_set_hash = crate::dataset::sha256_hex(format!("merged:{hash_input}").as_bytes());
+    let results: Vec<ConversionCaseResult> = parts.into_iter().flat_map(|p| p.cases).collect();
+    let all: Vec<&ConversionCaseResult> = results.iter().collect();
+    let overall = summarize(&all, &config);
+    let by_category = summarize_groups(&results, &config, |r| r.category.as_str().to_string());
+    let by_annotation = summarize_groups(&results, &config, |r| r.annotation.clone());
+    let by_project = summarize_groups(&results, &config, |r| {
+        r.project.clone().unwrap_or_else(|| NO_PROJECT.to_string())
+    });
+    Ok(ConversionReport {
+        engine: engine.to_string(),
+        case_set_hash,
+        config,
+        config_fingerprint: fingerprint,
+        overall,
+        by_category,
+        by_project,
+        by_annotation,
+        cases: results,
+    })
+}
+
 fn summarize_groups(
     results: &[ConversionCaseResult],
     config: &ConversionConfig,
@@ -451,6 +498,49 @@ fn keystrokes_for_case(
 mod tests {
     use super::*;
     use crate::eval::test_support::{engine_a, four_cases};
+
+    #[test]
+    fn merged_report_equals_single_run_over_all_cases() {
+        let cases = four_cases();
+        let cfg = ConversionConfig {
+            bootstrap: None,
+            ..ConversionConfig::default()
+        };
+        let whole = evaluate_conversion_with(&cases, &mut engine_a(), &cfg).unwrap();
+        let a = evaluate_conversion_with(&cases[..2], &mut engine_a(), &cfg).unwrap();
+        let b = evaluate_conversion_with(&cases[2..], &mut engine_a(), &cfg).unwrap();
+        let merged = merge_conversion_reports("A", vec![a.clone(), b.clone()]).unwrap();
+        // Same partition merged again (e.g. for another engine) → same hash; different → not.
+        let again = merge_conversion_reports("B", vec![a.clone(), b]).unwrap();
+        assert_eq!(merged.case_set_hash, again.case_set_hash);
+        let other = merge_conversion_reports("A", vec![a]).unwrap();
+        assert_ne!(merged.case_set_hash, other.case_set_hash);
+        assert_eq!(merged.overall.top_k, whole.overall.top_k);
+        assert!(approx(merged.overall.mrr, whole.overall.mrr));
+        assert_eq!(
+            merged.by_category.keys().collect::<Vec<_>>(),
+            whole.by_category.keys().collect::<Vec<_>>()
+        );
+        assert_eq!(merged.cases.len(), 4);
+    }
+
+    #[test]
+    fn merge_rejects_mismatched_configs_and_empty_input() {
+        let cases = four_cases();
+        let c1 = ConversionConfig {
+            bootstrap: None,
+            ..ConversionConfig::default()
+        };
+        let c2 = ConversionConfig {
+            bootstrap: None,
+            max_rank: 5,
+            ..ConversionConfig::default()
+        };
+        let a = evaluate_conversion_with(&cases[..2], &mut engine_a(), &c1).unwrap();
+        let b = evaluate_conversion_with(&cases[2..], &mut engine_a(), &c2).unwrap();
+        assert!(merge_conversion_reports("A", vec![a, b]).is_err());
+        assert!(merge_conversion_reports("A", vec![]).is_err());
+    }
 
     fn approx(a: f64, b: f64) -> bool {
         (a - b).abs() < 1e-9

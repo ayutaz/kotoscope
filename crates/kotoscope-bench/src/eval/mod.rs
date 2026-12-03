@@ -19,9 +19,9 @@ pub use compare::{
     compare_conversion_reports, run_conversion_comparison, ComparisonReport, EngineComparison,
 };
 pub use conversion::{
-    case_set_hash, evaluate_conversion, evaluate_conversion_with, BootstrapConfig,
-    ConversionCaseResult, ConversionConfig, ConversionEngine, ConversionReport, ConversionSummary,
-    KsrCaseResult, KsrSummary,
+    case_set_hash, evaluate_conversion, evaluate_conversion_with, merge_conversion_reports,
+    BootstrapConfig, ConversionCaseResult, ConversionConfig, ConversionEngine, ConversionReport,
+    ConversionSummary, KsrCaseResult, KsrSummary,
 };
 pub use extraction::{evaluate_extraction, ExtractionReport, KindRecall};
 pub use reading::{
