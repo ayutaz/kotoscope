@@ -22,11 +22,17 @@
 4. **Mozc は全 OS でビルドできる。** Bazel（Bazelisk）で Windows（MSI）、macOS（pkg）、Linux、Android ライブラリをビルドでき、公式の GitHub Actions も 4 OS で回っている。
    - コードは BSD-3。同梱の OSS 辞書は IPAdic（NAIST の独自ライセンス）、沖縄辞書（Public Domain）、Google の追加分が混在する。
    - Google日本語入力のシステム辞書・共起データ・読み補正データは OSS 版に含まれない。
-5. **差別化の一部は、既存製品で部分的に実現済み。** 「業務文書・Git からの用語抽出 → プロジェクト別辞書の自動生成」をそのまま実装した製品は、A 群には見当たらなかった。ただし近い機能が 2 つある。
+5. **ATOK の次期版が、KotoScope の中核と正面から重なる。** 次期版には「ATOK辞書ジェネレーター」が入る。
+   - 公式の説明は「ファイルやフォルダーから単語や用例を自動的に抽出し、変換辞書や省入力データに登録」。対象はファイル、フォルダー、RSS / Atom。
+   - ローカル LLM で解析し、未登録語に「より自然な読み」を付ける。
+   - 提供時期は、ATOK for Windows が **2027-02-01**、Mac が 2027 年夏以降（https://www.atok.com/features/）。
+   - 一次情報で確認できなかったこと：Git への対応、プロジェクト単位の辞書の切替、チームでの共有。
+6. **OSS にも近い機能がすでにある。**
    - **Mozkey の「外部辞書」**：Git や業務システムが生成した TSV を、約 3 秒以内に自動で再読み込みし、変換候補に出す。最大 32 ファイル。
    - **azooKey-Desktop の「プロフィールプロンプト」と Tuner 連携**：Tuner は、アクセシビリティ API で画面のテキストを集めて N-gram を学習する。
-   - 自動抽出・読み推定・プロジェクト単位の切替・チーム共有は、確認した範囲ではどの製品にもない。
-6. **商用 3 製品**（Google日本語入力 / Microsoft IME / ATOK）は、いずれもユーザー辞書を持つ。インポートの可否と組織配布の状況は各節を参照。
+   - 次の 4 点を合わせ持つ製品は、確認した範囲ではまだ無い：Git / コードからの抽出、プロジェクトの自動認識と辞書の切替、チームでの共有、OSS かつ複数 OS 対応。
+7. **商用 3 製品**（Google日本語入力 / Microsoft IME / ATOK）は、いずれもユーザー辞書を持つ。
+   - 辞書のインポートは、公式の一次情報で明記を確認できたものが無い。報道、Q&A、Mozc のソースでは「あり」とされている（各節を参照）。
    - Microsoft IME には、グループポリシーや Intune で辞書を配る公式の手段が見つからなかった。
    - 2026-04 に別製品「Copilot Keyboard」が正式公開され、Microsoft IME のユーザー辞書をインポートできる。
 
@@ -36,15 +42,15 @@
 
 | 項目 | Mozc | Google日本語入力 | Microsoft IME | ATOK | azooKey (iOS) | azooKey-Desktop (macOS) | AKKC | Mozkey |
 |---|---|---|---|---|---|---|---|---|
-| 対応OS | Linux / Windows / macOS / Android(lib) | 別節 | Windows 10/11 | 別節 | iOS/iPadOS 17.6+、visionOS 1.3+ | macOS 15 で確認（14/26 は未検証） | iOS16+ / macOS13+ / visionOS1+ / Ubuntu22.04+ | Windows x64/ARM64、macOS Universal |
+| 対応OS | Linux / Windows / macOS / Android(lib) | Windows / macOS | Windows 10/11 | Win11 / macOS14〜27 / iOS / Android | iOS/iPadOS 17.6+、visionOS 1.3+ | macOS 15 で確認（14/26 は未検証） | iOS16+ / macOS13+ / visionOS1+ / Ubuntu22.04+ | Windows x64/ARM64、macOS Universal |
 | ライセンス | BSD-3（辞書は混在） | プロプライエタリ | プロプライエタリ | プロプライエタリ | MIT | MIT | MIT（辞書 Apache-2.0、モデル CC-BY-SA 4.0） | BSD-3（Mozc 由来）＋同梱物は個別 |
 | 言語 | C++ | 不明（非公開） | 不明（非公開） | 不明（非公開） | Swift | Swift | Swift | C++ |
-| 変換エンジン | 統計的（辞書 + 連接コスト） | 不明 | 不明（公式説明なし） | 別節 | AKKC + Zenzai | AKKC + Zenzai | n-gram + Viterbi、Zenzai で補正 | Mozc + Zenz 補正（二層） |
-| ニューラルモデル | なし | 不明 | 不明 | 別節 | zenz（オフライン） | zenz-v3.1-small Q5_K_M（同梱） | zenz 系 GGUF | zenz-v3.2-small Q5_K_M（同梱、CPU 推論） |
-| ライブ変換 | なし（upstream） | 別節 | 不明 | 別節 | あり | あり | （ライブラリ） | あり（遅延付き） |
-| 日英モードレス | なし | 別節 | 不明 | 別節 | Issue #792 で要望中 | Issue #401 で要望中 | 英字 reading の辞書エントリに対応 | 英字表記辞書（IME の切替不要） |
-| 外部連携 | なし | 別節 | Bing のクラウド候補 | 別節 | なし | OpenAI API / Apple Foundation Models（いい感じ変換） | なし | なし（ローカル TSV のみ） |
-| 価格 | 無償（OSS） | 別節 | OS 標準（価格の明記なし） | 別節 | 無料・課金なし | 無償（OSS） | 無償（OSS） | 無償（OSS） |
+| 変換エンジン | 統計的（辞書 + 連接コスト） | 不明（Web 由来の辞書、「もしかして」機能） | 不明（公式説明なし） | ディープコアエンジン（深層学習）。次期版は LLM 採用 | AKKC + Zenzai | AKKC + Zenzai | n-gram + Viterbi、Zenzai で補正 | Mozc + Zenz 補正（二層） |
+| ニューラルモデル | なし | 不明 | 不明 | 詳細不明（辞書作成時に LLM、変換時は使わない） | zenz（オフライン） | zenz-v3.1-small Q5_K_M（同梱） | zenz 系 GGUF | zenz-v3.2-small Q5_K_M（同梱、CPU 推論） |
+| ライブ変換 | なし（upstream） | 不明 | 不明 | 不明（比較表に項目なし） | あり | あり | （ライブラリ） | あり（遅延付き） |
+| 日英モードレス | なし | 不明 | 不明 | 不明（英語推測変換などあり） | Issue #792 で要望中 | Issue #401 で要望中 | 英字 reading の辞書エントリに対応 | 英字表記辞書（IME の切替不要） |
+| 外部連携 | なし | CGI API | Bing のクラウド候補 | ATOK MiRA（生成 AI）、クラウド推測・校正・翻訳 | なし | OpenAI API / Apple Foundation Models（いい感じ変換） | なし | なし（ローカル TSV のみ） |
+| 価格 | 無償（OSS） | 無料 | OS 標準（価格の明記なし） | 660 円 / 月、7,920 円 / 年 | 無料・課金なし | 無償（OSS） | 無償（OSS） | 無償（OSS） |
 | GitHub Stars（2026-12-03） | 3,046 | — | — | — | 824 | 1,125 | 183 | 1,082 |
 
 出典は各節に記載。
@@ -121,7 +127,46 @@
 
 （ATOK と Google日本語入力は別の調査担当がまとめた。下記の出典 URL はその担当が確認したもの。）
 
-<!-- GOOGLE_PLACEHOLDER -->
+【報道】は、公式の一次情報では確認できず、報道やブログでしか裏付けが取れなかった項目を示す。
+
+- **対応OS**：Windows / macOS。
+  - Android / iOS は Gboard、Linux は OSS の Mozc を使うよう案内されている。
+  - 出典：https://www.google.co.jp/ime/
+  - Arm 版 Windows へのネイティブ対応：公式ページでは確認できず「不明」。
+    - 【報道・ブログ】2024-11 時点では、インストールはできても日本語入力ができなかった（https://jetstream.blog/2024/11/13/windows-google-japanese-input-arm-support-provisional/）。
+  - 【報道】Mac 版は 2026-02 に Apple シリコンへ正式対応した（https://pc.watch.impress.co.jp/docs/column/macinfo/2109409.html 、https://www.gizmodo.jp/2026/02/google-japanese-input-for-mac-now-supports-apple-silicon.html）。
+- **ライセンス**：プロプライエタリ。利用規約はインストールページで示される（Mozc の about_branding.md）。
+- **使用言語・アーキテクチャ**：Mozc と同じ系統のコードベース。Mozc は「a subset of Google Japanese Input」（Mozc の README）。
+  - システム辞書・共起データ・読み補正データ・サジェストフィルタは Google の社内データ（about_branding.md）。
+- **変換エンジン・モデル**：AI やディープラーニングを使っているという公式の説明は見つからず「不明」。
+  - 公式の説明は次の 2 つ。
+    - 辞書は Web で使われる用語から作り、自動で更新する（https://www.google.co.jp/ime/）。
+    - 「Google の検索技術を応用した『もしかして』機能」（https://www.google.com/intl/ALL_jp/ime/feature.html）。
+  - モデルサイズ・推論速度・メモリ使用量は「不明」。
+- **ライブ変換・日英モードレス**：「不明」。公式の機能紹介にあるのは、カタカナ語を英単語の正しいスペルに変換する機能だけ（feature.html）。
+- **アプリ別プロファイル・プロジェクト認識・動的辞書**：「不明」（https://support.google.com/ime/japanese/answer/166769?hl=ja に記載なし）。
+- **ユーザー辞書**：あり。「ユーザ独自の辞書を作成することができます」（https://support.google.com/ime/japanese/answer/166765?hl=ja）。
+- **辞書のインポート**：Google 側の公式ヘルプでは確認できなかった。
+  - OSS の Mozc のソースには、MSIME / ATOK / Kotoeri / Gboard 形式のインポーターがある（`src/client/user_dictionary/user_dictionary_importer.h`）。
+  - 【報道】辞書ツールが ATOK とことえりの辞書の読み込みに対応したという記事がある（https://internet.watch.impress.co.jp/docs/news/355796.html）。
+  - 配布版での可否を公式文書で確かめることはできなかったため、「あり（Mozc のソースと報道による）」とするのが妥当。
+- **クラウド同期・チーム辞書**：現在は「不明」。
+  - 【報道】開発版にだけあった同期機能は、2013 年に廃止が発表された（https://forest.watch.impress.co.jp/docs/news/20131111_623062.html）。
+- **外部連携**：開発者向けの CGI API がある（https://www.google.co.jp/ime/cgiapi.html）。生成 AI との連携は「不明」。
+- **音声入力**：デスクトップ版は「不明」。
+- **価格**：無料。
+  - 公式に「無料」と書かれたページは未確認。窓の杜の収録情報でソフト種別が「無料」（https://forest.watch.impress.co.jp/docs/update/library/2137428.html）。
+- **リリース頻度**：公式のリリースノートは見つからなかった。
+  - 【報道】Windows 版の最新の掲載は v3.34.6260.0（窓の杜、2026-09-02）。
+  - Mozc のタグ（3.33 が 2026-03、3.34 が 2026-06、3.35 が 2026-10）と同じ系統の版番号。
+  - 新機能の発表は 2026 年には見当たらない。
+- **主な不具合・不満**
+  - Mozc の Issue #1620：macOS 27 で入力モードが登録されない。
+  - Mozc の Issue #1545：約 4.2 万語のユーザー辞書で DictionaryTool が約 100GB のメモリを消費する（Google日本語入力 v3.33）。
+  - Arm 版 Windows での問題（上記）。
+  - Apple シリコン対応が 2026 年まで遅れた。
+  - Roblox で変換できないという報告（https://support.google.com/gboard/thread/370772954?hl=ja）。
+- **KotoScope が再利用できるもの**：配布版そのものは使えない。再利用できるのは OSS の Mozc（§2）。
 
 ---
 
@@ -178,7 +223,60 @@
 
 ## 5. ATOK
 
-<!-- ATOK_PLACEHOLDER -->
+（ATOK と Google日本語入力は別の調査担当がまとめた。「ATOK辞書ジェネレーター」は https://www.atok.com/features/ を 2026-12-03 に直接確認した。【報道】は、報道でしか裏付けが取れなかった項目を示す。）
+
+- **対応OS**：Windows 11 のみ（x64 / Arm64）、macOS 14〜27（Intel / Apple シリコン）、iOS / iPadOS 16〜27、Android 8.0〜17。iOS と Android は [Professional] 版。
+  - 出典：https://www.atok.com/info/spec.html
+- **価格**：「ATOK Passport [プレミアム]」の 1 本だけ。月間プランは税込 660 円 / 月、年間プランは税込 7,920 円 / 年。
+  - 出典：https://www.atok.com/plan/
+  - 最大 10 台まで使える（https://www.justsystems.com/jp/news/j20261125b.html）。
+  - 【報道】2025-11-25 に、ベーシック（月額 330 円）などを廃止してプレミアムに一本化すると発表された（https://www.watch.impress.co.jp/docs/news/2066336.html 、https://gigazine.net/news/20251126-atok-update/）。
+- **ライセンス・使用言語・モデルサイズ・推論速度・メモリ使用量**：非公開で「不明」。
+- **現行版**：ATOK for Windows（Tech Ver.36）。2026-02-02 に提供が始まり、Arm 版 Windows 11 に対応した。
+  - 出典：https://www.atok.com/features/2026/
+  - 辞書は毎月更新されている（https://www.atok.com/history/）。
+- **変換エンジン（現行）**：「ATOKディープコアエンジン」。公式の説明の引用：
+  - 「人工知能（AI）のディープラーニング技術を採用した」
+  - 「エンジン/辞書作成の際にLLMを利用します。変換時に動的に利用するものではありません」
+  - 出典：https://www.atok.com/info/features/engine.html
+- **変換エンジン（次期）**：「ATOKインテグレーションエンジン」。公式の説明の引用：
+  - 「AI言語モデル(LLM)を取り入れた新変換エンジン」
+  - 「ATOKインテリジェントコア」と「ATOKパーソナライズドコア」を組み合わせた構成。
+  - 提供時期：Windows（Tech Ver.37）が 2027-02-01、Mac は「2027年夏以降」。
+  - 出典：https://www.justsystems.com/jp/news/j20261125b.html 、https://www.atok.com/features/
+- **★ ATOK辞書ジェネレーター（次期版、KotoScope と直接重なる）**
+  - 「ファイルやフォルダーから単語や用例を自動的に抽出し、変換辞書や省入力データに登録することができます」。対象はファイル、フォルダー、RSS / Atom。
+  - 「ローカルAI言語モデル（ローカルLLM）を利用した解析により、抽出する単語の質・量ともに拡充」
+  - 「個人固有の未登録語など抽出された単語に、より自然な読みを付けられるようになりました」
+  - 単語登録には「文書から自動登録」が加わる。
+  - 提供時期：Windows が 2027-02-01、Mac が 2027 年夏以降。対象プランは記載なし。
+  - 出典：https://www.atok.com/features/
+  - 一次情報で確認できなかったこと：Git リポジトリへの対応、プロジェクト単位の辞書の切替、チームでの共有。
+- **ライブ変換・日英モードレス**：「不明」。比較表に「ライブ変換」の項目は無い。
+  - 英語関係の機能は「英語入力モード」「英語推測変換」「スペルチェック」「日本語から英語を入力」「カタカナ表記から英語を入力」。
+  - 出典：https://www.atok.com/info/comparing/windows.html
+- **アプリ別プロファイル**：「不明」（比較表と機能ページに記載なし）。
+- **ユーザー辞書**：あり（https://www.atok.com/features/）。
+- **辞書のインポート**：公式ページでは確認できず「不明」。
+  - 【報道】新規に契約すると辞書がリセットされるため、エクスポートとインポートが必要（https://gigazine.net/news/20251126-atok-update/）。
+- **クラウド同期**：ATOK Sync One。2026-09-02 に提供が始まり、「学習情報、確定履歴、登録した単語を同期」する。サーバー上のデータは 60 日間保持される。
+  - 出典：https://www.atok.com/info/features/cloud.html 、https://www.atok.com/features/2026/
+  - 当初の 2026-06 予定から延期された（https://forest.watch.impress.co.jp/docs/news/2066099.html）。
+- **チーム辞書**：「不明」。同期は自分の端末どうしだけ。法人向けに ATOK Pro と ATOK Medical がある（https://www.atok.com/plan/）が、辞書を共有できるかは未確認。
+- **外部サービス連携**
+  - 生成 AI で文章を書き換える「ATOK MiRA」。Windows は 2026-02-02、Mac / iOS / Android は 2026-06-29 に提供開始。使っているモデルは「不明」。
+  - そのほか、クラウド推測変換、クラウド文章校正、クラウド翻訳変換、クラウド辞典（広辞苑など）。
+  - 出典：https://www.atok.com/features/2026/ 、https://www.atok.com/plan/
+- **専門辞書**：比較表に「専門用語辞書」（人文科学・理工学・法律経済）がある。「ATOKわたしの辞書プラス」でジャンル別の辞書を追加でき、「医学辞書2026 for ATOK」も出ている。
+  - 出典：https://www.atok.com/info/comparing/windows.html 、https://www.atok.com/
+- **音声入力**：「不明」（公式ページに記載なし）。
+- **GitHub Stars**：該当なし。
+- **リリース頻度**：エンジンは年 1 回（2 月）、辞書は毎月更新。
+- **主な不満（報道）**
+  - プランの一本化による実質値上げ（https://www.watch.impress.co.jp/docs/news/2066336.html）。
+  - Sync One の延期（同上）。
+- **KotoScope が再利用できるもの**：なし（プロプライエタリ）。
+  - ただし「文書からローカル LLM で用語と読みを抽出して辞書化する」機能が、2027-02 に Windows 版で提供される予定。**KotoScope の差別化の中核と正面から競合する**。
 
 ---
 
@@ -472,17 +570,21 @@
 
 | KotoScope の差別化要素 | 既存の状況（A 群） |
 |---|---|
-| Git リポジトリや業務文書からの専門用語・読みの**自動抽出** | **未確認**。どの製品の一次情報にも記載がない。 |
+| Git リポジトリや業務文書からの専門用語・読みの**自動抽出** | **ATOK が 2027-02-01（Windows）に提供予定**。「ATOK辞書ジェネレーター」が、ファイル・フォルダー・RSS からローカル LLM で語と読みを抽出する。Git 対応は未確認。OSS には無い。 |
 | プロジェクト別の辞書の**自動生成**と、**プロジェクトの自動切替** | **未確認**。Microsoft IME のアプリ別入力方式は OS の機能で、IME のプロファイルではない。 |
 | 外部ファイル由来の辞書の**動的反映** | **Mozkey が実装済み**（TSV、約 3 秒で反映、Git 連携を想定）。ただし手作りの 2 列 TSV が前提で、品詞・コストは付けられない。 |
 | 利用者のテキストからの個人最適化 | **azooKey-Desktop + Tuner が部分的に実装**（画面テキスト → N-gram）。プロジェクト単位ではない。 |
 | 文脈・プロフィールを条件にした変換 | **zenz-v3 / Zenzai が実装**（profile、左右文脈、topic / style は実験的）。 |
-| チーム辞書・組織配布 | Microsoft IME には公式の配布手段が見当たらない。ATOK と Google は §3・§5 を参照。 |
+| チーム辞書・組織配布 | **未確認**。Microsoft IME は配布手段なし。ATOK Sync One は個人の端末間だけ。Google は同期を 2013 年に廃止（報道）。 |
 | ローカルファースト | Mozkey、azooKey、Zenzai はすべてオフライン推論。差別化の要因としては弱い。 |
 
-- **結論**：「辞書を外部ファイルから動的に反映」と「文脈を条件にした変換」は、既存の OSS ですでに実現されている。
-- KotoScope 固有の価値として残るのは、次の 3 点。
-  1. 抽出：Git / 文書 → 用語 + 読み + 品詞・コストの推定
-  2. プロジェクトの自動認識と辞書の切替
-  3. チームでの共有・配布
+- **結論**：既存製品の状況は次のとおり。
+  - 「外部ファイル辞書の動的反映」は Mozkey が、「文脈を条件にした変換」は Zenzai が、すでに実現している。
+  - 「文書からローカル LLM で用語と読みを抽出して辞書化」は、ATOK が 2027-02 に Windows で提供する予定。
+  - ATOK が先行すると、「文書からの自動辞書化」だけでは差別化にならない。
+- KotoScope 固有の価値として残るのは、次の 4 点。
+  1. Git / コード / チケットなど開発資産に特化した抽出（識別子、英字表記、略語の読み）
+  2. プロジェクトの自動認識と辞書の切替（リポジトリやアプリ単位）
+  3. チームでの共有・配布（辞書を Git で版管理する、組織への配布）
+  4. OSS かつ macOS / Windows 対応（ATOK は有料のプロプライエタリ）
 - 実装では、Mozkey の外部辞書の仕様、または AKKC の `anco dict build`（6 列 TSV）を**出力先の形式**として利用すれば、エンジンを作り直さずに差別化部分へ集中できる。

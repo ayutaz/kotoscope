@@ -1,0 +1,17 @@
+[package]
+name = "kotoscope-protocol"
+description = "Wire protocol shared by KotoScope IME front-ends (TSF, InputMethodKit) and the KotoScope engine (FFI and named pipe)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kotoscope-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
