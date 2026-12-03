@@ -32,8 +32,20 @@ crates/                 Rust ワークスペース（MIT OR Apache-2.0）
   kotoscope-ranking     メモリ上の不変インデックス（Arc 差し替え）、文脈スコアリング
   kotoscope-profiles    職種辞書（engineer/marketing/bizdev）、アプリ分類、文脈→有効層
   kotoscope-export      Mozc/Google日本語入力、Microsoft IME、macOS、ATOK、CSV/JSON/JSONL
-  kotoscope-bench       KotoScope-Bench
+  kotoscope-ime         ローマ字かな変換の状態機械（Composer）、変換エンジンの trait、辞書エンジン
+  kotoscope-protocol    フロントエンド（TSF / IMK）とエンジンの JSON メッセージ、長さ前置きフレーム
+  kotoscope-pipeline    走査 → 抽出 → 読み生成 → 辞書エントリ（scan と benchmark が共有）
+  kotoscope-engine      protocol の Request を処理するエンジン（store + ranking + ime）
+  kotoscope-ffi         macOS 用の C ABI（staticlib）
+  kotoscope-bench       KotoScope-Bench の読み込み・リーク検査・指標・レポート
   kotoscope-cli         `kotoscope` コマンド
+platforms/
+  macos/                InputMethodKit（Swift、SwiftPM）。かな漢字変換は AzooKeyKanaKanjiConverter（ADR-0007）
+  windows/              TSF の TIP（cdylib）とエンジンサーバ（独立ワークスペース）
+apps/desktop/           設定 GUI（Tauri v2、ADR-0008。CLI を --json で呼ぶ）
+integrations/           VS Code 拡張、シェル連携、エージェント連携（context hint）
+datasets/               KotoScope-Bench v0（datasets/README.md がデータカード）。cache/ は git 管理外
+benchmarks/             azookey/（anco による句単位の変換評価ハーネス）
 python/                 研究・データセット・評価ツール（uv で管理）
 docs/
   architecture/         overview.md（構成・プロセス分離）, threat-model.md（STRIDE）
@@ -43,9 +55,17 @@ docs/
   research/             調査結果（競合、ライセンス、辞書形式、読み生成、ネイティブ IME）
 ```
 
-将来追加する予定のもの（**未着手**）: `crates/kotoscope-ffi`（C ABI）、`platforms/windows`（TSF）、`platforms/macos`（InputMethodKit, Swift）、`integrations/vscode`、`integrations/shell`、`apps/desktop`（設定 GUI。技術は未選定）。
+各機能の実際の状態（Implemented / Tested / CI Verified / 実機検証済み）は `docs/development/progress.md` を見てください。ネイティブ IME（platforms/）は実機の入力ソースとしての確認が済んでいません。
 
-各機能の実際の状態は `docs/development/progress.md` を見てください。2026-12-03 時点で中身があるのは `kotoscope-core` と `kotoscope-security` の基本部分だけで、ほかの crate は骨組みです。
+ベンチマーク:
+
+```bash
+scripts/fetch-bench-sources.sh --split dev        # 固定コミットのコードを datasets/cache/code/ へ
+kotoscope benchmark run --split dev               # reading / extraction / terms
+benchmarks/azookey/run.sh ...                     # 句単位の変換（anco）。結果は kotoscope benchmark score で採点
+```
+
+調整には dev split だけを使う。test split は公開する結果のために最後に 1 回だけ評価する（docs/benchmarks/protocol.md）。
 
 ## 3. 設計方針（破らないこと）
 

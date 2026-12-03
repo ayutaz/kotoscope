@@ -23,3 +23,6 @@ node_modules/
 
 # SwiftPM / Xcode metadata
 platforms/macos/.swiftpm/
+
+# Windows build output
+platforms/windows/dist/

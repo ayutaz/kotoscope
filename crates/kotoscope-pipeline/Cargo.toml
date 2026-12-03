@@ -16,6 +16,7 @@ kotoscope-context.workspace = true
 kotoscope-reading.workspace = true
 kotoscope-dictionary.workspace = true
 serde.workspace = true
+flate2 = "1"
 
 [dev-dependencies]
 tempfile.workspace = true

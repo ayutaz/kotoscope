@@ -890,6 +890,7 @@ dependencies = [
  "predicates",
  "serde",
  "serde_json",
+ "sha2",
  "tempfile",
  "toml",
 ]
@@ -935,6 +936,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "kotoscope-engine"
+version = "0.1.0"
+dependencies = [
+ "directories",
+ "kotoscope-core",
+ "kotoscope-dictionary",
+ "kotoscope-ime",
+ "kotoscope-profiles",
+ "kotoscope-protocol",
+ "kotoscope-ranking",
+ "proptest",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "toml",
+]
+
+[[package]]
 name = "kotoscope-export"
 version = "0.1.0"
 dependencies = [
@@ -947,6 +967,18 @@ dependencies = [
  "serde_json",
  "tempfile",
  "unicode-normalization",
+]
+
+[[package]]
+name = "kotoscope-ffi"
+version = "0.1.0"
+dependencies = [
+ "kotoscope-core",
+ "kotoscope-dictionary",
+ "kotoscope-engine",
+ "kotoscope-protocol",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]
@@ -981,6 +1013,7 @@ dependencies = [
 name = "kotoscope-pipeline"
 version = "0.1.0"
 dependencies = [
+ "flate2",
  "kotoscope-context",
  "kotoscope-core",
  "kotoscope-dictionary",

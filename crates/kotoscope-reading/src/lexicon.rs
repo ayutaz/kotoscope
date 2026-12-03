@@ -9,6 +9,8 @@ pub(crate) struct Lexicon {
     readings: Vec<Vec<String>>,
     exact: HashMap<String, usize>,
     folded: HashMap<String, usize>,
+    /// Category note (third TSV column) per entry index, when present.
+    notes: HashMap<usize, String>,
 }
 
 /// How a lexicon lookup matched.
@@ -26,6 +28,7 @@ impl Lexicon {
     pub(crate) fn parse_tsv(text: &str) -> (Self, usize) {
         let mut skipped = 0;
         let mut pairs = Vec::new();
+        let mut notes: Vec<(String, Option<String>)> = Vec::new();
         for line in text.lines() {
             let line = line.trim_end_matches('\r');
             if line.trim().is_empty() || line.starts_with('#') {
@@ -43,9 +46,35 @@ impl Lexicon {
                     Err(_) => skipped += 1,
                 }
             }
+            let note = cols.next().map(str::trim).filter(|n| !n.is_empty());
+            notes.push((surface.trim().to_string(), note.map(str::to_string)));
             pairs.push((surface.trim().to_string(), ok));
         }
-        (Self::from_pairs(pairs), skipped)
+        let mut lex = Self::from_pairs(pairs);
+        for (surface, note) in notes {
+            let (Some(note), Ok(surface)) = (note, normalize_surface(&surface)) else {
+                continue;
+            };
+            if let Some(&i) = lex.exact.get(&surface) {
+                lex.notes.entry(i).or_insert(note);
+            }
+        }
+        (lex, skipped)
+    }
+
+    /// Category note and the lexicon's own spelling of `surface` (exact, then folded match).
+    pub(crate) fn note(&self, surface: &str) -> Option<(&str, &str)> {
+        let i = match self.exact.get(surface) {
+            Some(&i) => i,
+            None => *self.folded.get(&variant_key(surface))?,
+        };
+        let note = self.notes.get(&i)?;
+        let spelling = self
+            .exact
+            .iter()
+            .find(|(_, &j)| j == i)
+            .map(|(s, _)| s.as_str())?;
+        Some((note.as_str(), spelling))
     }
 
     /// Build from (surface, readings) pairs; readings are normalized, invalid ones dropped.

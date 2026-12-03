@@ -6,6 +6,8 @@
 //!
 //! This runs in the CLI / background process, never on the IME typing path.
 
+pub mod loanword;
+
 use kotoscope_context::{extract_terms, ExtractOptions};
 use kotoscope_core::{DictEntry, Layer, ProjectId, Result, Role, Term};
 use kotoscope_dictionary::{FingerprintRecord, GenerationReport, Store};
@@ -31,6 +33,9 @@ pub struct PipelineOptions {
     pub min_reading_confidence: f32,
     /// Maximum readings kept per entry.
     pub max_readings: usize,
+    /// Leave generic English words whose reading is a common katakana loanword (`footer` /
+    /// `ふったー`) to the base IME (see [`loanword`]).
+    pub suppress_loanwords: bool,
 }
 
 impl Default for PipelineOptions {
@@ -42,6 +47,7 @@ impl Default for PipelineOptions {
             role: None,
             min_reading_confidence: 0.05,
             max_readings: 3,
+            suppress_loanwords: true,
         }
     }
 }
@@ -63,6 +69,8 @@ pub struct BuildOutput {
     pub terms: Vec<Term>,
     /// Terms for which no acceptable reading could be generated.
     pub unreadable: Vec<String>,
+    /// Generic words left to the base IME because they shadow a common katakana loanword.
+    pub shadowed: Vec<String>,
     pub documents: usize,
     pub files_indexed: usize,
     pub files_skipped: usize,
@@ -92,10 +100,18 @@ pub fn terms_to_entries(
     layer: &Layer,
     gen: &ReadingGenerator,
     opts: &PipelineOptions,
-) -> (Vec<DictEntry>, Vec<String>) {
+) -> Entries {
     let mut entries = Vec::with_capacity(terms.len());
     let mut unreadable = Vec::new();
+    let mut shadowed = Vec::new();
+    let common = loanword::CommonKatakana::embedded();
+    let is_proper_noun = |s: &str| gen.is_known_proper_noun(s);
     for t in terms {
+        // Defense in depth: the indexer replaces secrets with `[REDACTED]`; the placeholder
+        // must never become a term of its own.
+        if is_redaction_artifact(&t.surface) {
+            continue;
+        }
         let readings: Vec<_> = gen
             .generate(&t.surface)
             .into_iter()
@@ -104,6 +120,12 @@ pub fn terms_to_entries(
             .collect();
         if readings.is_empty() {
             unreadable.push(t.surface.clone());
+            continue;
+        }
+        if opts.suppress_loanwords
+            && loanword::shadows_loanword(&t.surface, t.kind, &readings, common, &is_proper_noun)
+        {
+            shadowed.push(t.surface.clone());
             continue;
         }
         match DictEntry::new(&t.surface, readings, t.kind, layer.clone()) {
@@ -117,7 +139,31 @@ pub fn terms_to_entries(
             Err(_) => unreadable.push(t.surface.clone()),
         }
     }
-    (entries, unreadable)
+    Entries {
+        entries,
+        unreadable,
+        shadowed,
+    }
+}
+
+/// `true` for the redaction placeholder (`[REDACTED]`) or what is left of it after
+/// tokenization (`REDACTED`).
+fn is_redaction_artifact(surface: &str) -> bool {
+    let inner = kotoscope_security::REDACTED
+        .trim_start_matches('[')
+        .trim_end_matches(']');
+    surface.contains(inner)
+}
+
+/// Result of [`terms_to_entries`].
+#[derive(Debug, Clone, Default)]
+pub struct Entries {
+    /// Dictionary entries.
+    pub entries: Vec<DictEntry>,
+    /// Terms without an acceptable reading.
+    pub unreadable: Vec<String>,
+    /// Terms left to the base IME ([`loanword`]).
+    pub shadowed: Vec<String>,
 }
 
 /// Scan `root`, extract terms and build project-layer entries (does not touch any store).
@@ -144,13 +190,18 @@ pub fn build_project_entries(
 
     let t2 = Instant::now();
     let layer = Layer::project(project.as_str());
-    let (entries, unreadable) = terms_to_entries(&extraction.terms, &layer, gen, opts);
+    let Entries {
+        entries,
+        unreadable,
+        shadowed,
+    } = terms_to_entries(&extraction.terms, &layer, gen, opts);
     let reading_ms = ms(t2);
 
     Ok(BuildOutput {
         entries,
         terms: extraction.terms,
         unreadable,
+        shadowed,
         documents: report.documents.len(),
         files_indexed: report.stats.files_indexed,
         files_skipped: report.skipped.len(),

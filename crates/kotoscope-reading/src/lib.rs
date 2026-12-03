@@ -277,6 +277,27 @@ impl ReadingGenerator {
         self.lexicon.get(surface).is_some()
     }
 
+    /// `true` if the built-in lexicon lists `surface` as a proper noun: a product, company,
+    /// service, library, framework, language, OS, database, etc. Categories that mix
+    /// generic vocabulary (`ai`, `format`, `infra`, `sec`, `net`) count only when the
+    /// lexicon spells the entry with a capital. Generic categories (`concept`, `it`,
+    /// `business`, `marketing`, ...) never count. Used to keep proper nouns that happen to
+    /// read like common katakana words (`Rust` / `ラスト`).
+    pub fn is_known_proper_noun(&self, surface: &str) -> bool {
+        const PROPER: &[&str] = &[
+            "tool", "company", "service", "lib", "product", "lang", "cloud", "saas", "fw", "brand",
+            "hardware", "os", "db", "org",
+        ];
+        const MIXED: &[&str] = &["ai", "format", "infra", "sec", "net"];
+        match self.lexicon.note(surface) {
+            Some((note, _)) if PROPER.contains(&note) => true,
+            Some((note, spelling)) if MIXED.contains(&note) => {
+                spelling.chars().next().is_some_and(char::is_uppercase)
+            }
+            _ => false,
+        }
+    }
+
     fn phoneme_dict(&self) -> Option<&PhonemeDict> {
         match &self.phoneme {
             PhonemeChoice::Embedded => PhonemeDict::embedded(),

@@ -62,6 +62,10 @@ fn builds_useful_entries_with_readings_and_no_secrets() {
         !out.entries.iter().any(|e| e.surface.contains("sk-proj")),
         "secret token leaked into dictionary"
     );
+    assert!(
+        !out.entries.iter().any(|e| e.surface.contains("REDACTED")),
+        "redaction placeholder became a dictionary term"
+    );
     for e in &out.entries {
         assert_eq!(e.layer, Layer::project("hoshizora"));
         assert!(!e.readings.is_empty());
@@ -124,4 +128,40 @@ fn incremental_sync_skips_unchanged_and_diffs_changes() {
         entries.iter().any(|e| e.surface == "MeteorShower"),
         "new term not added"
     );
+}
+
+#[test]
+fn generic_words_shadowing_katakana_loanwords_are_left_to_the_base_ime() {
+    let dir = tempfile::tempdir().unwrap();
+    fixture(dir.path());
+    write(
+        dir.path(),
+        "src/fallback.rs",
+        "/// Use the fallback. The fallback is rendered later.\npub fn fallback() {}\n\
+         // fallback fallback fallback\n",
+    );
+    let gen = ReadingGenerator::new();
+    let pid = ProjectId::new("hoshizora").unwrap();
+    let out = build_project_entries(&pid, dir.path(), &PipelineOptions::default(), &gen).unwrap();
+    let surfaces: Vec<&str> = out.entries.iter().map(|e| e.surface.as_str()).collect();
+    assert!(
+        out.terms.iter().any(|t| t.surface == "fallback"),
+        "fixture should extract fallback"
+    );
+    assert!(!surfaces.contains(&"fallback"), "{surfaces:?}");
+    assert!(
+        out.shadowed.iter().any(|s| s == "fallback"),
+        "{:?}",
+        out.shadowed
+    );
+    assert!(surfaces.contains(&"StockLedger"));
+
+    // The filter can be turned off.
+    let opts = PipelineOptions {
+        suppress_loanwords: false,
+        ..PipelineOptions::default()
+    };
+    let out = build_project_entries(&pid, dir.path(), &opts, &gen).unwrap();
+    assert!(out.entries.iter().any(|e| e.surface == "fallback"));
+    assert!(out.shadowed.is_empty());
 }

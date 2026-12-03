@@ -33,6 +33,8 @@ struct ScanView {
     terms: usize,
     entries: usize,
     unreadable: usize,
+    /// Generic words left to the base IME (they shadow a common katakana loanword).
+    left_to_base_ime: usize,
     added: usize,
     updated: usize,
     removed: usize,
@@ -141,6 +143,7 @@ pub fn run(p: &DataPaths, o: OutputOpts, a: ScanArgs) -> Result<()> {
             terms: b.terms.len(),
             entries: b.entries.len(),
             unreadable: b.unreadable.len(),
+            left_to_base_ime: b.shadowed.len(),
             added: 0,
             updated: 0,
             removed: 0,
@@ -190,6 +193,7 @@ pub fn run(p: &DataPaths, o: OutputOpts, a: ScanArgs) -> Result<()> {
             terms: b.map(|b| b.terms.len()).unwrap_or(0),
             entries: stored.iter().filter(|e| e.enabled).count(),
             unreadable: b.map(|b| b.unreadable.len()).unwrap_or(0),
+            left_to_base_ime: b.map(|b| b.shadowed.len()).unwrap_or(0),
             added: g.map(|g| g.added).unwrap_or(0),
             updated: g.map(|g| g.updated).unwrap_or(0),
             removed: g.map(|g| g.removed).unwrap_or(0),
@@ -230,6 +234,12 @@ pub fn run(p: &DataPaths, o: OutputOpts, a: ScanArgs) -> Result<()> {
             s.push_str(&format!(
                 "  {} terms had no reading and were skipped\n",
                 view.unreadable
+            ));
+        }
+        if view.left_to_base_ime > 0 {
+            s.push_str(&format!(
+                "  {} generic words were left to the base IME (common katakana loanwords)\n",
+                view.left_to_base_ime
             ));
         }
         for (i, t) in view.top.iter().enumerate() {
