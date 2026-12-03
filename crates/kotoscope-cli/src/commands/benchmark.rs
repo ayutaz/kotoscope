@@ -12,7 +12,7 @@
 //! evaluated with the azooKey `anco` harness (`benchmarks/azookey/`), using the per-project
 //! dictionaries this command writes to `<output>/dictionaries/`.
 
-use crate::cli::{BenchmarkCmd, BenchmarkRunArgs};
+use crate::cli::{BenchmarkCmd, BenchmarkRunArgs, BenchmarkScoreArgs};
 use crate::output::{emit, OutputOpts};
 use crate::paths::DataPaths;
 use kotoscope_bench::dataset::{load_dataset, Category, ConversionCase, Split, TermGold};
@@ -206,20 +206,225 @@ fn write(path: &Path, text: &str) -> Result<()> {
 }
 
 pub fn run(_p: &DataPaths, o: OutputOpts, cmd: BenchmarkCmd) -> Result<()> {
-    let BenchmarkCmd::Run(a) = cmd;
-    run_bench(o, a)
+    match cmd {
+        BenchmarkCmd::Run(a) => run_bench(o, a),
+        BenchmarkCmd::Score(a) => run_score(o, a),
+    }
+}
+
+fn parse_split(s: &str) -> Result<Split> {
+    match s {
+        "dev" => Ok(Split::Dev),
+        "test" => Ok(Split::Test),
+        s => Err(KotoError::invalid_input(format!(
+            "split must be dev or test, not {s:?}"
+        ))),
+    }
+}
+
+/// Normalized candidate file written by the anco adapter (python/src/kotoscope_tools/anco).
+#[derive(serde::Deserialize)]
+struct CandidateFile {
+    engine: String,
+    condition: String,
+    results: Vec<CandidateRow>,
+}
+
+#[derive(serde::Deserialize)]
+struct CandidateRow {
+    id: String,
+    candidates: Vec<String>,
+}
+
+/// Replays precomputed candidates. The evaluator calls `convert` exactly once per case, in
+/// case order, when KSR is disabled; any other call pattern is recorded as a mismatch and
+/// turns the run into an error instead of silently scoring the wrong candidates.
+struct ReplayEngine {
+    name: String,
+    queue: std::collections::VecDeque<(String, Vec<String>)>,
+    mismatch: Option<String>,
+}
+
+impl ConversionEngine for ReplayEngine {
+    fn name(&self) -> &str {
+        &self.name
+    }
+    fn convert(&mut self, input: &str, _left: Option<&str>) -> Vec<String> {
+        match self.queue.pop_front() {
+            Some((expected_input, c)) if expected_input == input => c,
+            Some((expected_input, _)) => {
+                self.mismatch
+                    .get_or_insert(format!("expected input {expected_input:?}, got {input:?}"));
+                Vec::new()
+            }
+            None => {
+                self.mismatch
+                    .get_or_insert("more conversions than cases".into());
+                Vec::new()
+            }
+        }
+    }
+}
+
+fn run_score(o: OutputOpts, a: BenchmarkScoreArgs) -> Result<()> {
+    let split = parse_split(&a.split)?;
+    let ds = load_dataset(&a.dataset)?;
+    let by_id: BTreeMap<&str, &ConversionCase> =
+        ds.conversion.iter().map(|c| (c.id.as_str(), c)).collect();
+    let mut files = Vec::new();
+    for path in &a.candidates {
+        let text = std::fs::read_to_string(path)?;
+        let f: CandidateFile = serde_json::from_str(&text).map_err(|e| {
+            KotoError::invalid_input(format!("{}: not a candidate file: {e}", path.display()))
+        })?;
+        files.push(f);
+    }
+    // Case set: ids of the first file, in dataset order. Every file must match it exactly.
+    let ids: std::collections::BTreeSet<&str> =
+        files[0].results.iter().map(|r| r.id.as_str()).collect();
+    if ids.is_empty() {
+        return Err(KotoError::invalid_input("candidate file has no results"));
+    }
+    for f in &files[1..] {
+        let other: std::collections::BTreeSet<&str> =
+            f.results.iter().map(|r| r.id.as_str()).collect();
+        if other != ids {
+            return Err(KotoError::invalid_input(format!(
+                "{}/{} covers different cases than {}/{}",
+                f.engine, f.condition, files[0].engine, files[0].condition
+            )));
+        }
+    }
+    let mut cases: Vec<ConversionCase> = Vec::new();
+    for c in &ds.conversion {
+        if ids.contains(c.id.as_str()) {
+            cases.push(c.clone());
+        }
+    }
+    // Ids may carry an `@<project>` suffix (general cases re-run with a project dictionary).
+    for id in &ids {
+        if by_id.contains_key(id) {
+            continue;
+        }
+        let (base, project) = id.rsplit_once('@').ok_or_else(|| {
+            KotoError::invalid_input(format!("case {id:?} is not in the dataset"))
+        })?;
+        let c = by_id.get(base).ok_or_else(|| {
+            KotoError::invalid_input(format!("case {id:?} is not in the dataset"))
+        })?;
+        let mut c = (*c).clone();
+        c.id = (*id).to_string();
+        c.project = Some(project.to_string());
+        cases.push(c);
+    }
+    if let Some(c) = cases.iter().find(|c| c.split != split) {
+        return Err(KotoError::invalid_input(format!(
+            "case {} belongs to the {} split, not {}",
+            c.id,
+            c.split.as_str(),
+            a.split
+        )));
+    }
+    let cfg = ConversionConfig {
+        keystroke_model: None,
+        ..ConversionConfig::default()
+    };
+    let mut env = Environment::detect();
+    env.cpu_model = cpu_model();
+    let mut report = BenchReport::new(
+        env,
+        RunInfo {
+            label: Some(format!("kotoscope benchmark score --split {}", a.split)),
+            git_commit: git_commit(),
+            dataset: Some(DatasetRef::from(&ds.manifest)),
+        },
+    );
+    report.leak_check = Some(check_split_leaks(
+        &ds.terms,
+        &ds.conversion,
+        Some(&ds.manifest),
+    ));
+    let mut reports = Vec::new();
+    for f in files {
+        let mut by_case: BTreeMap<String, Vec<String>> = f
+            .results
+            .into_iter()
+            .map(|r| (r.id, r.candidates))
+            .collect();
+        let queue = cases
+            .iter()
+            .map(|c| (c.input.clone(), by_case.remove(&c.id).unwrap_or_default()))
+            .collect();
+        let mut engine = ReplayEngine {
+            name: format!("{}/{}", f.engine, f.condition),
+            queue,
+            mismatch: None,
+        };
+        let r = evaluate_conversion_with(&cases, &mut engine, &cfg)?;
+        if let Some(m) = engine.mismatch {
+            return Err(KotoError::internal(format!("replay out of order: {m}")));
+        }
+        reports.push(r);
+    }
+    if let Some(base) = &a.baseline {
+        if !reports.iter().any(|r| &r.engine == base) {
+            return Err(KotoError::invalid_input(format!(
+                "baseline {base:?} is not one of the scored engines"
+            )));
+        }
+        if reports.len() > 1 {
+            report.comparison = Some(kotoscope_bench::eval::compare_conversion_reports(
+                &reports, base,
+            )?);
+        }
+    }
+    let output = a.output.clone().unwrap_or_else(|| {
+        PathBuf::from(format!(
+            "benchmarks/results/local/score-{}-{}",
+            a.split,
+            std::process::id()
+        ))
+    });
+    std::fs::create_dir_all(&output)?;
+    for r in &reports {
+        write(
+            &output.join(format!("cases-{}.csv", r.engine.replace('/', "_"))),
+            &conversion_cases_csv(r)?,
+        )?;
+    }
+    let mut headline = BTreeMap::new();
+    for r in &reports {
+        headline.insert(
+            format!("top1[{}]", r.engine),
+            serde_json::json!(r.overall.top_k.get(&1)),
+        );
+        headline.insert(
+            format!("mrr[{}]", r.engine),
+            serde_json::json!(r.overall.mrr),
+        );
+    }
+    report.conversion = reports;
+    write(&output.join("report.json"), &report.to_json()?)?;
+    write(&output.join("report.md"), &report.to_markdown())?;
+    let summary = serde_json::json!({
+        "output": output.display().to_string(),
+        "split": a.split,
+        "cases": cases.len(),
+        "publishable": report.is_publishable(),
+        "headline": headline,
+    });
+    emit(o, &summary, || {
+        let mut s = format!("scored {} cases → {}\n", cases.len(), output.display());
+        for (k, v) in &headline {
+            s.push_str(&format!("  {k:<48} {v}\n"));
+        }
+        s.trim_end().to_string()
+    });
+    Ok(())
 }
 
 fn run_bench(o: OutputOpts, a: BenchmarkRunArgs) -> Result<()> {
-    let split = match a.split.as_str() {
-        "dev" => Split::Dev,
-        "test" => Split::Test,
-        s => {
-            return Err(KotoError::invalid_input(format!(
-                "split must be dev or test, not {s:?}"
-            )))
-        }
-    };
+    let split = parse_split(&a.split)?;
     let suites: Vec<String> = if a.suite.is_empty() {
         ALL_SUITES.iter().map(|s| s.to_string()).collect()
     } else {

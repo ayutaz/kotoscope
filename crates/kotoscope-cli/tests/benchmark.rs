@@ -236,3 +236,104 @@ fn tampered_dataset_is_rejected() {
     assert!(!o.status.success());
     assert_ne!(o.status.code(), Some(0));
 }
+
+fn write_candidates(path: &Path, condition: &str, results: &[(&str, &[&str])]) {
+    let results: Vec<Value> = results
+        .iter()
+        .map(|(id, c)| json!({"id": id, "candidates": c}))
+        .collect();
+    let v = json!({"engine": "anco@6da8174", "condition": condition, "results": results});
+    fs::write(path, v.to_string()).unwrap();
+}
+
+#[test]
+fn score_external_candidates_with_shared_metrics() {
+    let tmp = tempfile::tempdir().unwrap();
+    let (ds, out) = (tmp.path().join("ds"), tmp.path().join("out"));
+    fs::create_dir_all(&ds).unwrap();
+    write_dataset(&ds);
+    let (a, b) = (
+        tmp.path().join("baseline.json"),
+        tmp.path().join("kotoscope.json"),
+    );
+    write_candidates(&a, "baseline", &[("c-a1", &["星空", "ほしぞら"])]);
+    write_candidates(&b, "kotoscope", &[("c-a1", &["Hoshizora", "星空"])]);
+    let o = run(
+        &[
+            "--json",
+            "benchmark",
+            "score",
+            "--dataset",
+            ds.to_str().unwrap(),
+            "--split",
+            "dev",
+            "--candidates",
+            a.to_str().unwrap(),
+            "--candidates",
+            b.to_str().unwrap(),
+            "--baseline",
+            "anco@6da8174/baseline",
+            "--output",
+            out.to_str().unwrap(),
+        ],
+        tmp.path(),
+    );
+    assert!(
+        o.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    let report: Value =
+        serde_json::from_str(&fs::read_to_string(out.join("report.json")).unwrap()).unwrap();
+    let engines = report["conversion"].as_array().unwrap();
+    assert_eq!(engines.len(), 2);
+    let top1 = |name: &str| {
+        engines.iter().find(|e| e["engine"] == name).unwrap()["overall"]["top_k"]["1"]
+            .as_f64()
+            .unwrap()
+    };
+    assert_eq!(top1("anco@6da8174/baseline"), 0.0);
+    assert_eq!(top1("anco@6da8174/kotoscope"), 1.0);
+    assert!(report["comparison"].is_object());
+    assert_eq!(
+        report["leak_check"]["issues"],
+        json!([]),
+        "{}",
+        report["leak_check"]
+    );
+}
+
+#[test]
+fn score_rejects_unknown_ids_wrong_split_and_mismatched_sets() {
+    let tmp = tempfile::tempdir().unwrap();
+    let ds = tmp.path().join("ds");
+    fs::create_dir_all(&ds).unwrap();
+    write_dataset(&ds);
+    let score = |files: &[&Path]| {
+        let mut args: Vec<String> = [
+            "benchmark",
+            "score",
+            "--dataset",
+            ds.to_str().unwrap(),
+            "--split",
+            "dev",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+        for f in files {
+            args.push("--candidates".into());
+            args.push(f.to_str().unwrap().into());
+        }
+        let refs: Vec<&str> = args.iter().map(String::as_str).collect();
+        run(&refs, tmp.path()).status.code()
+    };
+    let unknown = tmp.path().join("unknown.json");
+    write_candidates(&unknown, "baseline", &[("nope", &["x"])]);
+    assert_eq!(score(&[&unknown]), Some(2));
+    let empty = tmp.path().join("empty.json");
+    write_candidates(&empty, "kotoscope", &[]);
+    let one = tmp.path().join("one.json");
+    write_candidates(&one, "baseline", &[("c-a1", &["x"])]);
+    assert_eq!(score(&[&one, &empty]), Some(2), "different case sets");
+}

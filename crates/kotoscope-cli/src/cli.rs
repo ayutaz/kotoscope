@@ -251,6 +251,29 @@ pub enum LearningCmd {
 pub enum BenchmarkCmd {
     /// Run evaluations on a KotoScope-Bench dataset.
     Run(BenchmarkRunArgs),
+    /// Score candidate lists produced by an external engine (e.g. the azooKey anco harness,
+    /// benchmarks/azookey/run.sh) with the same metrics, confidence intervals and tests.
+    Score(BenchmarkScoreArgs),
+}
+
+#[derive(Debug, Args)]
+pub struct BenchmarkScoreArgs {
+    /// Dataset directory containing manifest.json.
+    #[arg(long, default_value = "datasets/kotoscope-bench/v0")]
+    pub dataset: PathBuf,
+    /// Split the candidate files were produced for (every case must belong to it).
+    #[arg(long, default_value = "dev")]
+    pub split: String,
+    /// Normalized candidate files (`{"engine","condition","results":[{"id","candidates"}]}`).
+    /// Repeatable; all files must cover the same case ids.
+    #[arg(long, required = true)]
+    pub candidates: Vec<PathBuf>,
+    /// Engine name (`<engine>/<condition>`) to compare the others against.
+    #[arg(long)]
+    pub baseline: Option<String>,
+    /// Report output directory (report.json, report.md, cases-<engine>.csv).
+    #[arg(short, long)]
+    pub output: Option<PathBuf>,
 }
 
 #[derive(Debug, Args)]
