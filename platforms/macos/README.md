@@ -11,7 +11,7 @@ KotoScope の文脈辞書（Rust エンジン）の候補を統合する（ADR-0
 | ロジック（`KotoScopeIMECore`：protocol の JSON、候補統合、文脈判定、キー変換、変換の状態機械） | Tested（`swift test`、ローカル） |
 | AzooKey アダプタ（`KotoScopeAzooKey`） | Tested（固定コミットの実辞書で結合テスト） |
 | IMK アプリ本体（`KotoScopeIME`）と `.app` の組み立て | Implemented。ビルドと `--self-test`（同梱辞書での変換）まで確認。**実機での入力は未確認** |
-| KotoScope 候補（Rust エンジン） | `crates/kotoscope-ffi` は未作成。C ABI の呼び出しはテスト用スタブで確認しただけ |
+| KotoScope 候補（Rust エンジン、`crates/kotoscope-ffi`） | Tested（`build-ffi.sh` で作った staticlib をリンクして `swift test`。ローカルと CI の macos-ime ジョブで実行）。**実機での入力は未確認** |
 | 署名・公証・配布パッケージ | 未着手（Developer ID が必要） |
 
 ### KotoScope 候補なしで動く構成（既定）
@@ -71,9 +71,8 @@ swift test                  # ユニットテスト + AzooKey の結合テスト
 ### Rust エンジン（KotoScope 候補）をリンクする
 
 ```sh
-# crates/kotoscope-ffi ができたら（統合担当が作成予定）
-cargo build --release -p kotoscope-ffi --target aarch64-apple-darwin
-KOTOSCOPE_FFI_LIB=$PWD/target/aarch64-apple-darwin/release/libkotoscope_ffi.a \
+./platforms/macos/scripts/build-ffi.sh      # universal の libkotoscope_ffi.a を作り、パスを表示する
+KOTOSCOPE_FFI_LIB=$PWD/platforms/macos/build/ffi/libkotoscope_ffi.a \
   ./platforms/macos/scripts/build-app.sh
 ```
 
@@ -233,7 +232,9 @@ OS・アプリ・手順とともに記録する（Real-device Verified）。
   （先頭の文節を確定した後や、Shift+←/→ で範囲を合わせたとき）に候補に出る。
   AzooKey の変換結果そのものに KotoScope の語を混ぜるには、Rust 側に一括取得の要求が要る（下記）。
 
-## Rust FFI 側への要求（`crates/kotoscope-ffi`）
+## Rust FFI 側の仕様（`crates/kotoscope-ffi`）
+
+以下は Swift 側から出した要求で、`crates/kotoscope-ffi` はこれに沿って実装されている（「将来の要望」を除く）。
 
 - `Sources/CKotoScope/include/kotoscope.h` の 5 関数をそのまま公開する staticlib
   （`crate-type = ["staticlib"]`）。`aarch64-apple-darwin` と `x86_64-apple-darwin` を `lipo` で universal に。
