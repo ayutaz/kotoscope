@@ -1,0 +1,27 @@
+[package]
+name = "kotoscope-win-ipc"
+description = "Named-pipe transport between the KotoScope TSF text service and kotoscope-server (pipe naming, security descriptor, client session)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kotoscope-protocol.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+kotoscope-core.workspace = true

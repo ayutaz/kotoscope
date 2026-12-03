@@ -1,0 +1,33 @@
+[package]
+name = "kotoscope-server"
+description = "Per-user KotoScope engine host for the Windows TSF text service (named pipe server)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "kotoscope-server"
+path = "src/main.rs"
+
+[dependencies]
+kotoscope-core.workspace = true
+kotoscope-protocol.workspace = true
+kotoscope-win-ipc.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+] }

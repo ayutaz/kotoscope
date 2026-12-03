@@ -1,0 +1,38 @@
+[package]
+name = "kotoscope-tip"
+description = "KotoScope TSF text input processor (thin in-process COM DLL; conversion runs in kotoscope-server)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "kotoscope_tip"
+# cdylib = the TSF DLL; rlib so the platform-independent logic is unit-testable on any OS.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+kotoscope-core.workspace = true
+kotoscope-protocol.workspace = true
+kotoscope-win-ipc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-core.workspace = true
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_SystemServices",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_TextServices",
+    "Win32_UI_WindowsAndMessaging",
+] }

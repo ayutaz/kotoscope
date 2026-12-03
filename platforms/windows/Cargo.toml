@@ -1,0 +1,29 @@
+# Windows IME (TSF) for KotoScope.
+#
+# This is an independent workspace (not a member of the root workspace) because it only builds
+# on Windows targets and pulls in the `windows` crate. Shared crates are referenced by path.
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kotoscope/kotoscope"
+authors = ["KotoScope contributors"]
+
+[workspace.dependencies]
+kotoscope-core = { path = "../../crates/kotoscope-core" }
+kotoscope-protocol = { path = "../../crates/kotoscope-protocol" }
+kotoscope-win-ipc = { path = "crates/kotoscope-win-ipc" }
+windows = "0.62"
+windows-core = "0.62"
+thiserror = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+# The TIP is loaded into every application process: never unwind across the COM boundary.
+panic = "abort"
