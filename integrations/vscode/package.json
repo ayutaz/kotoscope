@@ -76,7 +76,7 @@
     "package": "npx --yes @vscode/vsce package"
   },
   "devDependencies": {
-    "@types/node": "^20.19.0",
+    "@types/node": "^26.6.11",
     "@types/vscode": "~1.90.0",
     "typescript": "~5.9.3"
   }
