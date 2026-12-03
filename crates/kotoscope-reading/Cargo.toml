@@ -7,10 +7,23 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
+include = ["src/**", "data/**", "benches/**", "examples/**", "tests/**", "scripts/**", "Cargo.toml", "README.md", "NOTICE"]
+
+[features]
+default = ["embedded-cmudict"]
+## Embed the CMUdict-derived pronunciation data (~0.85 MB compressed) in the binary.
+embedded-cmudict = ["dep:flate2"]
 
 [dependencies]
 kotoscope-core.workspace = true
+unicode-normalization.workspace = true
+flate2 = { version = "1", optional = true }
 
 [dev-dependencies]
 proptest.workspace = true
 tempfile.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "generate"
+harness = false
