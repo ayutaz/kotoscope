@@ -271,7 +271,7 @@ pub struct BenchmarkScoreArgs {
     /// Engine name (`<engine>/<condition>`) to compare the others against.
     #[arg(long)]
     pub baseline: Option<String>,
-    /// Report output directory (report.json, report.md, cases-<engine>.csv).
+    /// Report output directory (report.json, report.md, `cases-<engine>.csv`).
     #[arg(short, long)]
     pub output: Option<PathBuf>,
 }
@@ -291,7 +291,7 @@ pub struct BenchmarkRunArgs {
     /// scripts/fetch-bench-sources.sh).
     #[arg(long)]
     pub sources: Option<PathBuf>,
-    /// Report output directory (report.json, report.md, cases-<engine>.csv, dictionaries/).
+    /// Report output directory (report.json, report.md, `cases-<engine>.csv`, dictionaries/).
     #[arg(short, long)]
     pub output: Option<PathBuf>,
 }
