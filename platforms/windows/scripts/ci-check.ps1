@@ -116,8 +116,15 @@ try {
         Write-Host 'register OK'
 
         Invoke-Checked $regsvr @('/u', '/s', $dll)
-        foreach ($k in @("$classes\$Clsid", $tipKey)) {
-            if (Test-Path $k) { throw "unregistration left $k behind" }
+        $left = @(@("$classes\$Clsid", $tipKey) | Where-Object { Test-Path $_ })
+        if ($left.Count -gt 0) {
+            # Show what is left (values and subkeys) so that the cause can be found from the log.
+            foreach ($k in $left) {
+                Write-Host "--- left behind: $k"
+                Get-Item -Path $k | Format-List | Out-String | Write-Host
+                Get-ChildItem -Path $k -Recurse -ErrorAction SilentlyContinue | Format-List | Out-String | Write-Host
+            }
+            throw "unregistration left $($left -join ', ') behind"
         }
         Write-Host 'unregister OK (no registry leftovers)'
     }

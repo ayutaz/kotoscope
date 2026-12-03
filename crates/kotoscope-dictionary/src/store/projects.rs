@@ -56,13 +56,24 @@ fn list(conn: &Connection) -> Result<Vec<ProjectRecord>> {
 
 /// Strip trailing path separators (`/` and `\`).
 fn trim_root(root: &str) -> &str {
-    root.trim_end_matches(['/', '\\'])
+    strip_verbatim(root).trim_end_matches(['/', '\\'])
+}
+
+/// Drop the Windows verbatim prefix (`\\?\C:\...`, what `std::fs::canonicalize` returns there),
+/// so that a root stored in either form matches a path in either form. `\\?\UNC\...` is kept:
+/// it is not the same string as the `\\server\share` form without further rewriting.
+fn strip_verbatim(p: &str) -> &str {
+    match p.strip_prefix(r"\\?\") {
+        Some(rest) if !rest.starts_with("UNC\\") => rest,
+        _ => p,
+    }
 }
 
 /// `true` if `path` is `root` or inside it, respecting separator boundaries:
 /// `/a/bc` is not inside `/a/b`. A root of `/` contains every absolute path.
 pub(crate) fn root_contains(root: &str, path: &str) -> bool {
     let root = trim_root(root);
+    let path = strip_verbatim(path);
     if root.is_empty() {
         return path.starts_with(['/', '\\']);
     }
@@ -278,6 +289,22 @@ mod tests {
         assert!(root_contains("/", "/x"));
         assert!(!root_contains("/", "relative"));
         assert!(root_contains(r"C:\p", r"C:\p\x"));
+    }
+
+    /// `std::fs::canonicalize` returns `\\?\C:\...` on Windows; the CLI and the engine store and
+    /// look up the form without it. Either form must match the other.
+    #[test]
+    fn windows_verbatim_prefix_matches_the_plain_form() {
+        assert!(root_contains(r"\\?\C:\repos\beta", r"C:\repos\beta"));
+        assert!(root_contains(r"C:\repos\beta", r"\\?\C:\repos\beta\src"));
+        assert!(root_contains(
+            r"\\?\C:\repos\beta\",
+            r"\\?\C:\repos\beta\src"
+        ));
+        assert!(!root_contains(r"\\?\C:\repos\beta", r"C:\repos\betamax"));
+        // UNC paths keep their verbatim form (rewriting them is not a prefix strip).
+        assert!(!root_contains(r"\\?\UNC\srv\share", r"UNC\srv\share"));
+        assert_eq!(trim_root(r"\\?\C:\repos\"), r"C:\repos");
     }
 
     #[test]
