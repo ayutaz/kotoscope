@@ -50,7 +50,7 @@ csv = "1"
 proptest = "1"
 insta = { version = "1", features = ["json", "yaml"] }
 tempfile = "3"
-criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 assert_cmd = "2"
 predicates = "3"
 
