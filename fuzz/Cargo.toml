@@ -1,0 +1,54 @@
+[package]
+name = "kotoscope-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+kotoscope-core = { path = "../crates/kotoscope-core" }
+kotoscope-security = { path = "../crates/kotoscope-security" }
+
+# Keep this crate out of the root workspace: it needs nightly + cargo-fuzz and must never
+# affect `cargo build` / `cargo test` at the repository root.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "normalize_reading"
+path = "fuzz_targets/normalize_reading.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "normalize_surface"
+path = "fuzz_targets/normalize_surface.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "redact_secrets"
+path = "fuzz_targets/redact_secrets.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "looks_like_secret"
+path = "fuzz_targets/looks_like_secret.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "is_secret_path"
+path = "fuzz_targets/is_secret_path.rs"
+test = false
+doc = false
+bench = false

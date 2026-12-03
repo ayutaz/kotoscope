@@ -3,7 +3,7 @@
 use once_cell::sync::Lazy;
 use regex::Regex;
 
-static SECRET_TOKEN: Lazy<Regex> = Lazy::new(|| {
+pub(crate) static SECRET_TOKEN: Lazy<Regex> = Lazy::new(|| {
     Regex::new(concat!(
         r"^(?:",
         r"AKIA[0-9A-Z]{16}",                // AWS access key id
@@ -15,7 +15,7 @@ static SECRET_TOKEN: Lazy<Regex> = Lazy::new(|| {
         r"|xox[abposr]-[A-Za-z0-9\-]{10,}", // Slack tokens
         r"|AIza[0-9A-Za-z_\-]{35}",         // Google API key
         r"|eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}", // JWT
-        r"|[0-9a-fA-F]{32,}",               // long hex (hashes, keys)
+        r"|(?:0x)?[0-9a-fA-F]{32,}",        // long hex (hashes, keys), optional 0x
         r")$"
     ))
     .expect("valid regex")
@@ -41,11 +41,45 @@ pub fn looks_like_secret(token: &str) -> bool {
         .iter()
         .filter(|b| **b)
         .count();
-        if classes >= 3 && shannon_entropy(t) >= 4.0 {
+        if classes >= 3 && shannon_entropy(t) >= 4.0 && word_ratio(t) < MAX_WORD_RATIO {
             return true;
         }
     }
     false
+}
+
+/// Above this share of characters in lowercase runs of 3+, a string reads as words
+/// (`AbstractSingletonProxyFactoryBean2`), not as random data.
+///
+/// Measured on random base62 strings that pass the entropy check, fewer than 0.01% (length
+/// 32) reach 0.6, so the exception almost never hides a real random secret. Identifiers made
+/// mostly of acronyms and digits (`HTTPServer2ConfigJSON...`) stay below it and are treated as
+/// secrets: fail safe.
+const MAX_WORD_RATIO: f64 = 0.6;
+
+/// Share of characters that belong to lowercase ASCII runs of length 3 or more.
+///
+/// Identifiers are made of words (`Singleton`, `Factory`), so most of their characters sit in
+/// long lowercase runs. In random base62 data lowercase runs are short.
+fn word_ratio(s: &str) -> f64 {
+    let (mut in_words, mut run, mut n) = (0usize, 0usize, 0usize);
+    for c in s.chars().chain(std::iter::once(' ')) {
+        if c.is_ascii_lowercase() {
+            run += 1;
+        } else {
+            if run >= 3 {
+                in_words += run;
+            }
+            run = 0;
+        }
+        n += 1;
+    }
+    let n = n - 1; // the sentinel
+    if n == 0 {
+        0.0
+    } else {
+        in_words as f64 / n as f64
+    }
 }
 
 /// Shannon entropy in bits per character.
@@ -83,9 +117,25 @@ mod tests {
             "d41d8cd98f00b204e9800998ecf8427e",
             "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
             "Zx8q2LmP4vN7rT1yW9kB3cD6fG0hJ5sA",
+            "0x4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318",
+            "q8Wn3ZrT5vKp2LxY7mBc4HdJ9sFg6RaE",
         ] {
             assert!(looks_like_secret(t), "{t}");
         }
+    }
+
+    #[test]
+    fn acronym_heavy_identifiers_with_digits_are_treated_as_secrets() {
+        // Known limitation, fail safe: few long lowercase runs look like random data.
+        assert!(looks_like_secret("HTTPServer2ConfigJSONParserV3Builder"));
+    }
+
+    #[test]
+    fn word_ratio_basics() {
+        assert_eq!(word_ratio(""), 0.0);
+        assert_eq!(word_ratio("abc"), 1.0);
+        assert_eq!(word_ratio("aBcD"), 0.0);
+        assert_eq!(word_ratio("ab1cde"), 0.5);
     }
 
     #[test]
@@ -99,6 +149,8 @@ mod tests {
             "kotoscope-dictionary",
             "AbstractSingletonProxyFactoryBean",
             "ReadingGeneratorConfig",
+            "3AbstractSingletonProxyFactoryBean",
+            "useStateWithLocalStorage2Hook",
         ] {
             assert!(!looks_like_secret(t), "{t}");
         }

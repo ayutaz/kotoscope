@@ -1,0 +1,13 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 13b779f001fe6a8c4951ce9f81793f6fe6048cca6368fadceaec0528e22b6c7d # shrinks to s = ""
+cc b1c0ccd0c041a1513b8246451f8d3045d5fbaa3d5a2fd2a30b9fa2a037e4ab14 # shrinks to s = ""
+cc 282b1467e3001e605f0e295bc9623a26dfca8b09e2c9688c8ae9af57a580f31e # shrinks to s = ""
+cc f50f035afa702ab3f9bb2ff41962e6f9699f61c44b291b823d44da79129b004b # shrinks to s = "", token = "AKIAA0A0A0A0AA0000AA", key = "password"
+cc 0619d4c5b2cb9fdf9dd4f919b28ad36c269682fab5969b0f46d4771c80deecfb # shrinks to b = []
+cc 58d91ed88271acf961c2a5d794a7674383b9e746c9bf19b1a17b704371772024 # shrinks to token = "AKIA0AA0AAA00AA0AAA0", prefix = "", suffix = "", s1 = " ", s2 = " "
+cc fb37a0e3e867a609ddc11a6d972b673f33e1a1d2b32712454ea243aa59f03e8d # shrinks to s = "PostgreSQL2026-12-03README.md "

@@ -5,10 +5,15 @@ use std::path::{Component, Path};
 /// Why a path is considered secret-bearing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SecretPathReason {
+    /// `.env`, `.env.*` or `*.env` files.
     EnvFile,
+    /// Private keys and key-like files (`.pem`, `.key`, `.p12`, ...).
     PrivateKey,
+    /// Credential files (`credentials.json`, `.netrc`, `id_rsa`, service accounts, ...).
     Credentials,
+    /// Inside a directory that holds secrets (`.ssh`, `.gnupg`, `.aws`, ...).
     SecretDirectory,
+    /// Keystores and password databases (`.jks`, `.kdbx`, ...).
     Keystore,
 }
 
