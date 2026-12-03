@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ce6172a904e407875be5a1d52405479e36b3b392bf3fd652bc06c99efb411790 # shrinks to entries = [], ctx = ActiveContext { project: None, app: None, role: None, document: None, sensitivity: Normal }, q = "あ"
+cc bb3b732801e16da94f1b4bc92e80ea6cfaf68f8e386298419f91b2b7884e1783 # shrinks to entries = [], q = "あ", mode = Exact, app = None
+cc 7f7690d90ce93ba338deb9a6e77455e23db543a6c21a0944e3c0d3a313f0f5c0 # shrinks to entries = [], ctx = ActiveContext { project: None, app: None, role: None, document: None, sensitivity: Normal }, q = "あ", mode = Exact, limit = 0, learned = []
