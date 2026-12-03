@@ -1,6 +1,6 @@
 # ADR-0006: ライセンスを `MIT OR Apache-2.0` にする
 
-- 状態: Proposed（依存するエンジン・辞書・モデルのライセンス調査の結果待ち）
+- 状態: Accepted（2026-12-03、`docs/research/license-analysis.md` の完成を受けて）
 - 日付: 2026-12-03
 
 ## 背景
@@ -46,3 +46,19 @@ Rust のエコシステムでは `MIT OR Apache-2.0` のデュアルライセン
 - `docs/research/license-analysis.md`（作成中）
 - [ADR-0001](0001-rust-core-workspace.md)
 - `docs/business/business-model.md`
+
+
+## 承認時の追記（2026-12-03）
+
+`docs/research/license-analysis.md` の結論に基づき Accepted とする。あわせて次を守る。
+
+- 同梱してよい: Mozc OSS 辞書・IPAdic（NAIST/ICOT の表示を全複製に含める）、UniDic（BSD を選択）、
+  SudachiDict（Apache-2.0 ＋ UniDic の BSD 表示）、CMUdict（BSD 型）、naist-jdic・OpenJTalk（BSD-3）、
+  Wikidata（CC0）、AzooKeyKanaKanjiConverter（MIT）とその既定辞書（Apache-2.0）。
+- 同梱しない（利用者の明示操作による実行時ダウンロードのみ）: zenz 系モデル（CC BY-SA 4.0）、JMdict（CC BY-SA 4.0）、
+  Wikipedia 由来データ、e2k の重み、音声認識モデル。
+- 使わない: SKK-JISYO 系（GPLv2+）、alkana・bep-eng.dic（GPLv2）、KAKASI・pykakasi（GPL）、
+  GPL/AGPL の競合 IME のコード（Meltype, Sumibi, Espanso, VoiceInk, Asteria 等。設計の参考に留める）。
+- 依存の混入は `deny.toml`（cargo-deny）で検査し、第三者の表示は `THIRD_PARTY_NOTICES.md` にまとめる。
+- KotoScope-Bench の外部データのうち CC BY-SA のもの（AJIMEE-Bench 等）は `datasets/external/` に分離し、
+  元のライセンスを継承して表示する。
