@@ -1,0 +1,9 @@
+{"format": "kotoscope-dictionary", "version": 1}
+{"surface": "Kubernetes", "readings": [{"kana": "くばねてぃす", "source": "handwritten", "confidence": 1.0}, {"kana": "くーべねてぃす", "source": "handwritten", "confidence": 1.0}], "kind": "tool", "layer": "project"}
+{"surface": "Terraform", "readings": [{"kana": "てらふぉーむ", "source": "handwritten", "confidence": 1.0}], "kind": "tool", "layer": "project"}
+{"surface": "HoshizoraGateway", "readings": [{"kana": "ほしぞらげーとうぇい", "source": "handwritten", "confidence": 1.0}], "kind": "product", "layer": "project"}
+{"surface": "冪等性", "readings": [{"kana": "べきとうせい", "source": "handwritten", "confidence": 1.0}], "kind": "term", "layer": "project"}
+{"surface": "PostgreSQL", "readings": [{"kana": "ぽすとぐれす", "source": "handwritten", "confidence": 1.0}, {"kana": "ぽすとぐれすきゅーえる", "source": "handwritten", "confidence": 1.0}], "kind": "tool", "layer": "project"}
+{"surface": "Grafana", "readings": [{"kana": "ぐらふぁな", "source": "handwritten", "confidence": 1.0}], "kind": "tool", "layer": "project"}
+{"surface": "SLO", "readings": [{"kana": "えすえるおー", "source": "handwritten", "confidence": 1.0}], "kind": "term", "layer": "project"}
+{"surface": "GitHub", "readings": [{"kana": "github", "source": "handwritten", "confidence": 1.0}, {"kana": "ぎっとはぶ", "source": "handwritten", "confidence": 1.0}], "kind": "tool", "layer": "project"}

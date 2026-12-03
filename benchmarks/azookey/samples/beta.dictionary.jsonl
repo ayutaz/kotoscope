@@ -1,0 +1,8 @@
+{"format": "kotoscope-dictionary", "version": 1}
+{"surface": "Kotone経費", "readings": [{"kana": "ことねけいひ", "source": "handwritten", "confidence": 1.0}], "kind": "product", "layer": "project"}
+{"surface": "適格請求書", "readings": [{"kana": "てきかくせいきゅうしょ", "source": "handwritten", "confidence": 1.0}], "kind": "term", "layer": "project"}
+{"surface": "源泉徴収", "readings": [{"kana": "げんせんちょうしゅう", "source": "handwritten", "confidence": 1.0}], "kind": "term", "layer": "project"}
+{"surface": "仮払金", "readings": [{"kana": "かりばらいきん", "source": "handwritten", "confidence": 1.0}], "kind": "term", "layer": "project"}
+{"surface": "仕訳", "readings": [{"kana": "しわけ", "source": "handwritten", "confidence": 1.0}], "kind": "term", "layer": "project"}
+{"surface": "電帳法", "readings": [{"kana": "でんちょうほう", "source": "handwritten", "confidence": 1.0}], "kind": "term", "layer": "project"}
+{"surface": "KotonePay", "readings": [{"kana": "ことねぺい", "source": "handwritten", "confidence": 1.0}], "kind": "product", "layer": "project"}
