@@ -1,0 +1,19 @@
+[package]
+name = "kotoscope-security"
+description = "Security policy for KotoScope: path allow/deny rules, secret detection and resource limits."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kotoscope-core.workspace = true
+serde.workspace = true
+regex.workspace = true
+once_cell.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
