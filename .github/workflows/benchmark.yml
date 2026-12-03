@@ -57,14 +57,19 @@ jobs:
           cargo bench --workspace --locked 2>&1 | tee bench-results/cargo-bench.log
           if [ -d target/criterion ]; then cp -R target/criterion bench-results/criterion; fi
 
-      - name: CLI benchmark (kotoscope benchmark run --json)
+      - name: Fetch pinned code repositories (dev split)
+        run: scripts/fetch-bench-sources.sh --split dev
+
+      # Only the dev split runs in CI. The test split is evaluated manually for releases
+      # (docs/benchmarks/protocol.md) so that it is not tuned against.
+      - name: CLI benchmark (kotoscope benchmark run --split dev)
         run: |
           cargo build --release --locked -p kotoscope-cli
-          if target/release/kotoscope benchmark run --help >/dev/null 2>&1; then
-            target/release/kotoscope benchmark run --json > bench-results/cli-benchmark.json
-          else
-            echo "::notice::'kotoscope benchmark run' is not available yet; skipping"
-          fi
+          target/release/kotoscope --json benchmark run \
+            --dataset datasets/kotoscope-bench/v0 --split dev \
+            --sources datasets/cache/code --output bench-results/kotoscope-bench-dev \
+            > bench-results/cli-benchmark.json
+          cat bench-results/kotoscope-bench-dev/report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compare with previous results (regressions > threshold only)
         run: |

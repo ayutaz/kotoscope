@@ -148,6 +148,35 @@ struct RunSummary {
     headline: BTreeMap<String, serde_json::Value>,
 }
 
+/// Script class of a gold surface. Katakana loanwords are already handled by ordinary IMEs,
+/// so results are reported separately from ASCII (code / product) terms.
+fn script_of(surface: &str) -> &'static str {
+    if surface.chars().all(|c| c.is_ascii_graphic() || c == ' ') {
+        "ascii"
+    } else if surface
+        .chars()
+        .all(|c| matches!(c, '\u{30A1}'..='\u{30FA}' | 'ー' | '・'))
+    {
+        "katakana"
+    } else {
+        "other"
+    }
+}
+
+/// `script → (cases, top-1 hits)` for a conversion report.
+fn top1_by_script(r: &ConversionReport) -> BTreeMap<&'static str, (usize, usize)> {
+    let mut m: BTreeMap<&'static str, (usize, usize)> = BTreeMap::new();
+    for c in &r.cases {
+        let Some(first) = c.expected.first() else {
+            continue;
+        };
+        let e = m.entry(script_of(first)).or_default();
+        e.0 += 1;
+        e.1 += usize::from(c.rank == Some(1));
+    }
+    m
+}
+
 fn git_commit() -> Option<String> {
     let out = std::process::Command::new("git")
         .args(["rev-parse", "HEAD"])
@@ -420,6 +449,13 @@ fn run_bench(o: OutputOpts, a: BenchmarkRunArgs) -> Result<()> {
                 format!("terms_mrr[{}]", r.engine),
                 serde_json::json!(r.overall.mrr),
             );
+            for (script, (n, hits)) in top1_by_script(r) {
+                headline.insert(
+                    format!("terms_top1_{script}[{}]", r.engine),
+                    serde_json::json!(hits as f64 / n as f64),
+                );
+                headline.insert(format!("terms_cases_{script}"), serde_json::json!(n));
+            }
             if let Some(l) = &r.overall.latency {
                 headline.insert(
                     format!("lookup_latency[{}]", r.engine),
@@ -459,7 +495,7 @@ fn run_bench(o: OutputOpts, a: BenchmarkRunArgs) -> Result<()> {
         );
         if !summary.projects_missing_sources.is_empty() {
             s.push_str(&format!(
-                "  missing code checkouts (run scripts/fetch-bench-sources.sh): {}\n",
+                "  skipped (no code checkout; run scripts/fetch-bench-sources.sh, or the project has no\n   code repository separate from the documentation the gold terms came from): {}\n",
                 summary.projects_missing_sources.join(", ")
             ));
         }
@@ -469,4 +505,19 @@ fn run_bench(o: OutputOpts, a: BenchmarkRunArgs) -> Result<()> {
         s.trim_end().to_string()
     });
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::script_of;
+
+    #[test]
+    fn classifies_scripts() {
+        assert_eq!(script_of("GitHub Actions"), "ascii");
+        assert_eq!(script_of("getCollection()"), "ascii");
+        assert_eq!(script_of("コンポーネント"), "katakana");
+        assert_eq!(script_of("ヴィジュアル・エディター"), "katakana");
+        assert_eq!(script_of("受注管理"), "other");
+        assert_eq!(script_of("Vueコンポーネント"), "other");
+    }
 }

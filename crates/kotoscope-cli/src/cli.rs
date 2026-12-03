@@ -261,13 +261,14 @@ pub struct BenchmarkRunArgs {
     /// Which split to evaluate.
     #[arg(long, default_value = "dev")]
     pub split: String,
-    /// Suites to run (repeatable): reading, extraction, conversion, latency.
+    /// Suites to run (repeatable): reading, extraction, terms. Default: all.
     #[arg(long)]
     pub suite: Vec<String>,
-    /// Directory with project checkouts used to build dictionaries (default: datasets/cache).
+    /// Directory with project code checkouts (default: datasets/cache/code; see
+    /// scripts/fetch-bench-sources.sh).
     #[arg(long)]
     pub sources: Option<PathBuf>,
-    /// Report output directory (writes report.json, cases.csv, report.md).
+    /// Report output directory (report.json, report.md, cases-<engine>.csv, dictionaries/).
     #[arg(short, long)]
     pub output: Option<PathBuf>,
 }
