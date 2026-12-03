@@ -11,7 +11,21 @@ authors.workspace = true
 [dependencies]
 kotoscope-core.workspace = true
 kotoscope-security.workspace = true
+serde.workspace = true
+ignore.workspace = true
+sha2.workspace = true
+zip.workspace = true
+quick-xml.workspace = true
+# PDF text extraction. MIT (checked with `cargo info pdf-extract`); pure Rust, built on lopdf (MIT).
+pdf-extract = "0.12.1"
 
 [dev-dependencies]
 proptest.workspace = true
 tempfile.workspace = true
+criterion.workspace = true
+# Used only to generate PDF fixtures inside tests. MIT.
+lopdf = { version = "0.42", default-features = false }
+
+[[bench]]
+name = "scan"
+harness = false
