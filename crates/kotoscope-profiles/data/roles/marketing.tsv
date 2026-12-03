@@ -1,0 +1,607 @@
+# KotoScope built-in role dictionary: marketing
+# 形式: surface<TAB>readings(comma)<TAB>kind<TAB>note
+# 外部辞書からの複製ではなく独自作成
+# 読みはひらがな（長音「ー」可）。複数の読みはよく使う順にカンマ区切り。
+
+# ==== 広告・KPI 指標（頭字語） ====
+CV	しーぶい	abbreviation	コンバージョン
+CV数	しーぶいすう	business_term
+CVR	しーぶいあーる	abbreviation	コンバージョン率
+CPA	しーぴーえー	abbreviation	獲得単価
+CPC	しーぴーしー	abbreviation	クリック単価
+CPM	しーぴーえむ	abbreviation	インプレッション単価
+CPV	しーぴーぶい	abbreviation	視聴単価
+CPI	しーぴーあい	abbreviation	インストール単価
+CPO	しーぴーおー	abbreviation	注文獲得単価
+CTR	しーてぃーあーる	abbreviation	クリック率
+VTR	ぶいてぃーあーる	abbreviation	視聴完了率
+ROAS	ろあす,ろーあす	abbreviation	広告費用対効果
+ROI	あーるおーあい,ろい	abbreviation	投資利益率
+LTV	えるてぃーぶい	abbreviation	顧客生涯価値
+CAC	きゃっく,しーえーしー	abbreviation	顧客獲得コスト
+eCPM	いーしーぴーえむ	abbreviation
+KPI	けーぴーあい	abbreviation	重要業績評価指標
+KGI	けーじーあい	abbreviation	重要目標達成指標
+ARPU	あーぷ,えーあーるぴーゆー	abbreviation
+GMV	じーえむぶい	abbreviation	流通取引総額
+AOV	えーおーぶい	abbreviation	平均注文額
+UU	ゆーゆー	abbreviation	ユニークユーザー
+PV	ぴーぶい	abbreviation	ページビュー
+DAU	でぃーえーゆー,だう	abbreviation
+MAU	えむえーゆー,まう	abbreviation
+NPS	えぬぴーえす	abbreviation	ネットプロモータースコア
+CSAT	しーさっと	abbreviation	顧客満足度スコア
+CX	しーえっくす	abbreviation	顧客体験
+UX	ゆーえっくす	abbreviation
+GRP	じーあーるぴー	abbreviation	延べ視聴率
+imp	いんぷ	abbreviation	インプレッション
+インプ	いんぷ	abbreviation	インプレッション
+CRO	しーあーるおー	abbreviation	コンバージョン率最適化
+PDCA	ぴーでぃーしーえー	abbreviation
+KPIツリー	けーぴーあいつりー	business_term
+MMM	えむえむえむ	abbreviation	マーケティング・ミックス・モデリング
+MTA	えむてぃーえー	abbreviation	マルチタッチアトリビューション
+限界CPA	げんかいしーぴーえー	business_term
+目標CPA	もくひょうしーぴーえー	business_term
+目標ROAS	もくひょうろあす,もくひょうろーあす	business_term
+
+# ==== SEO・検索 ====
+SEO	えすいーおー	abbreviation	検索エンジン最適化
+SEM	えすいーえむ	abbreviation	検索エンジンマーケティング
+MEO	えむいーおー	abbreviation	マップエンジン最適化
+LPO	えるぴーおー	abbreviation	ランディングページ最適化
+EFO	いーえふおー	abbreviation	入力フォーム最適化
+ASO	えーえすおー	abbreviation	アプリストア最適化
+LLMO	えるえるえむおー	abbreviation	大規模言語モデル最適化
+AIO	えーあいおー	abbreviation	AI検索最適化
+AEO	えーいーおー	abbreviation	回答エンジン最適化
+SERP	さーぷ,えすいーあーるぴー	abbreviation	検索結果ページ
+E-E-A-T	いーいーえーてぃー,だぶるいーえーてぃー	abbreviation	経験・専門性・権威性・信頼性
+YMYL	わいえむわいえる	abbreviation
+CWV	しーだぶりゅーぶい	abbreviation	コアウェブバイタル
+LCP	えるしーぴー	abbreviation
+INP	あいえぬぴー	abbreviation
+CLS	しーえるえす	abbreviation
+AMP	あんぷ	tech_term
+OGP	おーじーぴー	tech_term
+UTM	ゆーてぃーえむ	abbreviation
+UTMパラメータ	ゆーてぃーえむぱらめーた,ゆーてぃーえむぱらめーたー	tech_term
+検索ボリューム	けんさくぼりゅーむ	business_term
+検索意図	けんさくいと	business_term
+検索順位	けんさくじゅんい	business_term
+検索エンジン	けんさくえんじん	tech_term
+検索エンジン最適化	けんさくえんじんさいてきか	business_term
+上位表示	じょういひょうじ	business_term
+順位変動	じゅんいへんどう	business_term
+ロングテール	ろんぐてーる	business_term
+ビッグキーワード	びっぐきーわーど	business_term
+ミドルキーワード	みどるきーわーど	business_term
+スモールキーワード	すもーるきーわーど	business_term
+キーワード選定	きーわーどせんてい	business_term
+被リンク	ひりんく	tech_term
+内部リンク	ないぶりんく	tech_term
+外部リンク	がいぶりんく	tech_term
+アンカーテキスト	あんかーてきすと	tech_term
+パンくずリスト	ぱんくずりすと	tech_term
+メタディスクリプション	めたでぃすくりぷしょん	tech_term
+メタタグ	めたたぐ	tech_term
+titleタグ	たいとるたぐ	tech_term
+alt属性	おるとぞくせい,あるとぞくせい	tech_term
+h1タグ	えいちわんたぐ	tech_term
+構造化データ	こうぞうかでーた	tech_term
+JSON-LD	じぇいそんえるでぃー	tech_term
+schema.org	すきーまおーぐ,すきーまどっとおーぐ	tech_term
+指名検索	しめいけんさく	business_term
+一般検索	いっぱんけんさく	business_term
+共起語	きょうきご	business_term
+コアウェブバイタル	こあうぇぶばいたる	tech_term
+クローラー	くろーらー	tech_term
+クロール	くろーる	tech_term
+クロールバジェット	くろーるばじぇっと	tech_term
+インデックス登録	いんでっくすとうろく	tech_term
+カノニカルタグ	かのにかるたぐ	tech_term
+noindex	のーいんでっくす	tech_term
+nofollow	のーふぉろー	tech_term
+robots.txt	ろぼっつてきすと,ろぼっつてぃーえっくすてぃー	file_path
+sitemap.xml	さいとまっぷえっくすえむえる	file_path
+XMLサイトマップ	えっくすえむえるさいとまっぷ	tech_term
+301リダイレクト	さんまるいちりだいれくと	tech_term
+モバイルフレンドリー	もばいるふれんどりー	tech_term
+ドメインパワー	どめいんぱわー	business_term
+ドメインオーソリティ	どめいんおーそりてぃ,どめいんおーそりてぃー	business_term
+コアアップデート	こああっぷでーと	business_term
+アルゴリズムアップデート	あるごりずむあっぷでーと	business_term
+リッチリザルト	りっちりざると	tech_term
+強調スニペット	きょうちょうすにぺっと	tech_term
+ゼロクリック検索	ぜろくりっくけんさく	business_term
+コンテンツSEO	こんてんつえすいーおー	business_term
+テクニカルSEO	てくにかるえすいーおー	business_term
+ローカルSEO	ろーかるえすいーおー	business_term
+自然検索	しぜんけんさく	business_term
+自然流入	しぜんりゅうにゅう	business_term
+有料検索	ゆうりょうけんさく	business_term
+オーガニック検索	おーがにっくけんさく	business_term
+オーガニック	おーがにっく	business_term
+
+# ==== フレームワーク・戦略 ====
+PESO	ぺそ	abbreviation	ペイド・アーンド・シェアード・オウンド
+4P	よんぴー,ふぉーぴー	abbreviation
+4C	よんしー,ふぉーしー	abbreviation
+3C	さんしー	abbreviation
+STP	えすてぃーぴー	abbreviation
+SWOT	すうぉっと	abbreviation
+SWOT分析	すうぉっとぶんせき	business_term
+PEST	ぺすと	abbreviation
+PEST分析	ぺすとぶんせき	business_term
+5フォース	ふぁいぶふぉーす	business_term
+AIDMA	あいどま	abbreviation
+AISAS	あいさす	abbreviation
+AIDA	あいだ	abbreviation
+AISCEAS	あいしーず	abbreviation
+ULSSAS	うるさす	abbreviation
+USP	ゆーえすぴー	abbreviation
+PMF	ぴーえむえふ	abbreviation	プロダクトマーケットフィット
+MD	えむでぃー	abbreviation	マーチャンダイジング
+マーケティングミックス	まーけてぃんぐみっくす	business_term
+ブランディング	ぶらんでぃんぐ	business_term
+ポジショニング	ぽじしょにんぐ	business_term
+ポジショニングマップ	ぽじしょにんぐまっぷ	business_term
+セグメンテーション	せぐめんてーしょん	business_term
+ターゲティング	たーげてぃんぐ	business_term
+ペルソナ	ぺるそな	business_term
+カスタマージャーニー	かすたまーじゃーにー	business_term
+カスタマージャーニーマップ	かすたまーじゃーにーまっぷ	business_term
+ファネル	ふぁねる	business_term
+パーチェスファネル	ぱーちぇすふぁねる	business_term
+ダブルファネル	だぶるふぁねる	business_term
+セグメント	せぐめんと	business_term
+ブランドエクイティ	ぶらんどえくいてぃ,ぶらんどえくいてぃー	business_term
+ブランドロイヤルティ	ぶらんどろいやるてぃ,ぶらんどろいやるてぃー	business_term
+ブランドリフト	ぶらんどりふと	business_term
+ブランド認知	ぶらんどにんち	business_term
+ブランド想起	ぶらんどそうき	business_term
+純粋想起	じゅんすいそうき	business_term
+助成想起	じょせいそうき	business_term
+第一想起	だいいちそうき	business_term
+プライベートブランド	ぷらいべーとぶらんど	business_term
+ナショナルブランド	なしょなるぶらんど	business_term
+マーチャンダイジング	まーちゃんだいじんぐ	business_term
+差別化	さべつか	business_term
+価格戦略	かかくせんりゃく	business_term
+市場調査	しじょうちょうさ	business_term
+市場規模	しじょうきぼ	business_term
+市場シェア	しじょうしぇあ	business_term
+競合分析	きょうごうぶんせき	business_term
+競合調査	きょうごうちょうさ	business_term
+定性調査	ていせいちょうさ	business_term
+定量調査	ていりょうちょうさ	business_term
+インサイト	いんさいと	business_term
+バリュープロポジション	ばりゅーぷろぽじしょん	business_term
+マスマーケティング	ますまーけてぃんぐ	business_term
+ダイレクトマーケティング	だいれくとまーけてぃんぐ	business_term
+コンテンツマーケティング	こんてんつまーけてぃんぐ	business_term
+インバウンドマーケティング	いんばうんどまーけてぃんぐ	business_term
+デジタルマーケティング	でじたるまーけてぃんぐ	business_term
+Webマーケティング	うぇぶまーけてぃんぐ	business_term
+グロースハック	ぐろーすはっく	business_term
+動画マーケティング	どうがまーけてぃんぐ	business_term
+インフルエンサーマーケティング	いんふるえんさーまーけてぃんぐ	business_term
+コミュニティマーケティング	こみゅにてぃまーけてぃんぐ,こみゅにてぃーまーけてぃんぐ	business_term
+SNSマーケティング	えすえぬえすまーけてぃんぐ	business_term
+ソーシャルメディアマーケティング	そーしゃるめでぃあまーけてぃんぐ	business_term
+データドリブン	でーたどりぶん	business_term
+パーソナライズ	ぱーそならいず	business_term
+オムニチャネル	おむにちゃねる	business_term
+
+# ==== メディア・チャネル ====
+オウンドメディア	おうんどめでぃあ	business_term
+アーンドメディア	あーんどめでぃあ	business_term
+ペイドメディア	ぺいどめでぃあ	business_term
+シェアードメディア	しぇあーどめでぃあ	business_term
+トリプルメディア	とりぷるめでぃあ	business_term
+OOH	おーおーえいち	abbreviation	屋外広告
+DOOH	でぃーおーおーえいち	abbreviation	デジタル屋外広告
+TVCM	てぃーぶいしーえむ	abbreviation
+SP	えすぴー	abbreviation	セールスプロモーション
+PR	ぴーあーる	abbreviation
+SNS	えすえぬえす	abbreviation
+ECサイト	いーしーさいと	business_term
+ECモール	いーしーもーる	business_term
+自社EC	じしゃいーしー	business_term
+越境EC	えっきょういーしー	business_term
+OMO	おーえむおー	abbreviation
+D2C	でぃーとぅーしー	abbreviation
+BtoB	びーとぅーびー,びーつーびー	abbreviation
+BtoC	びーとぅーしー,びーつーしー	abbreviation
+B2B	びーとぅーびー,びーつーびー	abbreviation
+B2C	びーとぅーしー,びーつーしー	abbreviation
+交通広告	こうつうこうこく	business_term
+屋外広告	おくがいこうこく	business_term
+新聞広告	しんぶんこうこく	business_term
+雑誌広告	ざっしこうこく	business_term
+テレビCM	てれびしーえむ	business_term
+マス広告	ますこうこく	business_term
+ブランドサイト	ぶらんどさいと	business_term
+特設サイト	とくせつさいと	business_term
+ティザー広告	てぃざーこうこく	business_term
+メディアリレーションズ	めでぃありれーしょんず	business_term
+プレスリリース	ぷれすりりーす	business_term
+パブリシティ	ぱぶりしてぃ,ぱぶりしてぃー	business_term
+広報	こうほう	business_term
+
+# ==== 広告運用 ====
+リスティング広告	りすてぃんぐこうこく	business_term
+検索広告	けんさくこうこく	business_term
+検索連動型広告	けんさくれんどうがたこうこく	business_term
+ディスプレイ広告	でぃすぷれいこうこく	business_term
+動画広告	どうがこうこく	business_term
+ネイティブ広告	ねいてぃぶこうこく	business_term
+インフィード広告	いんふぃーどこうこく	business_term
+バナー広告	ばなーこうこく	business_term
+記事広告	きじこうこく	business_term
+タイアップ広告	たいあっぷこうこく	business_term
+アフィリエイト	あふぃりえいと	business_term
+アフィリエイト広告	あふぃりえいとこうこく	business_term
+ASP	えーえすぴー	abbreviation	アフィリエイトサービスプロバイダ
+成果報酬型広告	せいかほうしゅうがたこうこく	business_term
+運用型広告	うんようがたこうこく	business_term
+純広告	じゅんこうこく	business_term
+予約型広告	よやくがたこうこく	business_term
+プログラマティック広告	ぷろぐらまてぃっくこうこく	business_term
+ショッピング広告	しょっぴんぐこうこく	business_term
+ダイナミック広告	だいなみっくこうこく	business_term
+カタログ広告	かたろぐこうこく	business_term
+インストリーム広告	いんすとりーむこうこく	business_term
+バンパー広告	ばんぱーこうこく	business_term
+P-MAX	ぴーまっくす	product	Google 広告のキャンペーン種別
+アドネットワーク	あどねっとわーく	tech_term
+アドエクスチェンジ	あどえくすちぇんじ	tech_term
+アドサーバー	あどさーばー	tech_term
+マーテック	まーてっく	business_term
+DSP	でぃーえすぴー	abbreviation	デマンドサイドプラットフォーム
+SSP	えすえすぴー	abbreviation	サプライサイドプラットフォーム
+RTB	あーるてぃーびー	abbreviation	リアルタイム入札
+アドフラウド	あどふらうど	business_term
+ビューアビリティ	びゅーあびりてぃ,びゅーあびりてぃー	business_term
+ブランドセーフティ	ぶらんどせーふてぃ,ぶらんどせーふてぃー	business_term
+インプレッション	いんぷれっしょん	business_term
+リーチ	りーち	business_term
+フリークエンシー	ふりーくえんしー	business_term
+フリークエンシーキャップ	ふりーくえんしーきゃっぷ	business_term
+コンバージョン	こんばーじょん	business_term
+コンバージョン率	こんばーじょんりつ	business_term
+マイクロコンバージョン	まいくろこんばーじょん	business_term
+ビュースルーコンバージョン	びゅーするーこんばーじょん	business_term
+間接コンバージョン	かんせつこんばーじょん	business_term
+拡張コンバージョン	かくちょうこんばーじょん	tech_term
+コンバージョンタグ	こんばーじょんたぐ	tech_term
+コンバージョンAPI	こんばーじょんえーぴーあい	tech_term
+リターゲティング	りたーげてぃんぐ	business_term
+リマーケティング	りまーけてぃんぐ	business_term
+アトリビューション	あとりびゅーしょん	business_term
+アトリビューション分析	あとりびゅーしょんぶんせき	business_term
+ラストクリック	らすとくりっく	business_term
+ファーストクリック	ふぁーすとくりっく	business_term
+オーディエンス	おーでぃえんす	business_term
+カスタムオーディエンス	かすたむおーでぃえんす	business_term
+類似オーディエンス	るいじおーでぃえんす	business_term
+興味関心ターゲティング	きょうみかんしんたーげてぃんぐ	business_term
+地域ターゲティング	ちいきたーげてぃんぐ	business_term
+ジオターゲティング	じおたーげてぃんぐ	business_term
+キャンペーン	きゃんぺーん	business_term
+広告グループ	こうこくぐるーぷ	business_term
+広告文	こうこくぶん	business_term
+広告見出し	こうこくみだし	business_term
+広告表示オプション	こうこくひょうじおぷしょん	business_term
+アセット	あせっと	business_term
+品質スコア	ひんしつすこあ	business_term
+広告ランク	こうこくらんく	business_term
+除外キーワード	じょがいきーわーど	business_term
+部分一致	ぶぶんいっち	business_term
+完全一致	かんぜんいっち	business_term
+フレーズ一致	ふれーずいっち	business_term
+入札	にゅうさつ	business_term
+入札単価	にゅうさつたんか	business_term
+入札戦略	にゅうさつせんりゃく	business_term
+自動入札	じどうにゅうさつ	business_term
+出稿	しゅっこう	business_term
+出稿量	しゅっこうりょう	business_term
+媒体	ばいたい	business_term
+媒体資料	ばいたいしりょう	business_term
+媒体費	ばいたいひ	business_term
+配信面	はいしんめん	business_term
+掲載面	けいさいめん	business_term
+掲載順位	けいさいじゅんい	business_term
+広告予算	こうこくよさん	business_term
+広告費	こうこくひ	business_term
+予算配分	よさんはいぶん	business_term
+日予算	にちよさん	business_term
+月予算	つきよさん,げつよさん	business_term
+予算消化	よさんしょうか	business_term
+消化率	しょうかりつ	business_term
+広告審査	こうこくしんさ	business_term
+審査落ち	しんさおち	business_term
+入稿	にゅうこう	business_term
+入稿規定	にゅうこうきてい	business_term
+クリエイティブ	くりえいてぃぶ	business_term
+バナー	ばなー	business_term
+キャッチコピー	きゃっちこぴー	business_term
+コピーライティング	こぴーらいてぃんぐ	business_term
+サムネイル	さむねいる	business_term
+勝ちパターン	かちぱたーん	business_term
+横展開	よこてんかい	business_term
+運用手数料	うんようてすうりょう	business_term
+広告運用	こうこくうんよう	business_term
+インハウス	いんはうす	business_term
+代理店	だいりてん	business_term
+広告代理店	こうこくだいりてん	business_term
+広告主	こうこくぬし	business_term
+
+# ==== 計測・分析 ====
+効果測定	こうかそくてい	business_term
+計測タグ	けいそくたぐ	tech_term
+計測漏れ	けいそくもれ	business_term
+ピクセル	ぴくせる	tech_term
+サーバーサイド計測	さーばーさいどけいそく	tech_term
+サーバーサイドGTM	さーばーさいどじーてぃーえむ	tech_term
+dataLayer	でーたれいやー	identifier	GTM のデータレイヤー変数
+gtag.js	じーたぐじぇーえす	file_path
+クッキー	くっきー	tech_term
+Cookie	くっきー	tech_term
+サードパーティCookie	さーどぱーてぃーくっきー,さーどぱーてぃくっきー	tech_term
+クッキーレス	くっきーれす	tech_term
+ファーストパーティデータ	ふぁーすとぱーてぃーでーた,ふぁーすとぱーてぃでーた	business_term
+ゼロパーティデータ	ぜろぱーてぃーでーた,ぜろぱーてぃでーた	business_term
+ITP	あいてぃーぴー	abbreviation
+CMP	しーえむぴー	abbreviation	同意管理プラットフォーム
+セッション	せっしょん	business_term
+直帰率	ちょっきりつ	business_term
+離脱率	りだつりつ	business_term
+滞在時間	たいざいじかん	business_term
+エンゲージメント	えんげーじめんと	business_term
+エンゲージメント率	えんげーじめんとりつ	business_term
+流入	りゅうにゅう	business_term
+流入経路	りゅうにゅうけいろ	business_term
+参照元	さんしょうもと	business_term
+ランディングページ	らんでぃんぐぺーじ	business_term
+LP	えるぴー	abbreviation	ランディングページ
+CTA	しーてぃーえー	abbreviation	行動喚起
+ファーストビュー	ふぁーすとびゅー	business_term
+ヒートマップ	ひーとまっぷ	business_term
+スクロール率	すくろーるりつ	business_term
+熟読エリア	じゅくどくえりあ	business_term
+入力フォーム最適化	にゅうりょくふぉーむさいてきか	business_term
+A/Bテスト	えーびーてすと	business_term
+ABテスト	えーびーてすと	business_term
+多変量テスト	たへんりょうてすと	business_term
+仮説検証	かせつけんしょう	business_term
+RFM分析	あーるえふえむぶんせき	business_term
+昨対	さくたい	business_term
+予実管理	よじつかんり	business_term
+認知率	にんちりつ	business_term
+視聴完了率	しちょうかんりょうりつ	business_term
+開封率	かいふうりつ	business_term
+クリック率	くりっくりつ	business_term
+
+# ==== 顧客・営業連携 ====
+MA	えむえー	abbreviation	マーケティングオートメーション
+マーケティングオートメーション	まーけてぃんぐおーとめーしょん	business_term
+CRM	しーあーるえむ	abbreviation	顧客関係管理
+SFA	えすえふえー	abbreviation	営業支援システム
+CDP	しーでぃーぴー	abbreviation	カスタマーデータプラットフォーム
+DMP	でぃーえむぴー	abbreviation	データマネジメントプラットフォーム
+MQL	えむきゅーえる	abbreviation	Marketing Qualified Lead
+SQL	えすきゅーえる	abbreviation	Sales Qualified Lead（営業文脈）
+SAL	えすえーえる	abbreviation	Sales Accepted Lead
+ABM	えーびーえむ	abbreviation	アカウントベースドマーケティング
+リード	りーど	business_term	見込み顧客
+リード獲得	りーどかくとく	business_term
+リードジェネレーション	りーどじぇねれーしょん	business_term
+リードナーチャリング	りーどなーちゃりんぐ	business_term
+リードクオリフィケーション	りーどくおりふぃけーしょん	business_term
+リードスコアリング	りーどすこありんぐ	business_term
+ナーチャリング	なーちゃりんぐ	business_term
+スコアリング	すこありんぐ	business_term
+デマンドジェネレーション	でまんどじぇねれーしょん	business_term
+インサイドセールス	いんさいどせーるす	business_term
+フィールドセールス	ふぃーるどせーるす	business_term
+カスタマーサクセス	かすたまーさくせす	business_term
+パイプライン	ぱいぷらいん	business_term
+商談化率	しょうだんかりつ	business_term
+受注率	じゅちゅうりつ	business_term
+アップセル	あっぷせる	business_term
+クロスセル	くろすせる	business_term
+チャーン	ちゃーん	business_term
+チャーンレート	ちゃーんれーと	business_term
+リテンション	りてんしょん	business_term
+リテンション率	りてんしょんりつ	business_term
+継続率	けいぞくりつ	business_term
+解約率	かいやくりつ	business_term
+定着率	ていちゃくりつ	business_term
+リピート率	りぴーとりつ	business_term
+ロイヤルティ	ろいやるてぃ,ろいやるてぃー	business_term
+ロイヤルカスタマー	ろいやるかすたまー	business_term
+アンバサダー	あんばさだー	business_term
+顧客獲得	こきゃくかくとく	business_term
+新規顧客	しんきこきゃく	business_term
+既存顧客	きぞんこきゃく,きそんこきゃく	business_term
+優良顧客	ゆうりょうこきゃく	business_term
+休眠顧客	きゅうみんこきゃく	business_term
+見込み客	みこみきゃく	business_term
+潜在顧客	せんざいこきゃく	business_term
+潜在層	せんざいそう	business_term
+顕在層	けんざいそう	business_term
+顧客体験	こきゃくたいけん	business_term
+顧客満足度	こきゃくまんぞくど	business_term
+顧客生涯価値	こきゃくしょうがいかち	business_term
+顧客単価	こきゃくたんか	business_term
+客単価	きゃくたんか	business_term
+獲得単価	かくとくたんか	business_term
+費用対効果	ひようたいこうか	business_term
+ホワイトペーパー	ほわいとぺーぱー	business_term
+ウェビナー	うぇびなー	business_term
+
+# ==== メール・CRM 施策 ====
+メールマガジン	めーるまがじん	business_term
+メルマガ	めるまが	business_term
+ステップメール	すてっぷめーる	business_term
+セグメント配信	せぐめんとはいしん	business_term
+一斉配信	いっせいはいしん	business_term
+配信停止	はいしんていし	business_term
+オプトイン	おぷといん	business_term
+オプトアウト	おぷとあうと	business_term
+ダブルオプトイン	だぶるおぷといん	business_term
+レコメンド	れこめんど	business_term
+レコメンデーション	れこめんでーしょん	business_term
+
+# ==== SNS・インフルエンサー ====
+UGC	ゆーじーしー	abbreviation	ユーザー生成コンテンツ
+KOL	けーおーえる,こる	abbreviation	キーオピニオンリーダー
+KOC	けーおーしー	abbreviation	キーオピニオンコンシューマー
+インフルエンサー	いんふるえんさー	business_term
+マイクロインフルエンサー	まいくろいんふるえんさー	business_term
+SNS運用	えすえぬえすうんよう	business_term
+アカウント運用	あかうんとうんよう	business_term
+ソーシャルリスニング	そーしゃるりすにんぐ	business_term
+バイラル	ばいらる	business_term
+口コミ	くちこみ	business_term
+ステマ	すてま	business_term	ステルスマーケティング
+ステルスマーケティング	すてるすまーけてぃんぐ	business_term
+ハッシュタグ	はっしゅたぐ	business_term
+フォロワー	ふぉろわー	business_term
+リポスト	りぽすと	business_term
+縦型動画	たてがたどうが	business_term
+横型動画	よこがたどうが	business_term
+リール	りーる	business_term
+ライブコマース	らいぶこまーす	business_term
+PR投稿	ぴーあーるとうこう	business_term
+
+# ==== 販促・実務語 ====
+販促	はんそく	business_term
+販売促進	はんばいそくしん	business_term
+訴求	そきゅう	business_term
+訴求軸	そきゅうじく	business_term
+訴求ポイント	そきゅうぽいんと	business_term
+導線	どうせん	business_term
+動線	どうせん	business_term
+導線設計	どうせんせっけい	business_term
+認知	にんち	business_term
+認知度	にんちど	business_term
+認知拡大	にんちかくだい	business_term
+興味関心	きょうみかんしん	business_term
+購買意欲	こうばいいよく	business_term
+購買行動	こうばいこうどう	business_term
+比較検討	ひかくけんとう	business_term
+指名買い	しめいがい	business_term
+集客	しゅうきゃく	business_term
+送客	そうきゃく	business_term
+店頭販促	てんとうはんそく	business_term
+商圏	しょうけん	business_term
+施策	しさく,せさく	business_term
+刈り取り	かりとり	business_term
+カゴ落ち	かごおち	business_term
+商品フィード	しょうひんふぃーど	tech_term
+データフィード	でーたふぃーど	tech_term
+年末商戦	ねんまつしょうせん	business_term
+クリエイティブブリーフ	くりえいてぃぶぶりーふ	business_term
+景品表示法	けいひんひょうじほう	business_term
+景表法	けいひょうほう	business_term
+薬機法	やっきほう	business_term
+誇大広告	こだいこうこく	business_term
+優良誤認	ゆうりょうごにん	business_term
+有利誤認	ゆうりごにん	business_term
+打ち消し表示	うちけしひょうじ	business_term
+トンマナ	とんまな	business_term	トーン&マナー
+タッチポイント	たっちぽいんと	business_term
+
+# ==== 広告媒体・プラットフォーム ====
+Google 広告	ぐーぐるこうこく	product
+Google広告	ぐーぐるこうこく	product
+Google アナリティクス	ぐーぐるあなりてぃくす	product
+Googleアナリティクス	ぐーぐるあなりてぃくす	product
+GA4	じーえーふぉー,じーえーよん	product	Google アナリティクス 4
+GA	じーえー	abbreviation	Google アナリティクス
+UA	ゆーえー	abbreviation	ユニバーサルアナリティクス
+Google Tag Manager	ぐーぐるたぐまねーじゃー	product
+GTM	じーてぃーえむ	abbreviation	Google Tag Manager
+Search Console	さーちこんそーる	product
+Google Search Console	ぐーぐるさーちこんそーる	product
+サーチコンソール	さーちこんそーる	product
+サチコ	さちこ	abbreviation	Search Console
+GSC	じーえすしー	abbreviation	Google Search Console
+Looker Studio	るっかーすたじお	product
+BigQuery	びっぐくえり,びっぐくえりー	product
+Google Merchant Center	ぐーぐるまーちゃんとせんたー	product
+マーチャントセンター	まーちゃんとせんたー	product
+Google ビジネスプロフィール	ぐーぐるびじねすぷろふぃーる	product
+Googleマイビジネス	ぐーぐるまいびじねす	product	旧称
+Google Trends	ぐーぐるとれんど,ぐーぐるとれんず	product
+キーワードプランナー	きーわーどぷらんなー	product
+Google	ぐーぐる	organization
+Meta 広告	めたこうこく	product
+Meta広告	めたこうこく	product
+Meta	めた	organization
+Facebook	ふぇいすぶっく	brand
+Facebook広告	ふぇいすぶっくこうこく	product
+Instagram	いんすたぐらむ,いんすた	brand
+インスタ	いんすた	brand
+X	えっくす	brand	旧 Twitter
+X広告	えっくすこうこく	product
+Twitter	ついったー	brand
+TikTok	てぃっくとっく	brand
+TikTok広告	てぃっくとっくこうこく	product
+YouTube	ゆーちゅーぶ	brand
+YouTube広告	ゆーちゅーぶこうこく	product
+YouTubeショート	ゆーちゅーぶしょーと	product
+LINE	らいん	brand
+LINE広告	らいんこうこく	product
+LINE公式アカウント	らいんこうしきあかうんと	product
+LINEヤフー	らいんやふー	organization
+LinkedIn	りんくといん,りんくどいん	brand
+Pinterest	ぴんたれすと	brand
+Threads	すれっず,すれっつ	brand
+note	のーと	brand
+Yahoo!	やふー	brand
+Yahoo! JAPAN	やふーじゃぱん	brand
+Yahoo!広告	やふーこうこく	product
+Microsoft 広告	まいくろそふとこうこく	product
+Microsoft	まいくろそふと	organization
+Bing	びんぐ	brand
+Amazon	あまぞん	brand
+Amazon広告	あまぞんこうこく	product
+楽天	らくてん	organization
+楽天市場	らくてんいちば	brand
+SmartNews	すまーとにゅーす	brand
+Criteo	くりてお	organization
+ChatGPT	ちゃっとじーぴーてぃー	product
+
+# ==== MA・CRM・分析ツール ====
+HubSpot	はぶすぽっと	product
+Salesforce	せーるすふぉーす	product
+Marketo	まるけと	product
+Account Engagement	あかうんとえんげーじめんと	product	旧 Pardot
+Pardot	ぱーどっと,ぱるど	product
+SATORI	さとり	product
+KARTE	かるて	product
+Braze	ぶれいず	product
+Repro	りぷろ	product
+Mailchimp	めーるちんぷ	product
+SendGrid	せんどぐりっど	product
+Adobe Analytics	あどびあなりてぃくす	product
+Microsoft Clarity	まいくろそふとくらりてぃ,まいくろそふとくらりてぃー	product
+Hotjar	ほっとじゃー	product
+Ptengine	ぴーてぃーえんじん	product
+Ahrefs	えーとれふす,えいちれふす	product
+Semrush	せむらっしゅ	product
+Similarweb	しみらーうぇぶ	product
+AppsFlyer	あっぷすふらいやー	product
+Adjust	あじゃすと	product
+Shopify	しょっぴふぁい	product
+WordPress	わーどぷれす	product
+Canva	きゃんば	product
+Hootsuite	ふーとすいーと	product
+
+# ==== 企業 ====
+電通	でんつう	organization
+博報堂	はくほうどう	organization
+サイバーエージェント	さいばーえーじぇんと	organization

@@ -1,0 +1,701 @@
+# KotoScope built-in role dictionary: bizdev (営業・事業開発)
+# 形式: surface<TAB>readings(comma)<TAB>kind<TAB>note
+# 外部辞書からの複製ではなく独自作成
+
+
+# --- 営業: 商談・受発注 ---
+商談	しょうだん	business_term
+受注	じゅちゅう	business_term
+失注	しっちゅう	business_term
+見積	みつもり	business_term
+見積書	みつもりしょ	business_term
+見積もり	みつもり	business_term
+概算見積	がいさんみつもり	business_term
+提案書	ていあんしょ	business_term
+企画書	きかくしょ	business_term
+稟議	りんぎ	business_term
+稟議書	りんぎしょ	business_term
+与信	よしん	business_term
+与信審査	よしんしんさ	business_term
+与信枠	よしんわく	business_term
+与信管理	よしんかんり	business_term
+決裁	けっさい	business_term
+決裁者	けっさいしゃ	business_term
+決裁権	けっさいけん	business_term
+決裁権者	けっさいけんしゃ	business_term
+発注	はっちゅう	business_term
+発注書	はっちゅうしょ	business_term
+注文書	ちゅうもんしょ	business_term
+注文請書	ちゅうもんうけしょ	business_term
+受発注	じゅはっちゅう	business_term
+納品	のうひん	business_term
+納品書	のうひんしょ	business_term
+納期	のうき	business_term
+検収	けんしゅう	business_term
+検収書	けんしゅうしょ	business_term
+請求書	せいきゅうしょ	business_term
+支払サイト	しはらいさいと	business_term
+締め日	しめび	business_term
+月末締め翌月末払い	げつまつじめよくげつまつばらい	business_term
+掛け率	かけりつ	business_term
+値引き	ねびき	business_term
+価格交渉	かかくこうしょう	business_term
+料金プラン	りょうきんぷらん	business_term
+従量課金	じゅうりょうかきん	business_term
+相見積	あいみつもり,あいみつ	business_term
+相見積もり	あいみつもり,あいみつ	business_term
+コンペ	こんぺ	business_term
+既存顧客	きぞんこきゃく	business_term
+新規顧客	しんきこきゃく	business_term
+新規開拓	しんきかいたく	business_term
+見込み客	みこみきゃく	business_term
+見込顧客	みこみこきゃく	business_term
+得意先	とくいさき	business_term
+取引先	とりひきさき	business_term
+客先	きゃくさき	business_term
+案件	あんけん	business_term
+商流	しょうりゅう	business_term
+成約率	せいやくりつ	business_term
+受注率	じゅちゅうりつ	business_term
+歩留まり	ぶどまり	business_term
+
+# --- 営業: 手法・組織・指標 ---
+パイプライン	ぱいぷらいん	business_term
+ヨミ	よみ	business_term	売上見込みの社内用語
+ヨミ表	よみひょう	business_term
+フォーキャスト	ふぉーきゃすと	business_term
+クロージング	くろーじんぐ	business_term
+アップセル	あっぷせる	business_term
+クロスセル	くろすせる	business_term
+ダウンセル	だうんせる	business_term
+インサイドセールス	いんさいどせーるす	business_term
+フィールドセールス	ふぃーるどせーるす	business_term
+カスタマーサクセス	かすたまーさくせす	business_term
+カスタマーサポート	かすたまーさぽーと	business_term
+SFA	えすえふえー	abbreviation	Sales Force Automation
+CRM	しーあーるえむ	abbreviation	Customer Relationship Management
+MA	えむえー	abbreviation	Marketing Automation
+BANT	ばんと	abbreviation	Budget/Authority/Need/Timeframe
+BDR	びーでぃーあーる	abbreviation	Business Development Representative
+SDR	えすでぃーあーる	abbreviation	Sales Development Representative
+AE	えーいー	abbreviation	Account Executive
+CSM	しーえすえむ	abbreviation	Customer Success Manager
+テレアポ	てれあぽ	business_term
+アポ	あぽ	business_term
+アポイント	あぽいんと	business_term
+法人営業	ほうじんえいぎょう	business_term
+営業日報	えいぎょうにっぽう	business_term
+往訪	おうほう	business_term
+代理店	だいりてん	business_term
+販売代理店	はんばいだいりてん	business_term
+リード	りーど	business_term
+リードナーチャリング	りーどなーちゃりんぐ	business_term
+ヒアリング	ひありんぐ	business_term
+ペインポイント	ぺいんぽいんと	business_term
+キーマン	きーまん	business_term
+キーパーソン	きーぱーそん	business_term
+SMB	えすえむびー	abbreviation	Small and Medium Business
+導入事例	どうにゅうじれい	business_term
+リプレイス	りぷれいす	business_term
+オンボーディング	おんぼーでぃんぐ	business_term
+リテンション	りてんしょん	business_term
+チャーン	ちゃーん	business_term
+エスカレーション	えすかれーしょん	business_term
+エスカレ	えすかれ	business_term
+トークスクリプト	とーくすくりぷと	business_term
+ロープレ	ろーぷれ	business_term
+ノルマ	のるま	business_term
+インセンティブ	いんせんてぃぶ	business_term
+リファラル	りふぁらる	business_term
+ホワイトペーパー	ほわいとぺーぱー	business_term
+ウェビナー	うぇびなー	business_term
+RFP	あーるえふぴー	abbreviation	Request for Proposal
+RFI	あーるえふあい	abbreviation	Request for Information
+RFQ	あーるえふきゅー	abbreviation	Request for Quotation
+競合他社	きょうごうたしゃ	business_term
+バリュープロポジション	ばりゅーぷろぽじしょん	business_term
+USP	ゆーえすぴー	abbreviation	Unique Selling Proposition
+ICP	あいしーぴー	abbreviation	Ideal Customer Profile
+ABM	えーびーえむ	abbreviation	Account Based Marketing
+LP	えるぴー	abbreviation	Landing Page
+NPS	えぬぴーえす	abbreviation	Net Promoter Score
+CSAT	しーさっと	abbreviation	Customer Satisfaction
+LTV	えるてぃーぶい	abbreviation	Life Time Value
+CAC	きゃっく,しーえーしー	abbreviation	Customer Acquisition Cost
+CPA	しーぴーえー	abbreviation	Cost per Acquisition
+CVR	しーぶいあーる	abbreviation	Conversion Rate
+CTR	しーてぃーあーる	abbreviation	Click Through Rate
+ROI	あーるおーあい	abbreviation	Return on Investment
+ROAS	ろあす	abbreviation	Return on Ad Spend
+サブスク	さぶすく	business_term
+SaaS	さーす	abbreviation	Software as a Service
+PaaS	ぱーす	abbreviation	Platform as a Service
+IaaS	いあーす,あいあーす	abbreviation	Infrastructure as a Service
+BtoB	びーとぅーびー	abbreviation
+BtoC	びーとぅーしー	abbreviation
+B2B	びーとぅーびー	abbreviation
+B2C	びーとぅーしー	abbreviation
+D2C	でぃーとぅーしー	abbreviation	Direct to Consumer
+着金	ちゃっきん	business_term
+未入金	みにゅうきん	business_term
+督促	とくそく	business_term
+債権回収	さいけんかいしゅう	business_term
+売上計上	うりあげけいじょう	business_term
+
+# --- 財務・会計 ---
+売上高	うりあげだか	business_term
+粗利	あらり	business_term
+粗利益	あらりえき	business_term
+粗利率	あらりりつ	business_term
+売上総利益	うりあげそうりえき	business_term
+営業利益	えいぎょうりえき	business_term
+営業利益率	えいぎょうりえきりつ	business_term
+経常利益	けいじょうりえき	business_term
+純利益	じゅんりえき	business_term
+当期純利益	とうきじゅんりえき	business_term
+税引前当期純利益	ぜいびきまえとうきじゅんりえき	business_term
+限界利益	げんかいりえき	business_term
+売掛金	うりかけきん	business_term
+買掛金	かいかけきん	business_term
+未払金	みばらいきん	business_term
+前受金	まえうけきん	business_term
+前払金	まえばらいきん	business_term
+減価償却	げんかしょうきゃく	business_term
+減価償却費	げんかしょうきゃくひ	business_term
+減損	げんそん	business_term
+貸倒引当金	かしだおれひきあてきん	business_term
+棚卸資産	たなおろししさん	business_term
+損益計算書	そんえきけいさんしょ	business_term
+貸借対照表	たいしゃくたいしょうひょう	business_term
+キャッシュフロー	きゃっしゅふろー	business_term
+フリーキャッシュフロー	ふりーきゃっしゅふろー	business_term
+財務諸表	ざいむしょひょう	business_term
+PL	ぴーえる	abbreviation	損益計算書
+P/L	ぴーえる	abbreviation	損益計算書
+BS	びーえす	abbreviation	貸借対照表
+B/S	びーえす	abbreviation	貸借対照表
+CF	しーえふ	abbreviation	キャッシュフロー
+FCF	えふしーえふ	abbreviation	Free Cash Flow
+決算	けっさん	business_term
+四半期	しはんき	business_term
+連結決算	れんけつけっさん	business_term
+上期	かみき	business_term
+下期	しもき	business_term
+上半期	かみはんき	business_term
+下半期	しもはんき	business_term
+通期	つうき	business_term
+FY	えふわい	abbreviation	Fiscal Year
+予実	よじつ	business_term
+予実管理	よじつかんり	business_term
+予算	よさん	business_term
+着地見込み	ちゃくちみこみ	business_term
+原価	げんか	business_term
+原価率	げんかりつ	business_term
+売上原価	うりあげげんか	business_term
+販管費	はんかんひ	business_term
+販売費及び一般管理費	はんばいひおよびいっぱんかんりひ	business_term
+固定費	こていひ	business_term
+変動費	へんどうひ	business_term
+損益分岐点	そんえきぶんきてん	business_term
+EBITDA	いーびっとだー,いーびっだ	abbreviation	利払い・税引き・償却前利益
+EBIT	いーびっと	abbreviation	利払い・税引き前利益
+MRR	えむあーるあーる	abbreviation	Monthly Recurring Revenue
+ARR	えーあーるあーる	abbreviation	Annual Recurring Revenue
+ARPU	あーぷ,えーあーるぴーゆー	abbreviation	Average Revenue Per User
+ARPA	あーぱ	abbreviation	Average Revenue Per Account
+NRR	えぬあーるあーる	abbreviation	Net Revenue Retention
+GRR	じーあーるあーる	abbreviation	Gross Revenue Retention
+チャーンレート	ちゃーんれーと	business_term
+解約率	かいやくりつ	business_term
+ユニットエコノミクス	ゆにっとえこのみくす	business_term
+バーンレート	ばーんれーと	business_term
+ランウェイ	らんうぇい	business_term
+資金調達	しきんちょうたつ	business_term
+資金繰り	しきんぐり	business_term
+運転資金	うんてんしきん	business_term
+増資	ぞうし	business_term
+第三者割当増資	だいさんしゃわりあてぞうし	business_term
+出資	しゅっし	business_term
+持株比率	もちかぶひりつ	business_term
+希薄化	きはくか	business_term
+エクイティ	えくいてぃ	business_term
+デット	でっと	business_term
+株主総会	かぶぬしそうかい	business_term
+エンジェル投資家	えんじぇるとうしか	business_term
+VC	ぶいしー	abbreviation	Venture Capital
+CVC	しーぶいしー	abbreviation	Corporate Venture Capital
+ベンチャーキャピタル	べんちゃーきゃぴたる	business_term
+シリーズA	しりーずえー	business_term
+ストックオプション	すとっくおぷしょん	business_term
+J-KISS	じぇいきす	business_term
+IPO	あいぴーおー	abbreviation	Initial Public Offering
+M&A	えむあんどえー	abbreviation	Mergers and Acquisitions
+デューデリジェンス	でゅーでりじぇんす	business_term
+DD	でぃーでぃー	abbreviation	デューデリジェンス
+バリュエーション	ばりゅえーしょん	business_term
+時価総額	じかそうがく	business_term
+企業価値	きぎょうかち	business_term
+プレマネー	ぷれまねー	business_term
+ポストマネー	ぽすとまねー	business_term
+エグジット	えぐじっと	business_term
+イグジット	いぐじっと	business_term
+ROE	あーるおーいー	abbreviation	Return on Equity
+ROA	あーるおーえー	abbreviation	Return on Assets
+PER	ぴーいーあーる	abbreviation	株価収益率
+PBR	ぴーびーあーる	abbreviation	株価純資産倍率
+EPS	いーぴーえす	abbreviation	1株当たり利益
+DCF	でぃーしーえふ	abbreviation	Discounted Cash Flow
+NPV	えぬぴーぶい	abbreviation	Net Present Value
+IRR	あいあーるあーる	abbreviation	Internal Rate of Return
+WACC	わっく	abbreviation	加重平均資本コスト
+CAPEX	きゃぺっくす	abbreviation	設備投資
+OPEX	おぺっくす	abbreviation	運営費
+CAGR	けーがー,しーえーじーあーる	abbreviation	年平均成長率
+YoY	わいおーわい	abbreviation	前年比
+QoQ	きゅーおーきゅー	abbreviation	前四半期比
+MoM	えむおーえむ	abbreviation	前月比
+前年同期比	ぜんねんどうきひ	business_term
+マネタイズ	まねたいず	business_term
+勘定科目	かんじょうかもく	business_term
+仕訳	しわけ	business_term
+経費精算	けいひせいさん	business_term
+立替	たてかえ	business_term
+立替金	たてかえきん	business_term
+接待交際費	せったいこうさいひ	business_term
+源泉徴収	げんせんちょうしゅう	business_term
+インボイス	いんぼいす	business_term
+インボイス制度	いんぼいすせいど	business_term
+適格請求書	てきかくせいきゅうしょ	business_term
+適格請求書発行事業者	てきかくせいきゅうしょはっこうじぎょうしゃ	business_term
+電子帳簿保存法	でんしちょうぼほぞんほう	business_term
+電帳法	でんちょうほう	business_term
+管理会計	かんりかいけい	business_term
+財務会計	ざいむかいけい	business_term
+内部統制	ないぶとうせい	business_term
+J-SOX	じぇいそっくす	abbreviation	内部統制報告制度
+自己資本比率	じこしほんひりつ	business_term
+流動比率	りゅうどうひりつ	business_term
+
+# --- 契約・法務 ---
+NDA	えぬでぃーえー	abbreviation	秘密保持契約
+MOU	えむおーゆー	abbreviation	基本合意書
+LOI	えるおーあい	abbreviation	意向表明書
+SLA	えすえるえー	abbreviation	Service Level Agreement
+DPA	でぃーぴーえー	abbreviation	Data Processing Agreement
+OEM	おーいーえむ	abbreviation	相手先ブランド製造
+SES	えすいーえす	abbreviation	System Engineering Service
+GDPR	じーでぃーぴーあーる	abbreviation	EU一般データ保護規則
+ISMS	あいえすえむえす	abbreviation	情報セキュリティマネジメントシステム
+秘密保持契約	ひみつほじけいやく	business_term
+機密保持契約	きみつほじけいやく	business_term
+守秘義務	しゅひぎむ	business_term
+業務委託	ぎょうむいたく	business_term
+業務委託契約	ぎょうむいたくけいやく	business_term
+準委任	じゅんいにん	business_term
+準委任契約	じゅんいにんけいやく	business_term
+請負	うけおい	business_term
+請負契約	うけおいけいやく	business_term
+偽装請負	ぎそううけおい	business_term
+下請法	したうけほう	business_term
+基本契約	きほんけいやく	business_term
+基本契約書	きほんけいやくしょ	business_term
+取引基本契約	とりひききほんけいやく	business_term
+個別契約	こべつけいやく	business_term
+覚書	おぼえがき	business_term
+契約書	けいやくしょ	business_term
+ライセンス契約	らいせんすけいやく	business_term
+販売代理店契約	はんばいだいりてんけいやく	business_term
+締結	ていけつ	business_term
+契約締結	けいやくていけつ	business_term
+押印	おういん	business_term
+捺印	なついん	business_term
+記名押印	きめいおういん	business_term
+電子契約	でんしけいやく	business_term
+電子署名	でんししょめい	business_term
+印紙	いんし	business_term
+収入印紙	しゅうにゅういんし	business_term
+割印	わりいん	business_term
+契印	けいいん	business_term
+角印	かくいん	business_term
+代表者印	だいひょうしゃいん	business_term
+印鑑証明書	いんかんしょうめいしょ	business_term
+登記簿謄本	とうきぼとうほん	business_term
+履歴事項全部証明書	りれきじこうぜんぶしょうめいしょ	business_term
+雛形	ひながた	business_term
+瑕疵	かし	business_term
+瑕疵担保責任	かしたんぽせきにん	business_term
+契約不適合責任	けいやくふてきごうせきにん	business_term
+損害賠償	そんがいばいしょう	business_term
+免責事項	めんせきじこう	business_term
+責任制限	せきにんせいげん	business_term
+違約金	いやくきん	business_term
+遅延損害金	ちえんそんがいきん	business_term
+期限の利益	きげんのりえき	business_term
+相殺	そうさい	business_term
+表明保証	ひょうめいほしょう	business_term
+連帯保証	れんたいほしょう	business_term
+再委託	さいいたく	business_term
+反社会的勢力	はんしゃかいてきせいりょく	business_term
+反社	はんしゃ	business_term
+反社チェック	はんしゃちぇっく	business_term
+甲	こう	business_term	契約当事者
+乙	おつ	business_term	契約当事者
+利用規約	りようきやく	business_term
+プライバシーポリシー	ぷらいばしーぽりしー	business_term
+個人情報保護方針	こじんじょうほうほごほうしん	business_term
+個人情報保護法	こじんじょうほうほごほう	business_term
+知的財産権	ちてきざいさんけん	business_term
+知財	ちざい	business_term
+著作者人格権	ちょさくしゃじんかくけん	business_term
+権利帰属	けんりきぞく	business_term
+成果物	せいかぶつ	business_term
+善管注意義務	ぜんかんちゅういぎむ	business_term
+競業避止	きょうぎょうひし	business_term
+競業避止義務	きょうぎょうひしぎむ	business_term
+契約解除	けいやくかいじょ	business_term
+中途解約	ちゅうとかいやく	business_term
+存続条項	そんぞくじょうこう	business_term
+準拠法	じゅんきょほう	business_term
+合意管轄	ごういかんかつ	business_term
+管轄裁判所	かんかつさいばんしょ	business_term
+専属的合意管轄裁判所	せんぞくてきごういかんかつさいばんしょ	business_term
+不可抗力	ふかこうりょく	business_term
+協議事項	きょうぎじこう	business_term
+誠実協議	せいじつきょうぎ	business_term
+別途協議	べっときょうぎ	business_term
+但し書き	ただしがき	business_term
+リーガルチェック	りーがるちぇっく	business_term
+独占禁止法	どくせんきんしほう	business_term
+景品表示法	けいひんひょうじほう	business_term
+特定商取引法	とくていしょうとりひきほう	business_term
+フリーランス新法	ふりーらんすしんぽう	business_term
+プライバシーマーク	ぷらいばしーまーく	business_term
+Pマーク	ぴーまーく	business_term
+セキュリティチェックシート	せきゅりてぃちぇっくしーと	business_term
+株式会社	かぶしきがいしゃ	business_term
+合同会社	ごうどうがいしゃ	business_term
+(株)	かぶしきがいしゃ,かぶ	abbreviation	株式会社の略記
+
+# --- 事業開発・経営 ---
+PoC	ぽっく,ぴーおーしー	abbreviation	Proof of Concept
+MVP	えむぶいぴー	abbreviation	Minimum Viable Product
+PMF	ぴーえむえふ	abbreviation	Product Market Fit
+KPI	けーぴーあい	abbreviation	Key Performance Indicator
+KGI	けーじーあい	abbreviation	Key Goal Indicator
+KSF	けーえすえふ	abbreviation	Key Success Factor
+OKR	おーけーあーる	abbreviation	Objectives and Key Results
+KPIツリー	けーぴーあいつりー	business_term
+GTM	じーてぃーえむ	abbreviation	Go To Market
+TAM	たむ	abbreviation	Total Addressable Market
+SAM	さむ	abbreviation	Serviceable Available Market
+SOM	そむ	abbreviation	Serviceable Obtainable Market
+JV	じぇいぶい	abbreviation	Joint Venture
+DX	でぃーえっくす	abbreviation	Digital Transformation
+ESG	いーえすじー	abbreviation
+SDGs	えすでぃーじーず	abbreviation
+STP	えすてぃーぴー	abbreviation	Segmentation/Targeting/Positioning
+SWOT	すうぉっと	abbreviation
+SWOT分析	すうぉっとぶんせき	business_term
+3C分析	さんしーぶんせき	business_term
+4P分析	よんぴーぶんせき	business_term
+PEST分析	ぺすとぶんせき	business_term
+ファイブフォース	ふぁいぶふぉーす	business_term
+バリューチェーン	ばりゅーちぇーん	business_term
+マーケットシェア	まーけっとしぇあ	business_term
+プロダクトマーケットフィット	ぷろだくとまーけっとふぃっと	business_term
+ゴートゥーマーケット	ごーとぅーまーけっと	business_term
+アライアンス	あらいあんす	business_term
+協業	きょうぎょう	business_term
+業務提携	ぎょうむていけい	business_term
+資本提携	しほんていけい	business_term
+資本業務提携	しほんぎょうむていけい	business_term
+API連携	えーぴーあいれんけい	business_term
+ジョイントベンチャー	じょいんとべんちゃー	business_term
+合弁会社	ごうべんがいしゃ	business_term
+レベニューシェア	れべにゅーしぇあ	business_term
+ライセンスフィー	らいせんすふぃー	business_term
+ロイヤリティ	ろいやりてぃ	business_term
+ホワイトラベル	ほわいとらべる	business_term
+販路	はんろ	business_term
+販路拡大	はんろかくだい	business_term
+チャネルパートナー	ちゃねるぱーとなー	business_term
+シナジー	しなじー	business_term
+オープンイノベーション	おーぷんいのべーしょん	business_term
+事業開発	じぎょうかいはつ	business_term
+BizDev	びずでぶ	abbreviation	Business Development
+ビジネスデベロップメント	びじねすでぃべろっぷめんと,びじねすでべろっぷめんと	business_term
+事業計画	じぎょうけいかく	business_term
+事業計画書	じぎょうけいかくしょ	business_term
+中期経営計画	ちゅうきけいえいけいかく	business_term
+中計	ちゅうけい	business_term
+経営企画	けいえいきかく	business_term
+ロードマップ	ろーどまっぷ	business_term
+マイルストーン	まいるすとーん	business_term
+仮説検証	かせつけんしょう	business_term
+実証実験	じっしょうじっけん	business_term
+スモールスタート	すもーるすたーと	business_term
+ピボット	ぴぼっと	business_term
+ピッチ資料	ぴっちしりょう	business_term
+ピッチデック	ぴっちでっく	business_term
+エレベーターピッチ	えれべーたーぴっち	business_term
+ワンペーパー	わんぺーぱー	business_term
+エグゼクティブサマリー	えぐぜくてぃぶさまりー	business_term
+デジタルトランスフォーメーション	でじたるとらんすふぉーめーしょん	business_term
+サステナビリティ	さすてなびりてぃ	business_term
+スキーム	すきーむ	business_term
+座組み	ざぐみ	business_term
+体制図	たいせいず	business_term
+工数	こうすう	business_term
+人月	にんげつ	business_term
+人日	にんにち	business_term
+アサイン	あさいん	business_term
+ステークホルダー	すてーくほるだー	business_term
+承認フロー	しょうにんふろー	business_term
+起案	きあん	business_term
+起票	きひょう	business_term
+根回し	ねまわし	business_term
+
+# --- 役職・組織 ---
+CEO	しーいーおー	abbreviation	最高経営責任者
+COO	しーおーおー	abbreviation	最高執行責任者
+CFO	しーえふおー	abbreviation	最高財務責任者
+CTO	しーてぃーおー	abbreviation	最高技術責任者
+CMO	しーえむおー	abbreviation	最高マーケティング責任者
+CRO	しーあーるおー	abbreviation	最高収益責任者
+CxO	しーえっくすおー	abbreviation
+VP	ぶいぴー	abbreviation	Vice President
+経営会議	けいえいかいぎ	business_term
+取締役会	とりしまりやくかい	business_term
+代表取締役	だいひょうとりしまりやく	business_term
+監査役	かんさやく	business_term
+執行役員	しっこうやくいん	business_term
+役員会	やくいんかい	business_term
+本部長	ほんぶちょう	business_term
+事業部	じぎょうぶ	business_term
+事業部長	じぎょうぶちょう	business_term
+
+# --- 会議・進行 ---
+アジェンダ	あじぇんだ	business_term
+議事録	ぎじろく	business_term
+ネクストアクション	ねくすとあくしょん	business_term
+アクションアイテム	あくしょんあいてむ	business_term
+宿題	しゅくだい	business_term
+持ち帰り	もちかえり	business_term
+持ち帰って検討	もちかえってけんとう	business_term
+共有	きょうゆう	business_term
+情報共有	じょうほうきょうゆう	business_term
+認識合わせ	にんしきあわせ	business_term
+すり合わせ	すりあわせ	business_term
+落とし所	おとしどころ	business_term
+合意形成	ごういけいせい	business_term
+コンセンサス	こんせんさす	business_term
+アグリー	あぐりー	business_term
+定例	ていれい	business_term
+定例会	ていれいかい	business_term
+定例会議	ていれいかいぎ	business_term
+キックオフ	きっくおふ	business_term
+キックオフミーティング	きっくおふみーてぃんぐ	business_term
+1on1	わんおんわん	business_term
+MTG	みーてぃんぐ	abbreviation	ミーティング
+ミーティング	みーてぃんぐ	business_term
+打ち合わせ	うちあわせ	business_term
+打合せ	うちあわせ	business_term
+Web会議	うぇぶかいぎ	business_term
+全社会議	ぜんしゃかいぎ	business_term
+朝会	あさかい	business_term
+オフサイト	おふさいと	business_term
+壁打ち	かべうち	business_term
+ブレスト	ぶれすと	business_term
+ファシリテーション	ふぁしりてーしょん	business_term
+ファシリテーター	ふぁしりてーたー	business_term
+論点	ろんてん	business_term
+論点整理	ろんてんせいり	business_term
+エビデンス	えびでんす	business_term
+課題管理	かだいかんり	business_term
+ToDo	とぅーどぅー	abbreviation
+進捗報告	しんちょくほうこく	business_term
+報連相	ほうれんそう	business_term
+日程調整	にっていちょうせい	business_term
+候補日	こうほび	business_term
+〆切	しめきり	business_term
+リスケ	りすけ	business_term
+リスケジュール	りすけじゅーる	business_term
+ペンディング	ぺんでぃんぐ	business_term
+バッファ	ばっふぁ	business_term
+リマインド	りまいんど	business_term
+フィードバック	ふぃーどばっく	business_term
+FB	えふびー	abbreviation	フィードバック
+振り返り	ふりかえり	business_term
+KPT	けーぴーてぃー	abbreviation	Keep/Problem/Try
+PDCA	ぴーでぃーしーえー	abbreviation	Plan/Do/Check/Act
+OODA	うーだ	abbreviation	Observe/Orient/Decide/Act
+ASAP	えーえすえーぴー,あさっぷ	abbreviation	As Soon As Possible
+FYI	えふわいあい	abbreviation	For Your Information
+TBD	てぃーびーでぃー	abbreviation	To Be Determined
+ETA	いーてぃーえー	abbreviation	到着・完了予定
+NG	えぬじー	abbreviation
+CC	しーしー	abbreviation	Carbon Copy
+BCC	びーしーしー	abbreviation	Blind Carbon Copy
+アテンド	あてんど	business_term
+表敬訪問	ひょうけいほうもん	business_term
+
+# --- ビジネスメール・敬語定型 ---
+お世話になっております	おせわになっております	other
+いつもお世話になっております	いつもおせわになっております	other
+大変お世話になっております	たいへんおせわになっております	other
+お世話になります	おせわになります	other
+お世話になりました	おせわになりました	other
+よろしくお願いいたします	よろしくおねがいいたします	other
+よろしくお願い申し上げます	よろしくおねがいもうしあげます	other
+何卒よろしくお願いいたします	なにとぞよろしくおねがいいたします	other
+何卒よろしくお願い申し上げます	なにとぞよろしくおねがいもうしあげます	other
+引き続きよろしくお願いいたします	ひきつづきよろしくおねがいいたします	other
+今後ともよろしくお願いいたします	こんごともよろしくおねがいいたします	other
+お手数ですが	おてすうですが	other
+お手数をおかけしますが	おてすうをおかけしますが	other
+お手数をおかけいたしますが	おてすうをおかけいたしますが	other
+ご確認ください	ごかくにんください	other
+ご確認のほどよろしくお願いいたします	ごかくにんのほどよろしくおねがいいたします	other
+ご確認いただけますでしょうか	ごかくにんいただけますでしょうか	other
+ご査収ください	ごさしゅうください	other
+ご査収のほどよろしくお願いいたします	ごさしゅうのほどよろしくおねがいいたします	other
+ご検討ください	ごけんとうください	other
+ご検討いただけますと幸いです	ごけんとういただけますとさいわいです	other
+ご検討のほどよろしくお願いいたします	ごけんとうのほどよろしくおねがいいたします	other
+ご対応のほどよろしくお願いいたします	ごたいおうのほどよろしくおねがいいたします	other
+ご対応いただきありがとうございます	ごたいおういただきありがとうございます	other
+ご理解のほどよろしくお願いいたします	ごりかいのほどよろしくおねがいいたします	other
+ご協力のほどよろしくお願いいたします	ごきょうりょくのほどよろしくおねがいいたします	other
+ご了承ください	ごりょうしょうください	other
+ご了承のほどよろしくお願いいたします	ごりょうしょうのほどよろしくおねがいいたします	other
+ご承知おきください	ごしょうちおきください	other
+お含みおきください	おふくみおきください	other
+ご容赦ください	ごようしゃください	other
+恐れ入りますが	おそれいりますが	other
+恐縮ですが	きょうしゅくですが	other
+大変恐縮ですが	たいへんきょうしゅくですが	other
+お忙しいところ恐縮ですが	おいそがしいところきょうしゅくですが	other
+お忙しいところ恐れ入りますが	おいそがしいところおそれいりますが	other
+お忙しいところ申し訳ございませんが	おいそがしいところもうしわけございませんが	other
+ご多忙のところ	ごたぼうのところ	other
+承知いたしました	しょうちいたしました	other
+かしこまりました	かしこまりました	other
+畏まりました	かしこまりました	other
+拝承	はいしょう	other
+拝受	はいじゅ	other
+拝見	はいけん	other
+拝見しました	はいけんしました	other
+拝読	はいどく	other
+失礼いたします	しつれいいたします	other
+失礼ながら	しつれいながら	other
+ご無沙汰しております	ごぶさたしております	other
+ご教示ください	ごきょうじください	other
+ご教示いただけますと幸いです	ごきょうじいただけますとさいわいです	other
+ご放念ください	ごほうねんください	other
+取り急ぎ	とりいそぎ	other
+取り急ぎご連絡まで	とりいそぎごれんらくまで	other
+取り急ぎご報告まで	とりいそぎごほうこくまで	other
+取り急ぎお礼まで	とりいそぎおれいまで	other
+ご足労いただき	ごそくろういただき	other
+ご足労いただきありがとうございました	ごそくろういただきありがとうございました	other
+お時間をいただき	おじかんをいただき	other
+お時間をいただきありがとうございました	おじかんをいただきありがとうございました	other
+貴重なお時間をいただき	きちょうなおじかんをいただき	other
+本日はありがとうございました	ほんじつはありがとうございました	other
+先日はありがとうございました	せんじつはありがとうございました	other
+誠にありがとうございます	まことにありがとうございます	other
+ご連絡ありがとうございます	ごれんらくありがとうございます	other
+ご返信ありがとうございます	ごへんしんありがとうございます	other
+お問い合わせいただきありがとうございます	おといあわせいただきありがとうございます	other
+お礼申し上げます	おれいもうしあげます	other
+重ねてお礼申し上げます	かさねておれいもうしあげます	other
+心より感謝申し上げます	こころよりかんしゃもうしあげます	other
+申し訳ございません	もうしわけございません	other
+大変申し訳ございません	たいへんもうしわけございません	other
+ご迷惑をおかけしております	ごめいわくをおかけしております	other
+ご迷惑をおかけし申し訳ございません	ごめいわくをおかけしもうしわけございません	other
+お詫び申し上げます	おわびもうしあげます	other
+心よりお詫び申し上げます	こころよりおわびもうしあげます	other
+幸いです	さいわいです	other
+幸甚です	こうじんです	other
+幸甚に存じます	こうじんにぞんじます	other
+存じております	ぞんじております	other
+いただけますと幸いです	いただけますとさいわいです	other
+お待ちしております	おまちしております	other
+ご連絡お待ちしております	ごれんらくおまちしております	other
+お返事お待ちしております	おへんじおまちしております	other
+お気軽にお問い合わせください	おきがるにおといあわせください	other
+ご不明な点がございましたら	ごふめいなてんがございましたら	other
+差し支えなければ	さしつかえなければ	other
+差し支えございません	さしつかえございません	other
+ご都合はいかがでしょうか	ごつごうはいかがでしょうか	other
+ご都合のよい日時	ごつごうのよいにちじ	other
+ご相談させてください	ごそうだんさせてください	other
+ご一報ください	ごいっぽうください	other
+ご返送ください	ごへんそうください	other
+資料を添付いたします	しりょうをてんぷいたします	other
+ご紹介いただき	ごしょうかいいただき	other
+ご紹介にあずかりました	ごしょうかいにあずかりました	other
+ご配慮いただき	ごはいりょいただき	other
+ご無理を申し上げ	ごむりをもうしあげ	other
+突然のご連絡失礼いたします	とつぜんのごれんらくしつれいいたします	other
+初めてご連絡いたします	はじめてごれんらくいたします	other
+初めまして	はじめまして	other
+お疲れ様です	おつかれさまです	other
+ご挨拶まで	ごあいさつまで	other
+ご挨拶申し上げます	ごあいさつもうしあげます	other
+着任のご挨拶	ちゃくにんのごあいさつ	other
+ご指導ご鞭撻のほどよろしくお願いいたします	ごしどうごべんたつのほどよろしくおねがいいたします	other
+平素より	へいそより	other
+平素より格別のご高配を賜り	へいそよりかくべつのごこうはいをたまわり	other
+平素は格別のお引き立てを賜り	へいそはかくべつのおひきたてをたまわり	other
+貴社ますますご清栄のこととお慶び申し上げます	きしゃますますごせいえいのこととおよろこびもうしあげます	other
+時下ますますご清祥のこととお慶び申し上げます	じかますますごせいしょうのこととおよろこびもうしあげます	other
+賜りますよう	たまわりますよう	other
+何卒	なにとぞ	other
+拝啓	はいけい	other
+敬具	けいぐ	other
+謹啓	きんけい	other
+謹白	きんぱく	other
+前略	ぜんりゃく	other
+草々	そうそう	other
+追伸	ついしん	other
+敬称略	けいしょうりゃく	other
+
+# --- 敬語の名詞・呼称 ---
+御社	おんしゃ	other
+貴社	きしゃ	other
+弊社	へいしゃ	other
+当社	とうしゃ	other
+小社	しょうしゃ	other
+各位	かくい	other
+関係者各位	かんけいしゃかくい	other
+ご担当者様	ごたんとうしゃさま	other
+御中	おんちゅう	other
+殿	どの,との	other
+ご一読	ごいちどく	other
+ご高覧	ごこうらん	other
+ご一報	ごいっぽう	other
+ご高配	ごこうはい	other
+ご愛顧	ごあいこ	other
+お引き立て	おひきたて	other
+ご清栄	ごせいえい	other
+ご厚意	ごこうい	other
+ご配慮	ごはいりょ	other
+お心遣い	おこころづかい	other
+ご尽力	ごじんりょく	other
+ご快諾	ごかいだく	other
+ご承諾	ごしょうだく	other
+ご署名	ごしょめい	other
+ご捺印	ごなついん	other
+ご返送	ごへんそう	other
+お見積り	おみつもり	other
+お見積書	おみつもりしょ	other
+ご不明点	ごふめいてん	other
+お打ち合わせ	おうちあわせ	other
+明日	みょうにち,あす,あした	other
+本件	ほんけん	other
+標記の件	ひょうきのけん	other
+表題の件	ひょうだいのけん	other
+添付ファイル	てんぷふぁいる	business_term
+送付状	そうふじょう	business_term
