@@ -87,7 +87,7 @@ impl fmt::Display for LayerKind {
 }
 
 /// A concrete dictionary layer: kind + optional scope.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Layer {
     pub kind: LayerKind,
     /// Project id / app id / role name / document id. `None` for global, user, temporary.
@@ -144,6 +144,30 @@ impl Layer {
         }
     }
 
+    /// Parse the [`Display`](fmt::Display) form: `global`, `user`, `temporary`,
+    /// `project:<id>`, `app:<id>`, `role:<name>`, `document:<id>`, `team:<id>`.
+    pub fn parse(s: &str) -> crate::Result<Self> {
+        let (kind, scope) = match s.split_once(':') {
+            Some((k, sc)) => (k, Some(sc.to_string())),
+            None => (s, None),
+        };
+        let kind = LayerKind::parse(kind).ok_or_else(|| {
+            crate::KotoError::invalid_input(format!("unknown layer kind in {s:?}"))
+        })?;
+        let layer = Layer { kind, scope };
+        if layer.is_well_formed() {
+            Ok(layer)
+        } else if kind.requires_scope() {
+            Err(crate::KotoError::invalid_input(format!(
+                "layer {s:?} needs a scope, e.g. `{kind}:<id>`"
+            )))
+        } else {
+            Err(crate::KotoError::invalid_input(format!(
+                "layer `{kind}` takes no scope"
+            )))
+        }
+    }
+
     /// `true` if the scope presence matches what the kind requires.
     pub fn is_well_formed(&self) -> bool {
         self.kind.requires_scope() == self.scope.as_deref().is_some_and(|s| !s.is_empty())
@@ -196,5 +220,23 @@ mod tests {
         }
         .is_well_formed());
         assert_eq!(Layer::project("kotoscope").to_string(), "project:kotoscope");
+    }
+
+    #[test]
+    fn parse_display_roundtrip() {
+        for l in [
+            Layer::global(),
+            Layer::user(),
+            Layer::temporary(),
+            Layer::project("a-b"),
+            Layer::role("engineer"),
+            Layer::app("code.exe"),
+        ] {
+            assert_eq!(Layer::parse(&l.to_string()).unwrap(), l);
+        }
+        assert!(Layer::parse("project").is_err());
+        assert!(Layer::parse("project:").is_err());
+        assert!(Layer::parse("global:x").is_err());
+        assert!(Layer::parse("bogus:x").is_err());
     }
 }

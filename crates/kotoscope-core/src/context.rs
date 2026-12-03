@@ -84,6 +84,21 @@ impl fmt::Display for ProjectId {
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct AppId(pub String);
 
+impl AppId {
+    /// Normalize a raw platform identifier: trim; for Windows executables
+    /// (a path or a name ending in `.exe`) keep only the lowercased file name.
+    /// macOS bundle ids keep their case (they are matched case-insensitively by consumers).
+    pub fn normalized(raw: &str) -> Self {
+        let t = raw.trim();
+        let file = t.rsplit(['\\', '/']).next().unwrap_or(t);
+        if file.to_ascii_lowercase().ends_with(".exe") {
+            AppId(file.to_ascii_lowercase())
+        } else {
+            AppId(t.to_string())
+        }
+    }
+}
+
 /// Job role profile (職種別プロファイル).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -95,6 +110,8 @@ pub enum Role {
 }
 
 impl Role {
+    pub const ALL: [Role; 3] = [Role::Engineer, Role::Marketing, Role::BizDev];
+
     pub fn as_str(self) -> &'static str {
         match self {
             Role::Engineer => "engineer",
@@ -188,6 +205,22 @@ mod tests {
         assert!(!InputSensitivity::Unknown.allows_context_capture());
         assert!(!InputSensitivity::Sensitive.allows_learning());
         assert!(InputSensitivity::Normal.allows_learning());
+    }
+
+    #[test]
+    fn app_id_normalization() {
+        assert_eq!(
+            AppId::normalized(r"C:\Program Files\Microsoft VS Code\Code.exe").0,
+            "code.exe"
+        );
+        assert_eq!(
+            AppId::normalized(" WindowsTerminal.EXE ").0,
+            "windowsterminal.exe"
+        );
+        assert_eq!(
+            AppId::normalized("com.microsoft.VSCode").0,
+            "com.microsoft.VSCode"
+        );
     }
 
     #[test]

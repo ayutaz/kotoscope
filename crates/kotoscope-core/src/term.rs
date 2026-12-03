@@ -127,6 +127,39 @@ pub enum ReadingSource {
     OfflineModel,
 }
 
+impl ReadingSource {
+    pub const ALL: [ReadingSource; 9] = [
+        ReadingSource::Lexicon,
+        ReadingSource::Rule,
+        ReadingSource::Spelling,
+        ReadingSource::Romaji,
+        ReadingSource::Phoneme,
+        ReadingSource::Morphology,
+        ReadingSource::User,
+        ReadingSource::Imported,
+        ReadingSource::OfflineModel,
+    ];
+
+    /// Same spelling as the serde representation.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ReadingSource::Lexicon => "lexicon",
+            ReadingSource::Rule => "rule",
+            ReadingSource::Spelling => "spelling",
+            ReadingSource::Romaji => "romaji",
+            ReadingSource::Phoneme => "phoneme",
+            ReadingSource::Morphology => "morphology",
+            ReadingSource::User => "user",
+            ReadingSource::Imported => "imported",
+            ReadingSource::OfflineModel => "offline_model",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Self::ALL.iter().copied().find(|k| k.as_str() == s)
+    }
+}
+
 /// A hiragana reading with its origin and confidence in `[0, 1]`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Reading {
@@ -152,7 +185,7 @@ impl Reading {
 }
 
 /// Where a term came from. Always kept so users can audit and delete by source.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Provenance {
     /// Registered data source id (usually the project id).
     pub source_id: String,
@@ -256,6 +289,17 @@ mod tests {
         let r = Reading::new("らぐ", ReadingSource::Spelling, f32::NAN).unwrap();
         assert_eq!(r.confidence, 0.0);
         assert!(Reading::new("RAG", ReadingSource::Rule, 0.5).is_err());
+    }
+
+    #[test]
+    fn reading_source_str_matches_serde() {
+        for s in ReadingSource::ALL {
+            assert_eq!(
+                serde_json::to_string(&s).unwrap(),
+                format!("\"{}\"", s.as_str())
+            );
+            assert_eq!(ReadingSource::parse(s.as_str()), Some(s));
+        }
     }
 
     #[test]
